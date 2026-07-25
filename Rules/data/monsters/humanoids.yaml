@@ -1,0 +1,47 @@
+# Humanoid monsters.
+#
+# Schema (see Rules/data/README.md for the full reference):
+#   name, size, kind, alignment
+#   ac         free text, e.g. "13 (hide armor)"
+#   hp         MFA expresses hit points as dice only: Xd8, where X is twice
+#              the creature's 5e challenge rating (README task 3.3).
+#              A CR 1/2 creature is 1d8, a CR 3 creature is 6d8.
+#   speed      free text
+#   abilities  raw ability scores. Modifiers are NOT stored — they are
+#              looked up from Rules/data/ability-modifiers.yaml at render
+#              time, so MFA's progression is applied consistently and a
+#              change to the table updates every stat block (README 3.2).
+#   saves, skills, senses, languages   free text, optional
+#   traits, actions, reactions         lists of {name, text}
+#
+# There is deliberately no `challenge` field: MFA drops the Challenge line
+# (README task 3.4). Record the source CR in `srd-cr` if it is needed to
+# recompute hit points later.
+
+monsters:
+  - name: Orc
+    size: Medium
+    kind: humanoid (orc)
+    alignment: chaotic evil
+    srd-cr: 1/2 # source challenge rating; not printed
+    ac: 13 (hide armor)
+    hp: 1d8 # 2 x CR(1/2) = 1
+    speed: 30 ft.
+    abilities: { str: 16, dex: 12, con: 16, int: 7, wis: 11, cha: 10 }
+    skills: Intimidation +2
+    senses: darkvision 60 ft., passive Perception 10
+    languages: Common, Orc
+    traits:
+      - name: Aggressive
+        text: |
+          As a bonus action, the orc can move up to its speed toward a
+          hostile creature that it can see.
+    actions:
+      - name: Greataxe
+        text: |
+          _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target.
+          _Hit:_ 9 (1d12 + 3) slashing damage.
+      - name: Javelin
+        text: |
+          _Melee or Ranged Weapon Attack:_ +5 to hit, reach 5 ft. or range
+          30/120 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.

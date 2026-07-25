@@ -17,11 +17,11 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
 
 ## Tasks
 ### Rules
-1. Create a git compatible document writing and publishing workflow
-    1. determine best file format for the basic writing - friendly to writer while writing and while reviewing diffs.
-    2. determine best tool to layout the base file into a PDF
-    3. make a script to make it easy to do
-    4. convert the MS Word doc into the text file
+1. ~~Create a git compatible document writing and publishing workflow~~ — done, see [Rules/README.md](Rules/README.md)
+    1. ~~determine best file format for the basic writing - friendly to writer while writing and while reviewing diffs.~~ — Markdown, one sentence per line, one file per chapter; repeating records (spells, monsters) as YAML
+    2. ~~determine best tool to layout the base file into a PDF~~ — Typst, with pandoc converting the Markdown
+    3. ~~make a script to make it easy to do~~ — [Rules/build.ps1](Rules/build.ps1)
+    4. ~~convert the MS Word doc into the text file~~ — [Rules/src/](Rules/src/); `Brandon 5e.docx` is now a frozen reference
 2. migrate spells from `SRD5.1-CCBY4.0License.pdf` into the base rules
     1. when a spell's casting time is listed as '1 action' or '1 bonus action' change to integer of 2 + the spell level
     2. Make a note of spells with casting time of 'reaction', I need to make significant changes to these spells

@@ -1,4 +1,13 @@
-#  Monsters
+# Monsters
+
+## Ability Score Modifiers
+
+Monster ability modifiers throughout this chapter use the MFA progression below, not the one from other games.
+The table is generated from `Rules/data/ability-modifiers.yaml`, which is also what every stat block on the following pages is computed from.
+
+```{=typst}
+#render-ability-modifiers()
+```
 
 ## Dungeon Monster Lists
 
@@ -379,6 +388,13 @@ Monsters we want but need to be re-named and/or re-styled:
 - Water Weird
 
 ## Monster Descriptions
+
+Stat blocks come from the YAML files in `Rules/data/monsters/`.
+Add a creature there rather than writing the block out by hand: modifiers are looked up from the table above, so a change to the progression updates every monster at once.
+
+```{=typst}
+#render-monsters("/data/monsters/humanoids.yaml")
+```
 
 Devils
 

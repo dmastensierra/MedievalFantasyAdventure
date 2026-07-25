@@ -1,0 +1,66 @@
+# Rules data
+
+Records with repeating fields — spells, monsters, the ability score table —
+live here as YAML rather than in the prose. Typst reads YAML natively, so
+these files are consumed directly by the template with no generation step
+and no intermediate file to fall out of sync.
+
+Text fields are **Typst markup**, not Markdown, though for the formatting
+that appears in rules text they are the same: `*bold*` and `_italic_` both
+work. Use a `|` block for anything longer than a line.
+
+## `ability-modifiers.yaml`
+
+The modifier progression, used for both the reference table at the start of
+the monster chapter and every monster's printed modifiers. Ranges are
+inclusive and must not overlap; a score outside every range renders as `--`.
+
+```yaml
+modifiers:
+  - { min: 13, max: 15, modifier: +1 }
+```
+
+Currently covers 3–20, as the Word document did. Scores 1–2 and 21–25 are
+still an open design decision — see the note in the file.
+
+## `spells/*.yaml`
+
+Grouped by tier and list. Top-level key is `spells:`.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `name` | yes | |
+| `tier` | yes | `0` for a cantrip |
+| `school` | | Enchantment, Evocation, … |
+| `lists` | | `[Divine]`, `[Divine, Arcane]`, … |
+| `casting-time` | | An integer number of segments, or a string. MFA replaces 5e's "1 action" and "1 bonus action" with `2 + tier`. Spells that were a *reaction* need rewriting, so leave them as the string `reaction` and they print verbatim. |
+| `range` | | Free text |
+| `components` | | `letters: [V, S, M]` plus optional `material:` |
+| `duration` | | Free text |
+| `concentration` | | `true` prefixes "Concentration," to the duration |
+| `ritual` | | `true` marks the spell as a ritual |
+| `text` | yes | The description |
+| `higher-tiers` | | Rendered as the "At Higher Tiers" paragraph |
+
+## `monsters/*.yaml`
+
+Grouped by creature type. Top-level key is `monsters:`.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `name` | yes | |
+| `size`, `kind`, `alignment` | | The italic line under the name |
+| `ac` | | Free text, e.g. `13 (hide armor)` |
+| `hp` | | `Xd8`, where X is twice the source challenge rating. CR 1/2 → `1d8`, CR 3 → `6d8`. |
+| `speed` | | Free text |
+| `abilities` | | Raw scores only: `{ str: 16, dex: 12, ... }` |
+| `saves`, `skills`, `senses`, `languages` | | Free text |
+| `traits`, `actions`, `reactions` | | Lists of `{ name, text }` |
+| `srd-cr` | | The source challenge rating. Not printed; kept so hit points can be recomputed if the rule changes. |
+
+Two deliberate absences:
+
+- **No `challenge` field.** MFA drops the Challenge line entirely.
+- **No stored modifiers.** `STR 16` prints as `16 (+2)` because the modifier
+  is looked up from `ability-modifiers.yaml` at render time. Change the
+  progression and every stat block in the book follows.

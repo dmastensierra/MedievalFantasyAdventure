@@ -1,0 +1,212 @@
+<#
+.SYNOPSIS
+    Builds the Medieval Fantasy Adventure rulebook PDF.
+
+.DESCRIPTION
+    Markdown prose in src/ is converted to Typst by pandoc; spells, monsters
+    and tables are read straight out of the YAML in data/ by the Typst
+    template. Typst then lays the whole thing out.
+
+        src/*.md   --pandoc-->  build/generated/*.typ  --.
+        data/*.yaml  ------------------------------------+--typst--> build/MFA.pdf
+        template/*.typ  ---------------------------------'
+
+    Nothing under build/ is committed. The PDF is published by attaching it
+    to a tagged release; see -Release.
+
+.PARAMETER Watch
+    Rebuild and refresh continuously as files change. Best paired with a PDF
+    viewer that reloads on change.
+
+.PARAMETER Draft
+    Stamp every page with a DRAFT watermark.
+
+.PARAMETER Clean
+    Delete build/ and exit.
+
+.PARAMETER Gaps
+    Report headings that have no content yet, then exit.
+
+.PARAMETER Release
+    Build without the watermark and name the PDF after the given version,
+    e.g. -Release v0.2.0 produces build/MFA-v0.2.0.pdf.
+
+.EXAMPLE
+    ./build.ps1
+    ./build.ps1 -Watch
+    ./build.ps1 -Release v0.2.0
+#>
+
+[CmdletBinding()]
+param(
+    [switch]$Watch,
+    [switch]$Draft,
+    [switch]$Clean,
+    [switch]$Gaps,
+    [string]$Release,
+    [string]$Title = 'Medieval Fantasy Adventure',
+    [string]$Subtitle = 'A low-magic, high-fantasy tabletop roleplaying game'
+)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+$RulesDir = $PSScriptRoot
+$SrcDir = Join-Path $RulesDir 'src'
+$BuildDir = Join-Path $RulesDir 'build'
+$GenDir = Join-Path $BuildDir 'generated'
+$Template = Join-Path $RulesDir 'template/book.typ'
+$ToolsDir = Join-Path $RulesDir 'tools'
+
+# Typst is pre-1.0 and its syntax still shifts between minor versions. Pin it
+# so a surprise upgrade cannot silently change the layout.
+$RequiredTypst = '0.15'
+
+function Assert-Tool {
+    param([string]$Name, [string]$InstallHint)
+    if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
+        throw "$Name was not found on PATH. Install it with: $InstallHint"
+    }
+}
+
+function Invoke-Clean {
+    if (Test-Path $BuildDir) {
+        Remove-Item $BuildDir -Recurse -Force
+        Write-Host "removed $BuildDir"
+    }
+    else {
+        Write-Host 'nothing to clean'
+    }
+}
+
+function Get-Chapters {
+    Get-ChildItem -Path $SrcDir -Filter '*.md' -File |
+        Where-Object { $_.BaseName -match '^\d' } |
+        Sort-Object Name
+}
+
+# Converts every chapter to Typst and writes the include list the template
+# reads, so adding a file to src/ is all it takes to add a chapter.
+function Build-Generated {
+    New-Item -ItemType Directory -Force -Path $GenDir | Out-Null
+
+    $includes = foreach ($chapter in Get-Chapters) {
+        $target = Join-Path $GenDir "$($chapter.BaseName).typ"
+
+        # Skip chapters whose source has not changed since the last build.
+        if ((Test-Path $target) -and
+            ((Get-Item $target).LastWriteTimeUtc -gt $chapter.LastWriteTimeUtc)) {
+        }
+        else {
+            # -join keeps this a single string: the rewrites below use
+            # [regex]::Replace, which would otherwise flatten pandoc's line
+            # array into one space-separated line.
+            $typst = (& pandoc $chapter.FullName `
+                    --from=markdown `
+                    --to=typst `
+                    --wrap=preserve) -join "`n"
+            if ($LASTEXITCODE -ne 0) { throw "pandoc failed on $($chapter.Name)" }
+
+            # Image paths in src/*.md are written relative to src/ so that
+            # GitHub's Markdown preview resolves them. Typst resolves them
+            # relative to the generated file, so rewrite them to be
+            # root-absolute (the Typst root is Rules/).
+            $typst = $typst -replace 'image\("(?:\.\./)*assets/', 'image("/assets/'
+
+            # Pandoc derives fixed percentage column widths from the Word
+            # document's page geometry, which is meaningless once the text is
+            # in a narrower two-column layout — cells end up hyphenated to
+            # shreds. Drop them and let Typst size columns to their content.
+            $typst = [regex]::Replace($typst, 'columns:\s*\(((?:\s*\d+(?:\.\d+)?%\s*,?)+)\)', {
+                    param($m)
+                    $count = ($m.Groups[1].Value -split '%').Where({ $_.Trim() -match '\d' }).Count
+                    "columns: $count"
+                })
+
+            # Typst evaluates each included file as its own module, so a
+            # chapter cannot see anything defined in book.typ. Give it the
+            # prelude explicitly.
+            $preamble = @(
+                "// GENERATED from src/$($chapter.Name) -- do not edit."
+                '#import "/template/prelude.typ": *'
+                ''
+            ) -join "`n"
+            Set-Content -Path $target -Value "$preamble`n$typst" -Encoding utf8NoBOM
+        }
+
+        "#include `"/build/generated/$($chapter.BaseName).typ`""
+    }
+
+    $header = @(
+        '// GENERATED by build.ps1 -- do not edit.'
+        '// Chapter order follows the numeric prefix on the files in Rules/src/.'
+        ''
+    )
+    Set-Content -Path (Join-Path $GenDir 'chapters.typ') `
+        -Value ($header + $includes) -Encoding utf8NoBOM
+}
+
+function Invoke-Typst {
+    param([string]$Output, [bool]$IsDraft, [string]$Version)
+
+    $typstArgs = @(
+        if ($Watch) { 'watch' } else { 'compile' }
+        '--root', $RulesDir
+        '--input', "draft=$($IsDraft.ToString().ToLower())"
+        '--input', "title=$Title"
+        '--input', "subtitle=$Subtitle"
+    )
+    if ($Version) { $typstArgs += @('--input', "version=$Version") }
+    $typstArgs += @($Template, $Output)
+
+    & typst @typstArgs
+    if ($LASTEXITCODE -ne 0) { throw 'typst failed' }
+}
+
+# ------------------------------------------------------------------ dispatch
+
+if ($Clean) { Invoke-Clean; return }
+
+if ($Gaps) {
+    Assert-Tool 'python' 'https://www.python.org/downloads/'
+    & python (Join-Path $ToolsDir 'find_gaps.py') $SrcDir
+    return
+}
+
+Assert-Tool 'pandoc' 'winget install JohnMacFarlane.Pandoc'
+Assert-Tool 'typst'  'winget install Typst.Typst'
+
+$typstVersion = (& typst --version) -replace '^typst\s+', ''
+if (-not $typstVersion.StartsWith($RequiredTypst)) {
+    Write-Warning "expected Typst $RequiredTypst.x but found $typstVersion; layout may differ"
+}
+
+$isDraft = [bool]$Draft
+$outputName = 'MFA.pdf'
+$version = $null
+
+if ($Release) {
+    $isDraft = $false
+    $version = $Release
+    $outputName = "MFA-$Release.pdf"
+}
+elseif ($Draft) {
+    $version = 'draft'
+}
+
+$output = Join-Path $BuildDir $outputName
+
+Build-Generated
+Invoke-Typst -Output $output -IsDraft $isDraft -Version $version
+
+if (-not $Watch) {
+    $size = [math]::Round((Get-Item $output).Length / 1MB, 2)
+    Write-Host "built $output ($size MB)" -ForegroundColor Green
+    if ($Release) {
+        Write-Host ''
+        Write-Host 'To publish this build:' -ForegroundColor Cyan
+        Write-Host "  git tag -a $Release -m 'Rules $Release'"
+        Write-Host "  git push origin $Release"
+        Write-Host "  gh release create $Release `"$output`" --title `"Rules $Release`""
+    }
+}

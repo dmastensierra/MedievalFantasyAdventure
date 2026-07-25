@@ -1,0 +1,143 @@
+# MFA Rules — writing and publishing
+
+The rules are written as Markdown, laid out by Typst, and published as a PDF
+attached to a tagged release. Nothing in the pipeline is binary, so every
+change to the rules shows up as a readable `git diff`.
+
+```
+src/*.md      prose            --pandoc-->  build/generated/*.typ  --.
+data/*.yaml   spells, monsters, tables ------------------------------+--typst--> build/MFA.pdf
+template/*.typ  layout ---------------------------------------------'
+```
+
+## Building
+
+```powershell
+./build.ps1              # build/MFA.pdf
+./build.ps1 -Watch       # rebuild continuously while you write
+./build.ps1 -Draft       # same, with a DRAFT watermark
+./build.ps1 -Gaps        # list headings that have no content yet
+./build.ps1 -Clean       # delete build/
+./build.ps1 -Release v0.2.0
+```
+
+Requires [pandoc](https://pandoc.org) and [Typst](https://typst.app) on
+PATH:
+
+```powershell
+winget install JohnMacFarlane.Pandoc
+winget install Typst.Typst
+```
+
+Typst is pre-1.0 and its syntax still moves between minor releases, so
+`build.ps1` warns if the installed version is not 0.15.x. Pin it when
+upgrading deliberately, not by accident.
+
+## Writing
+
+### Where things live
+
+| Path | What it is |
+| --- | --- |
+| `src/NN-name.md` | Prose. One file per chapter; the number sets the order. |
+| `data/` | Spells, monsters and the ability score table, as YAML. |
+| `template/` | Layout. `theme.typ` is the look, `statblock.typ` is spells and monsters, `book.typ` is the running order. |
+| `tools/` | Small Python helpers used by the build. |
+| `assets/` | Images. |
+| `build/` | Output. Not committed. |
+| `Brandon 5e.docx` | The original Word document, frozen. Read-only — `src/` is the source of truth now. |
+
+Adding a chapter means adding a numbered file to `src/`. Nothing else needs
+updating; `build.ps1` picks it up and the table of contents follows.
+
+### One sentence per line
+
+Start every sentence on its own line and never hard-wrap a paragraph:
+
+```markdown
+The judge decides how a spell interacts with an unusual situation.
+Players should expect a ruling, not a debate.
+```
+
+Reword one sentence and the diff is one line. Hard-wrapped paragraphs
+re-flow entirely and bury the actual change. Typst re-flows the text when it
+lays out the page, so this has no effect on the PDF.
+
+`python tools/semantic_linebreaks.py src/*.md` re-flows anything that has
+drifted; `--check` reports instead of rewriting, which makes it usable as a
+pre-commit hook.
+
+### Prose or data?
+
+Write it as **prose** in `src/` if it is explanation, procedure or flavour —
+anything a person reads start to finish.
+
+Put it in **`data/`** if it is a record with the same fields as hundreds of
+others: spells, monsters, weapons, magic items. Three reasons:
+
+- Bulk changes become a script instead of hundreds of hand-edits. "Every
+  spell with casting time *1 action* becomes 2 + its tier" is a few lines
+  over YAML and a reviewable field-by-field diff.
+- The Roll20 character sheet and scripts need the same numbers. One source,
+  two consumers, no drift.
+- Layout stays consistent for free, and changing it is one edit in
+  `template/statblock.typ`.
+
+A chapter pulls in data with a raw Typst block:
+
+````markdown
+```{=typst}
+#render-spells("/data/spells/tier-1-divine.yaml")
+```
+````
+
+Available: `render-spells(path)`, `render-monsters(path)`,
+`render-ability-modifiers()`. See `data/README.md` for the field reference.
+
+### Images
+
+Reference them relative to `src/`, so GitHub's preview resolves them too:
+
+```markdown
+![](../assets/image1.jpg)
+```
+
+## Publishing
+
+The PDF is not committed on every build — it is a binary that changes on
+every keystroke and would bloat the repository. Releases are tagged and the
+PDF attached:
+
+```powershell
+./build.ps1 -Release v0.2.0
+git tag -a v0.2.0 -m "Rules v0.2.0"
+git push origin v0.2.0
+gh release create v0.2.0 build/MFA-v0.2.0.pdf --title "Rules v0.2.0"
+```
+
+`-Release` prints these commands after it builds.
+
+## Reading the original Word document in diffs
+
+`.gitattributes` marks `*.docx` with a `word` diff driver. Enable it once per
+clone:
+
+```powershell
+git config diff.word.textconv "pandoc --to=markdown"
+```
+
+## Known gaps
+
+`./build.ps1 -Gaps` lists headings with nothing under them — 13 at the time
+of the conversion, all of them pre-existing gaps in the Word document rather
+than conversion damage.
+
+Two other things carried over from the conversion and still want a decision:
+
+- **Equipment tables.** The armour and weapon tables in `09-equipment.md` are
+  five and seven columns wide, which is cramped in a two-column layout. They
+  are the obvious next candidates for `data/`, rendered as a compact list
+  instead of a grid.
+- **Block quotes in `05-classes.md`.** Word indentation became Markdown block
+  quotes (Fighting Styles, and similar lists). They may want to be indented
+  lists or plain paragraphs instead.

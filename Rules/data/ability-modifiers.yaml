@@ -1,0 +1,36 @@
+# MFA ability score modifiers.
+#
+# The single source of truth for the modifier progression. Read directly by
+# the Typst template, so it renders the reference table in the monster
+# chapter and computes every monster's printed modifiers from the same rows.
+# Change a number here and the whole book follows.
+#
+# Ranges are inclusive and must not overlap. A score outside every range
+# renders as "--", which is how a gap shows up in the PDF.
+
+modifiers:
+  # Rows below are taken verbatim from the ability score table in
+  # "Brandon 5e.docx" (Character Creation -> Ability Scores).
+  - { min: 3, max: 3, modifier: -3 }
+  - { min: 4, max: 5, modifier: -2 }
+  - { min: 6, max: 8, modifier: -1 }
+  - { min: 9, max: 12, modifier: 0 }
+  - { min: 13, max: 15, modifier: +1 }
+  - { min: 16, max: 17, modifier: +2 }
+  - { min: 18, max: 19, modifier: +3 }
+  - { min: 20, max: 20, modifier: +4 }
+
+  # README tasks 3.1 and 4 call for the table to cover 1--24 and 1--25
+  # respectively, but the source document stops at 3--20. Scores 1--2 and
+  # 21--25 are a design decision, not a conversion detail, so they are left
+  # unwritten rather than guessed at.
+  #
+  # For reference, continuing the existing pattern (bands widening below the
+  # midpoint, tightening above it) would suggest something like:
+  #
+  # - { min: 1, max: 2, modifier: -4 }
+  # - { min: 21, max: 22, modifier: +5 }
+  # - { min: 23, max: 24, modifier: +6 }
+  # - { min: 25, max: 25, modifier: +7 }
+  #
+  # Uncomment and adjust once the progression above 20 is settled.

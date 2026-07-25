@@ -56,4 +56,4 @@ These demi-planes are often created through various forms of magic, some even by
 
 Most often these demi-planes contain nothing, they are just weird geometries that warp time, volume, mass, or some combination thereof for the purposes of whoever created them.
 
-![](assets/image1.jpg){width="6.5in" height="8.186111111111112in"}
+![](../assets/image1.jpg){width="6.5in" height="8.186111111111112in"}
