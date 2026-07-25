@@ -91,8 +91,40 @@ A chapter pulls in data with a raw Typst block:
 ```
 ````
 
-Available: `render-spells(path)`, `render-monsters(path)`,
-`render-ability-modifiers()`. See `data/README.md` for the field reference.
+Available: `render-spells(path)`, `render-monsters(path)`, `render-armor()`,
+`render-weapons()`, `render-ability-modifiers()`. See `data/README.md` for
+the field reference.
+
+### Full-width tables
+
+Prose runs in two columns. A table wider than about four columns is cramped
+there and should span the page instead, the way equipment tables do in most
+rulebooks. Put a `#wide-next` marker in front of it:
+
+````markdown
+```{=typst}
+#wide-next
+```
+
+| Name | Cost | Damage | Weight | Properties |
+| ---- | ---- | ------ | ------ | ---------- |
+````
+
+The tables generated from `data/` are already full width.
+
+Two things to know:
+
+- **A wide table must fit on one page.** It becomes a float, and floats do
+  not break. This is less limiting than it sounds — at full width rows stop
+  wrapping, so tables get much shorter. The 37 weapons ran to two and a half
+  cramped pages in a column and fit on one at full width. Split anything
+  genuinely longer into its natural sections and make each one wide.
+- **A float lands at the top of its page**, not where it sits in the text,
+  so a table can appear just above the heading that introduces it. Printed
+  rulebooks accept this. If a table has to stay put, leave it in the column.
+
+Narrow tables — two or three columns — read better in the column. Don't mark
+those.
 
 ### Images
 
@@ -132,12 +164,8 @@ git config diff.word.textconv "pandoc --to=markdown"
 of the conversion, all of them pre-existing gaps in the Word document rather
 than conversion damage.
 
-Two other things carried over from the conversion and still want a decision:
+One other thing carried over from the conversion still wants a decision:
 
-- **Equipment tables.** The armour and weapon tables in `09-equipment.md` are
-  five and seven columns wide, which is cramped in a two-column layout. They
-  are the obvious next candidates for `data/`, rendered as a compact list
-  instead of a grid.
 - **Block quotes in `05-classes.md`.** Word indentation became Markdown block
   quotes (Fighting Styles, and similar lists). They may want to be indented
   lists or plain paragraphs instead.

@@ -42,6 +42,27 @@ Grouped by tier and list. Top-level key is `spells:`.
 | `text` | yes | The description |
 | `higher-tiers` | | Rendered as the "At Higher Tiers" paragraph |
 
+## `equipment.yaml`
+
+Two top-level keys, `armor:` and `weapons:`. Both render full width across
+both columns via `#render-armor()` and `#render-weapons()`.
+
+`category` groups rows under a subheading in the table — "Light Armor",
+"Martial Melee Weapons" — and controls the order they appear in.
+
+| Field | Applies to | Notes |
+| --- | --- | --- |
+| `name`, `category`, `cost`, `weight` | both | |
+| `ac`, `stealth`, `rest`, `arcane` | armor | Free text. `rest` and `arcane` must be quoted — bare `Yes`/`No` are YAML booleans. |
+| `damage`, `damage-type` | weapons | Stored separately (`1d8` + `slashing`) so an attack roll can use the dice without parsing a sentence. They render joined. |
+| `properties` | weapons | A list: `[Finesse, light, "thrown (range 20/60)"]`. Renders comma-joined. |
+
+An omitted or empty field renders as `--`.
+
+Cost and weight are display strings (`5 gp`, `1/4 lb.`) because that is how
+the book prints them. Splitting them into value and unit is worth doing when
+the Roll20 sheet needs arithmetic on them — it is not needed for the PDF.
+
 ## `monsters/*.yaml`
 
 Grouped by creature type. Top-level key is `monsters:`.

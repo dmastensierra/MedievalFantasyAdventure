@@ -36,6 +36,51 @@
 
 #let horizontalrule = align(center, line(length: 35%, stroke: 0.6pt + panel-edge))
 
+// -------------------------------------------------------------- full width
+//
+// Prose runs in two columns; a wide table should span both, the way it does
+// in most rulebooks. `scope: "parent"` breaks the element out of its column
+// and floats it to the top or bottom of the page, with the prose closing up
+// underneath.
+//
+// Two things to know before reaching for this:
+//
+//  - A float cannot break across pages, so it is for tables that fit on
+//    one. At full width rows rarely wrap, so a table that looked several
+//    pages long squeezed into a column usually fits comfortably — the 37
+//    weapons ran to two and a half cramped pages in-column and fit on one
+//    at full width. For anything genuinely longer than a page, split it
+//    into its natural sections and make each one wide.
+//
+//  - A float lands at the top (or bottom) of its page, not at the point in
+//    the text where it was written. A table can therefore appear just above
+//    the heading that introduces it. Printed rulebooks accept this; if a
+//    particular table has to stay put, leave it in the column instead.
+//
+// `placement` takes top, bottom or auto.
+
+#let wide(body, placement: top) = place(
+  placement,
+  scope: "parent",
+  float: true,
+  clearance: 1.3em,
+  block(width: 100%, body),
+)
+
+// Marker a chapter can use to make the *next* Markdown table full width:
+//
+//     ```{=typst}
+//     #wide-next
+//     ```
+//
+//     | Name | Cost |
+//     | ---- | ---- |
+//
+// build.ps1 rewrites the marker plus the table that follows into a #wide
+// call. The binding below only exists so a stray marker degrades to nothing
+// instead of failing the build.
+#let wide-next = none
+
 // --------------------------------------------------------------- the rule
 //
 // Apply with:  #show: book-theme.with(title: "...", draft: false)

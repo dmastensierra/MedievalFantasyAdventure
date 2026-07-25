@@ -11,6 +11,7 @@
 
 #import "theme.typ": *
 #import "statblock.typ": *
+#import "tables.typ": *
 
 // --------------------------------------------------------------------- data
 
@@ -79,3 +80,7 @@
 
 // The ability score reference table (README tasks 3.1 and 4).
 #let render-ability-modifiers() = modifier-table(modifiers)
+
+#let equipment = yaml("/data/equipment.yaml")
+#let render-armor() = armor-table(equipment.armor)
+#let render-weapons() = weapons-table(equipment.weapons)

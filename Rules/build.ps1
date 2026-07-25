@@ -123,6 +123,16 @@ function Build-Generated {
                     "columns: $count"
                 })
 
+            # A `#wide-next` marker in the source makes the table that
+            # follows span both columns. Pandoc passes the marker through
+            # verbatim and emits every table in the same shape, so the pair
+            # can be rewritten into a #wide() call here rather than asking
+            # writers to hand-write Typst around their tables.
+            $typst = [regex]::Replace(
+                $typst,
+                '#wide-next\s*\n+#(figure\(\s*\n\s*align\(center\)\[#table\((?:.|\n)*?\n\s*, kind: table\s*\n\s*\))',
+                '#wide($1)')
+
             # Typst evaluates each included file as its own module, so a
             # chapter cannot see anything defined in book.typ. Give it the
             # prelude explicitly.

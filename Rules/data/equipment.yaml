@@ -1,0 +1,374 @@
+# Armor and weapons.
+#
+# Extracted from the tables that were in 09-equipment.md. The chapter now
+# renders these, full width across both columns, via #render-armor() and
+# #render-weapons(). Edit an item here, not in the prose.
+#
+# Cost and weight are kept as display strings ("5 gp", "1/4 lb.") rather
+# than numbers, because that is how the book prints them. Splitting them
+# into value and unit is worth doing when the Roll20 sheet needs to do
+# arithmetic on them — see Rules/data/README.md.
+#
+# `damage` and `damage-type` are stored separately so an attack roll can use
+# the dice without parsing a sentence. They render joined, exactly as before.
+
+armor:
+  # Light Armor
+  - name: Gambeson
+    category: Light Armor
+    cost: 5 gp
+    ac: 11 + Dex Mod
+    rest: "Yes"
+    arcane: "Yes*"
+    weight: 8 lb.
+  - name: Leather
+    category: Light Armor
+    cost: 10 gp
+    ac: 12 + Dex Mod
+    rest: "No"
+    arcane: "Yes*"
+    weight: 15 lb.
+  # Medium Armor
+  - name: Mail Shirt
+    category: Medium Armor
+    cost: 50 gp
+    ac: 13 + Dex Mod (max +2)
+    rest: "Yes"
+    arcane: "Yes*"
+    weight: 20 lb.
+  - name: Scale or Lamellar
+    category: Medium Armor
+    cost: 50 gp
+    ac: 14 + Dex Mod (max +2)
+    stealth: Disadvantage
+    rest: "No"
+    arcane: "None"
+    weight: 35 lb.
+  - name: Cuirass or Brigandine
+    category: Medium Armor
+    cost: 100 gp
+    ac: 14 + Dex Mod (max +2)
+    rest: "No"
+    arcane: "Yes*"
+    weight: 25 lb.
+  - name: Half Plate
+    category: Medium Armor
+    cost: 1500 gp
+    ac: 15 + Dex Mod (max +2)
+    stealth: Disadvantage
+    rest: "No"
+    arcane: "Yes*"
+    weight: 40 lb.
+  # Heavy Armor
+  - name: Mail Hauberk
+    category: Heavy Armor
+    cost: 200 gp
+    ac: 16 + Dex Mod (max +1)
+    stealth: Disadvantage
+    rest: "Yes"
+    arcane: "None"
+    weight: 40 lb.
+  - name: Splint Armor
+    category: Heavy Armor
+    cost: 300 gp
+    ac: 17 + Dex Mod (max +1)
+    stealth: Disadvantage
+    rest: "No"
+    arcane: "None"
+    weight: 50 lb.
+  - name: Brigandine over Hauberk
+    category: Heavy Armor
+    cost: 300 gp
+    ac: 18 + Dex Mod (max +1)
+    stealth: Disadvantage
+    rest: "No"
+    arcane: "None"
+    weight: 65 lb.
+  - name: Plate Armor
+    category: Heavy Armor
+    cost: 2000 gp
+    ac: 18 + Dex Mod (max +2)
+    stealth: Disadvantage
+    rest: "No"
+    arcane: "None"
+    weight: 50 lb.
+  # Shields
+  - name: Large Shield
+    category: Shields
+    cost: 20 gp
+    ac: "+2 to 3 opponents"
+    rest: "No"
+    arcane: "None"
+    weight: 10 lb.
+  - name: Shield
+    category: Shields
+    cost: 10 gp
+    ac: "+2 to 2 opponents"
+    rest: "No"
+    arcane: "None"
+    weight: 6 lb.
+  - name: Buckler
+    category: Shields
+    cost: 4 gp
+    ac: "+1 to 1 opponent"
+    rest: "No"
+    arcane: "Yes*"
+    weight: 2 lb.
+
+weapons:
+  # Simple Weapons
+  - name: Club
+    category: Simple Weapons
+    cost: 1 sp
+    damage: 1d4
+    damage-type: bludgeoning
+    weight: 2 lb.
+    properties: [Light]
+  - name: Dagger
+    category: Simple Weapons
+    cost: 2 gp
+    damage: 1d4
+    damage-type: piercing
+    weight: 1 lb.
+    properties: [Finesse, light, thrown (range 20/60)]
+  - name: Greatclub
+    category: Simple Weapons
+    cost: 2 sp
+    damage: 1d8
+    damage-type: bludgeoning
+    weight: 10 lb.
+    properties: [Two-handed]
+  - name: Handaxe
+    category: Simple Weapons
+    cost: 5 gp
+    damage: 1d6
+    damage-type: slashing
+    weight: 2 lb.
+    properties: [Light, thrown (range 20/60)]
+  - name: Javelin
+    category: Simple Weapons
+    cost: 5 sp
+    damage: 1d6
+    damage-type: piercing
+    weight: 2 lb.
+    properties: [Thrown (range 30/120)]
+  - name: Light hammer
+    category: Simple Weapons
+    cost: 2 gp
+    damage: 1d4
+    damage-type: bludgeoning
+    weight: 2 lb.
+    properties: [Light, thrown (range 20/60)]
+  - name: Mace
+    category: Simple Weapons
+    cost: 5 gp
+    damage: 1d6
+    damage-type: bludgeoning
+    weight: 4 lb.
+  - name: Quarterstaff
+    category: Simple Weapons
+    cost: 2 sp
+    damage: 1d6
+    damage-type: bludgeoning
+    weight: 4 lb.
+    properties: [Versatile (1d8)]
+  - name: Sickle
+    category: Simple Weapons
+    cost: 1 gp
+    damage: 1d4
+    damage-type: slashing
+    weight: 2 lb.
+    properties: [Light]
+  - name: Spear
+    category: Simple Weapons
+    cost: 1 gp
+    damage: 1d6
+    damage-type: piercing
+    weight: 3 lb.
+    properties: [Thrown (range 20/60), versatile (1d8)]
+  # Simple Ranged Weapons
+  - name: "Crossbow, light"
+    category: Simple Ranged Weapons
+    cost: 25 gp
+    damage: 1d8
+    damage-type: piercing
+    weight: 5 lb.
+    properties: [Ammunition (range 80/320), loading, two-handed]
+  - name: Dart
+    category: Simple Ranged Weapons
+    cost: 5 cp
+    damage: 1d4
+    damage-type: piercing
+    weight: 1/4 lb.
+    properties: [Finesse, thrown (range 20/60)]
+  - name: Shortbow
+    category: Simple Ranged Weapons
+    cost: 25 gp
+    damage: 1d6
+    damage-type: piercing
+    weight: 2 lb.
+    properties: [Ammunition (range 80/320), two-handed]
+  - name: Sling
+    category: Simple Ranged Weapons
+    cost: 1 sp
+    damage: 1d4
+    damage-type: bludgeoning
+    properties: [Ammunition (range 30/120)]
+  # Martial Melee Weapons
+  - name: Battleaxe
+    category: Martial Melee Weapons
+    cost: 10 gp
+    damage: 1d8
+    damage-type: slashing
+    weight: 4 lb.
+    properties: [Versatile (1d10)]
+  - name: Flail
+    category: Martial Melee Weapons
+    cost: 10 gp
+    damage: 1d8
+    damage-type: bludgeoning
+    weight: 2 lb.
+  - name: Glaive
+    category: Martial Melee Weapons
+    cost: 20 gp
+    damage: 1d10
+    damage-type: slashing
+    weight: 6 lb.
+    properties: [Heavy, reach, two-handed]
+  - name: Greataxe
+    category: Martial Melee Weapons
+    cost: 30 gp
+    damage: 1d12
+    damage-type: slashing
+    weight: 7 lb.
+    properties: [Heavy, two-handed]
+  - name: Greatsword
+    category: Martial Melee Weapons
+    cost: 50 gp
+    damage: 2d6
+    damage-type: slashing
+    weight: 6 lb.
+    properties: [Heavy, two-handed]
+  - name: Halberd
+    category: Martial Melee Weapons
+    cost: 20 gp
+    damage: 1d10
+    damage-type: slashing
+    weight: 6 lb.
+    properties: [Heavy, reach, two-handed]
+  - name: Lance
+    category: Martial Melee Weapons
+    cost: 10 gp
+    damage: 1d12
+    damage-type: piercing
+    weight: 6 lb.
+    properties: [Reach, special]
+  - name: Longsword
+    category: Martial Melee Weapons
+    cost: 15 gp
+    damage: 1d8
+    damage-type: slashing
+    weight: 3 lb.
+    properties: [Versatile (1d10)]
+  - name: Maul
+    category: Martial Melee Weapons
+    cost: 10 gp
+    damage: 2d6
+    damage-type: bludgeoning
+    weight: 10 lb.
+    properties: [Heavy, two-handed]
+  - name: Morningstar
+    category: Martial Melee Weapons
+    cost: 15 gp
+    damage: 1d8
+    damage-type: piercing
+    weight: 4 lb.
+  - name: Pike
+    category: Martial Melee Weapons
+    cost: 5 gp
+    damage: 1d10
+    damage-type: piercing
+    weight: 18 lb.
+    properties: [Heavy, reach, two-handed]
+  - name: Rapier
+    category: Martial Melee Weapons
+    cost: 25 gp
+    damage: 1d8
+    damage-type: piercing
+    weight: 2 lb.
+    properties: [Finesse]
+  - name: Scimitar
+    category: Martial Melee Weapons
+    cost: 25 gp
+    damage: 1d6
+    damage-type: slashing
+    weight: 3 lb.
+    properties: [Finesse, light]
+  - name: Shortsword
+    category: Martial Melee Weapons
+    cost: 10 gp
+    damage: 1d6
+    damage-type: piercing
+    weight: 2 lb.
+    properties: [Finesse, light]
+  - name: Trident
+    category: Martial Melee Weapons
+    cost: 5 gp
+    damage: 1d6
+    damage-type: piercing
+    weight: 4 lb.
+    properties: [Thrown (range 20/60), versatile (1d8)]
+  - name: War pick
+    category: Martial Melee Weapons
+    cost: 5 gp
+    damage: 1d8
+    damage-type: piercing
+    weight: 2 lb.
+  - name: Warhammer
+    category: Martial Melee Weapons
+    cost: 15 gp
+    damage: 1d8
+    damage-type: bludgeoning
+    weight: 2 lb.
+    properties: [Versatile (1d10)]
+  - name: Whip
+    category: Martial Melee Weapons
+    cost: 2 gp
+    damage: 1d4
+    damage-type: slashing
+    weight: 3 lb.
+    properties: [Finesse, reach]
+  # Martial Ranged Weapons
+  - name: Blowgun
+    category: Martial Ranged Weapons
+    cost: 10 gp
+    damage: 1
+    damage-type: piercing
+    weight: 1 lb.
+    properties: [Ammunition (range 25/100), loading]
+  - name: "Crossbow, hand"
+    category: Martial Ranged Weapons
+    cost: 75 gp
+    damage: 1d6
+    damage-type: piercing
+    weight: 3 lb.
+    properties: [Ammunition (range 30/120), light, loading]
+  - name: "Crossbow, heavy"
+    category: Martial Ranged Weapons
+    cost: 50 gp
+    damage: 1d10
+    damage-type: piercing
+    weight: 18 lb.
+    properties: [Ammunition (range 100/400), heavy, loading, two-handed]
+  - name: Longbow
+    category: Martial Ranged Weapons
+    cost: 50 gp
+    damage: 1d8
+    damage-type: piercing
+    weight: 2 lb.
+    properties: [Ammunition (range 150/600), heavy, two-handed]
+  - name: Net
+    category: Martial Ranged Weapons
+    cost: 1 gp
+    weight: 3 lb.
+    properties: [Special, thrown (range 5/15)]
