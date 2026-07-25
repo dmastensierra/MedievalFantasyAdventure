@@ -1,0 +1,29 @@
+# Normalize line endings: LF in the repository, so diffs never churn on EOL.
+* text=auto eol=lf
+
+# PowerShell keeps CRLF in the working tree for maximum compatibility.
+*.ps1 text eol=crlf
+
+# Binary assets — never diff, never normalize.
+*.pdf  binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.ttf  binary
+*.otf  binary
+*.woff binary
+*.woff2 binary
+
+# Word documents are binary, but can be made readable in `git diff` by running:
+#   git config diff.word.textconv "pandoc --to=markdown"
+# (already set locally; re-run after a fresh clone)
+*.docx diff=word
+
+# Treat these as text so they diff normally.
+*.svg  text
+*.md   text
+*.typ  text
+*.yaml text
+*.yml  text

@@ -1,0 +1,20 @@
+# Build output — the PDF is attached to tagged releases, not committed per build.
+Rules/build/
+
+# Word lock files
+~$*.docx
+~$*.doc
+
+# Node (Roll20 tooling)
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

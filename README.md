@@ -1,0 +1,46 @@
+# Medieval Fantasy Adventure
+
+Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role-playing game. MFA provides an old-school feel while using the best modern mechanics.
+
+## Directory Outline
+`./MedievalFantasyAdventure/`</br>
+  |</br>
+  |--`Roll20CharSheet/`</br>
+  |</br>
+  |--`Roll20Scripts/`</br>
+  |</br>
+  |--`Rules/`</br>
+
+  `Roll20CharSheet` is for the development of the MFA Character sheet for the Roll20 VTT.</br>
+  `Roll20Scripts` is the folder for development of all the tools to run MFA in Roll20 VTT.</br>
+  `Rules` is the folder where the MFA rules live.</br>
+
+## Tasks
+### Rules
+1. Create a git compatible document writing and publishing workflow
+    1. determine best file format for the basic writing - friendly to writer while writing and while reviewing diffs.
+    2. determine best tool to layout the base file into a PDF
+    3. make a script to make it easy to do
+    4. convert the MS Word doc into the text file
+2. migrate spells from `SRD5.1-CCBY4.0License.pdf` into the base rules
+    1. when a spell's casting time is listed as '1 action' or '1 bonus action' change to integer of 2 + the spell level
+    2. Make a note of spells with casting time of 'reaction', I need to make significant changes to these spells
+3. migrate monsters from `SRD5.1-CCBY4.0License.pdf` into the base rules
+    1. At the beginning of the monster section, add a table with the MFA attribute modifiers from 1 to 24
+    2. Change the abiity modifiers to match MFA rules i.e. STR 17 (+3) becomes STR 17 (+2)
+    3. Change 'Hit Points' value to Xd8 where X is twice their Challenge rating. (Example: Orc with Challenge 1/2 becomes Hit Points 1d8)
+    4. Remove the 'Challenge' line from each creature
+    5. Human review of all the monsters.
+4. Add full ability score table (Ability scores from 1-25)
+5. Review rules for consistency
+
+### Roll20 Character Sheet
+1. Human task - initial layout of sheet elements
+2. setup Roll20 character sheet sandbox to test the new sheet
+3. Create basic sheet (CSS, HTML elements)
+4. Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.)
+5. Create code to add and roll attacks
+6. Link spell use from attacks to spell prep. (i.e. on a roll that causes the spell to become unprepped, unprep the spell in the sheet. Also check that the spell is prepped before rolling, alerting the user that it is unprepped instead of rolling)
+7. Link actions that use limited resources to appropriate resource tracker.
+
+### Roll20 Tools
