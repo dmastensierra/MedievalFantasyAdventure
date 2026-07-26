@@ -28,7 +28,7 @@ rather than reappearing on the next run.
 
 ```powershell
 ./build.ps1              # build/MFA.pdf
-./build.ps1 -Watch       # rebuild continuously while you write
+./build.ps1 -Watch       # rebuild continuously while you write (src/, data/, template/)
 ./build.ps1 -Draft       # same, with a DRAFT watermark
 ./build.ps1 -Gaps        # list headings that have no content yet
 ./build.ps1 -Clean       # delete build/
@@ -42,6 +42,12 @@ PATH:
 winget install JohnMacFarlane.Pandoc
 winget install Typst.Typst
 ```
+
+`-Watch` runs two watchers: `typst watch` for the template and the YAML in
+`data/`, and a child process that re-runs pandoc over `src/*.md`. Typst only
+watches files it reads itself, and `src/*.md` is pandoc's input, not
+Typst's — without the second watcher, editing prose does nothing. Ctrl+C
+stops both.
 
 Typst is pre-1.0 and its syntax still moves between minor releases, so
 `build.ps1` warns if the installed version is not 0.15.x. Pin it when

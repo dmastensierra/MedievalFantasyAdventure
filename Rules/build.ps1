@@ -15,8 +15,13 @@
     to a tagged release; see -Release.
 
 .PARAMETER Watch
-    Rebuild and refresh continuously as files change. Best paired with a PDF
-    viewer that reloads on change.
+    Rebuild continuously as files change — prose in src/, data in data/ and
+    the template alike. Best paired with a PDF viewer that reloads on change.
+
+    Two things have to watch for this to work. `typst watch` only sees files
+    Typst itself reads, which does not include src/*.md: those are pandoc's
+    input, and pandoc has already finished by then. So -Watch also starts a
+    child process that re-converts changed chapters.
 
 .PARAMETER Draft
     Stamp every page with a DRAFT watermark.
@@ -40,6 +45,9 @@
 [CmdletBinding()]
 param(
     [switch]$Watch,
+    # Internal: the src/ half of -Watch, run in a child process.
+    [switch]$WatchSourcesOnly,
+    [int]$ParentPid,
     [switch]$Draft,
     [switch]$Clean,
     [switch]$Gaps,
@@ -152,8 +160,40 @@ function Build-Generated {
         '// Chapter order follows the numeric prefix on the files in Rules/src/.'
         ''
     )
-    Set-Content -Path (Join-Path $GenDir 'chapters.typ') `
-        -Value ($header + $includes) -Encoding utf8NoBOM
+    # Only rewrite when the list actually changes. Touching this file on
+    # every pass would make `typst watch` recompile in a loop.
+    $chaptersPath = Join-Path $GenDir 'chapters.typ'
+    $wanted = ($header + $includes) -join "`n"
+    $current = if (Test-Path $chaptersPath) { (Get-Content $chaptersPath -Raw) -replace "`r`n", "`n" } else { '' }
+    if ($current.TrimEnd("`n") -ne $wanted.TrimEnd("`n")) {
+        Set-Content -Path $chaptersPath -Value $wanted -Encoding utf8NoBOM
+    }
+}
+
+# `typst watch` only watches what Typst itself reads: the template, the YAML
+# in data/, and the generated chapters. It never sees src/*.md, because
+# pandoc converts those and pandoc is not running any more. This loop is the
+# missing half — it re-converts changed chapters, which then makes Typst
+# notice. Run in a child process alongside the watch so both stay live.
+function Watch-Sources {
+    param([int]$ParentPid)
+    Write-Host 'watching src/ for changes...' -ForegroundColor DarkGray
+    while ($true) {
+        # Stop when the build that started this one is gone, so a hard kill
+        # of the parent does not leave this running forever.
+        if ($ParentPid -and -not (Get-Process -Id $ParentPid -ErrorAction SilentlyContinue)) {
+            return
+        }
+        try {
+            Build-Generated
+        }
+        catch {
+            # A half-saved file can make pandoc fail; report it and keep
+            # watching rather than dropping out of the loop.
+            Write-Warning $_.Exception.Message
+        }
+        Start-Sleep -Milliseconds 400
+    }
 }
 
 function Invoke-Typst {
@@ -169,11 +209,34 @@ function Invoke-Typst {
     if ($Version) { $typstArgs += @('--input', "version=$Version") }
     $typstArgs += @($Template, $Output)
 
-    & typst @typstArgs
-    if ($LASTEXITCODE -ne 0) { throw 'typst failed' }
+    if (-not $Watch) {
+        & typst @typstArgs
+        if ($LASTEXITCODE -ne 0) { throw 'typst failed' }
+        return
+    }
+
+    # Watch mode needs both halves running: this process runs `typst watch`
+    # in the foreground so its output stays visible, and a child process
+    # re-converts src/*.md whenever it changes.
+    $hostExe = (Get-Process -Id $PID).Path
+    $sources = Start-Process -FilePath $hostExe -PassThru -WindowStyle Hidden `
+        -ArgumentList @(
+            '-NoProfile', '-File', $PSCommandPath,
+            '-WatchSourcesOnly', '-ParentPid', $PID
+        )
+    try {
+        & typst @typstArgs
+    }
+    finally {
+        if ($sources -and -not $sources.HasExited) {
+            Stop-Process -Id $sources.Id -Force -ErrorAction SilentlyContinue
+        }
+    }
 }
 
 # ------------------------------------------------------------------ dispatch
+
+if ($WatchSourcesOnly) { Watch-Sources -ParentPid $ParentPid; return }
 
 if ($Clean) { Invoke-Clean; return }
 
