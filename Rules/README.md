@@ -13,6 +13,11 @@ template/*.typ  layout ---------------------------------------------'
 ## Building
 
 ```powershell
+python tools/srd_index.py             # index every spell in the SRD PDF
+python tools/srd_index.py --reactions # the ones that need rewriting by hand
+```
+
+```powershell
 ./build.ps1              # build/MFA.pdf
 ./build.ps1 -Watch       # rebuild continuously while you write
 ./build.ps1 -Draft       # same, with a DRAFT watermark

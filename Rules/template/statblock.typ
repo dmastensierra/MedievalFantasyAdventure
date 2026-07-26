@@ -37,28 +37,33 @@
   ritual: false,
   body,
 ) = block(breakable: true, above: 1.1em, below: 1.1em, width: 100%)[
-  #text(font: display-font, size: 11pt, weight: "bold", fill: accent-light)[#name]
-  #if ritual [ #text(size: 8pt, fill: muted, style: "italic")[(ritual)]]
+  // The name and the stat lines stay together — splitting a four-line
+  // header across a column break makes a spell very hard to scan. The
+  // description below is free to break.
+  #block(breakable: false, width: 100%)[
+    #text(font: display-font, size: 11pt, weight: "bold", fill: accent-light)[#name]
+    #if ritual [ #text(size: 8pt, fill: muted, style: "italic")[(ritual)]]
 
-  #v(-0.35em)
-  #text(size: 8.25pt, style: "italic", fill: muted)[
-    #if tier == 0 [#school cantrip] else [Tier #tier #school]
-    #if lists.len() > 0 [ · #lists.join(", ")]
+    #v(-0.35em)
+    #text(size: 8.25pt, style: "italic", fill: muted)[
+      #if tier == 0 [#school cantrip] else [Tier #tier #school]
+      #if lists.len() > 0 [ · #lists.join(", ")]
+    ]
+
+    #v(0.2em)
+    #set par(first-line-indent: 0em, leading: 0.5em)
+    #set text(size: 8.5pt)
+    #grid(
+      columns: (auto, 1fr),
+      column-gutter: 0.6em,
+      row-gutter: 0.45em,
+      text(weight: "bold")[Casting Time], format-casting-time(casting-time),
+      text(weight: "bold")[Range], [#range],
+      text(weight: "bold")[Components], format-components(components),
+      text(weight: "bold")[Duration],
+      [#if concentration [Concentration, ]#duration],
+    )
   ]
-
-  #v(0.2em)
-  #set par(first-line-indent: 0em, leading: 0.5em)
-  #set text(size: 8.5pt)
-  #grid(
-    columns: (auto, 1fr),
-    column-gutter: 0.6em,
-    row-gutter: 0.45em,
-    text(weight: "bold")[Casting Time], format-casting-time(casting-time),
-    text(weight: "bold")[Range], [#range],
-    text(weight: "bold")[Components], format-components(components),
-    text(weight: "bold")[Duration],
-    [#if concentration [Concentration, ]#duration],
-  )
 
   #v(0.3em)
   #set par(first-line-indent: (amount: 1.1em, all: false), leading: 0.6em)

@@ -25,7 +25,19 @@ still an open design decision — see the note in the file.
 
 ## `spells/*.yaml`
 
-Grouped by tier and list. Top-level key is `spells:`.
+One file per tier — `cantrips.yaml`, `tier-1.yaml`, … — with `lists` saying
+which spell lists each spell appears on. Top-level key is `spells:`.
+
+Tier is the unit of organisation rather than list, because a spell can be on
+several lists at once (Detect Magic is Divine, Primal and Arcane) and would
+otherwise have to be written out three times. A chapter section that covers
+one list filters at render time:
+
+```
+#render-spells("/data/spells/tier-1.yaml", list: "Divine")
+```
+
+Omit `list:` to render every spell in the file.
 
 | Field | Required | Notes |
 | --- | --- | --- |
@@ -33,7 +45,7 @@ Grouped by tier and list. Top-level key is `spells:`.
 | `tier` | yes | `0` for a cantrip |
 | `school` | | Enchantment, Evocation, … |
 | `lists` | | `[Divine]`, `[Divine, Arcane]`, … |
-| `casting-time` | | An integer number of segments, or a string. MFA replaces 5e's "1 action" and "1 bonus action" with `2 + tier`. Spells that were a *reaction* need rewriting, so leave them as the string `reaction` and they print verbatim. |
+| `casting-time` | | An integer number of segments, or a string. MFA replaces 5e's "1 action" and "1 bonus action" with `2 + tier`. Any other SRD casting time carries over verbatim — Mending is `1 minute` in the SRD and stays that way. Spells that were a *reaction* need rewriting; leave them as the string `reaction` and they print verbatim. |
 | `range` | | Free text |
 | `components` | | `letters: [V, S, M]` plus optional `material:` |
 | `duration` | | Free text |

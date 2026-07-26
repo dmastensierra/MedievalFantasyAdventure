@@ -1,0 +1,28 @@
+# Tier 2 spells.
+#
+# Casting time is 4 for anything the SRD cast as an action or bonus action
+# (README task 2.1: 2 + tier). See Rules/data/README.md for the fields.
+
+spells:
+  - name: Acid Arrow
+    tier: 2
+    school: evocation
+    lists: [Arcane]
+    casting-time: 4
+    range: 90 feet
+    components:
+      letters: [V, S, M]
+      material: powdered rhubarb leaf and an adder's stomach
+    duration: Instantaneous
+    text: |
+      A shimmering green arrow streaks toward a target within range and bursts
+      in a spray of acid. Make a ranged spell attack against the target. On a
+      hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at
+      the end of its next turn. On a miss, the arrow splashes the target with
+      acid for half as much of the initial damage and no damage at the end of
+      its next turn.
+    # The prose version still said "At Higher Levels" and talked about spell
+    # slots; reworded to tiers to match every other spell in the book.
+    higher-tiers: |
+      When you cast this spell at 3rd tier or higher, the damage (both initial
+      and later) increases by 1d4 for each tier above 2nd.

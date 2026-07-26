@@ -1,0 +1,176 @@
+# Cantrips (tier 0).
+#
+# One file per tier; `lists` says which spell lists a cantrip appears on, so
+# a chapter can render the whole tier or filter to one list. See
+# Rules/data/README.md for the field reference.
+#
+# Casting times follow README task 2.1: what 5e wrote as "1 action" or
+# "1 bonus action" becomes 2 + the spell's tier, so a cantrip is 2. Anything
+# the SRD gave a real duration keeps it — Mending is 1 minute in the SRD and
+# stays 1 minute here.
+
+spells:
+  - name: Control Normal Fire
+    tier: 0
+    school: transmutation
+    lists: [Arcane]
+    # Not an SRD spell — MFA original. Cast as an action, so 2 by the same rule.
+    casting-time: 2
+    range: 60 feet
+    components:
+      letters: [S]
+    duration: Instantaneous, 1 hour, or until fuel is consumed
+    text: |
+      A small normal fire such as a torch or campfire can be started,
+      extinguished, made smaller, or made larger.
+
+      - Extinguishing a fire will cease all burning and the fuel and ash will
+        be at ambient temperature. Extinguishing a fire is an instantaneous
+        effect.
+      - Starting a small fire is instantaneous and the fire will last as long
+        as it has fuel.
+      - You may shrink the fire causing it to have half the light range and
+        consume fuel at one half the rate. The effect will last for the lesser
+        of one hour or the fuel is consumed.
+      - You may enlarge the fire giving it double the light range and consuming
+        fuel at twice the rate. This effect will last for the lesser of one
+        hour or until all the fuel is consumed.
+
+  - name: Dancing Lights
+    tier: 0
+    school: evocation
+    lists: [Arcane]
+    casting-time: 2
+    range: 120 feet
+    components:
+      letters: [V, S, M]
+      material: a bit of phosphorus or wychwood, or a glowworm
+    duration: up to 1 minute
+    concentration: true
+    text: |
+      You create up to four torch-sized lights within range, making them appear
+      as torches, lanterns, or glowing orbs that hover in the air for the
+      duration. You can also combine the four lights into one glowing vaguely
+      humanoid form of Medium size. Whichever form you choose, each light sheds
+      dim light in a 10-foot radius.
+
+      As a bonus action on your turn, you can move the lights up to 60 feet to
+      a new spot within range. A light must be within 20 feet of another light
+      created by this spell, and a light winks out if it exceeds the spell's
+      range.
+
+  - name: Guidance
+    tier: 0
+    school: divination
+    lists: [Divine, Primal]
+    casting-time: 2
+    range: Touch
+    components:
+      letters: [V, S]
+    duration: up to 1 minute
+    concentration: true
+    text: |
+      You touch one willing creature. Once before the spell ends, the target
+      can roll a d4 and add the number rolled to one ability check of its
+      choice. It can roll the die before or after making the ability check. The
+      spell then ends.
+
+  - name: Light
+    tier: 0
+    school: evocation
+    lists: [Divine, Arcane]
+    casting-time: 2
+    range: Touch
+    components:
+      letters: [V, M]
+      material: a firefly or phosphorescent moss
+    duration: 1 hour
+    text: |
+      You touch one object that is no larger than 10 feet in any dimension.
+      Until the spell ends, the object sheds bright light in a 20-foot radius
+      and dim light for an additional 20 feet. The light can be colored as you
+      like. Completely covering the object with something opaque blocks the
+      light. The spell ends if you cast it again or dismiss it as an action.
+
+      If you target an object held or worn by a hostile creature, that creature
+      must succeed on a Dexterity saving throw to avoid the spell.
+
+  - name: Mending
+    tier: 0
+    school: transmutation
+    lists: [Divine, Primal, Arcane]
+    # 1 minute in the SRD, not an action, so task 2.1 does not apply.
+    casting-time: 1 minute
+    range: Touch
+    components:
+      letters: [V, S, M]
+      material: two lodestones
+    duration: Instantaneous
+    text: |
+      This spell repairs a single break or tear in an object you touch, such as
+      a broken chain link, two halves of a broken key, a torn cloak, or a
+      leaking wineskin. As long as the break or tear is no larger than 1 foot
+      in any dimension, you mend it, leaving no trace of the former damage.
+
+      This spell can physically repair a magic item or construct, but the spell
+      can't restore magic to such an object.
+
+  - name: Resistance
+    tier: 0
+    school: abjuration
+    lists: [Divine]
+    casting-time: 2
+    range: Touch
+    components:
+      letters: [V, S, M]
+      material: a miniature cloak
+    duration: up to 1 minute
+    concentration: true
+    text: |
+      You touch one willing creature. Once before the spell ends, the target
+      can roll a d4 and add the number rolled to one saving throw of its
+      choice. It can roll the die before or after making the saving throw. The
+      spell then ends.
+
+  - name: Spare the Dying
+    tier: 0
+    school: necromancy
+    lists: [Divine]
+    casting-time: 2
+    range: Touch
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      You touch a creature that has less than 0 hit points but is still alive.
+      The creature becomes stable. This spell has no effect on undead or
+      constructs.
+
+  - name: Thaumaturgy
+    tier: 0
+    school: transmutation
+    lists: [Divine]
+    casting-time: 2
+    range: 30 feet
+    components:
+      letters: [V]
+    duration: Up to 1 minute
+    text: |
+      You manifest a minor wonder, a sign of supernatural power, within range.
+      You create one of the following magical effects within range:
+
+      - Your voice booms up to three times as loud as normal for 1 minute.
+      - You cause flames to flicker, brighten, dim, or change color for 1
+        minute.
+      - You cause harmless tremors in the ground for 1 minute.
+      - You create an instantaneous sound that originates from a point of your
+        choice within range, such as a rumble of thunder, the cry of a raven,
+        or ominous whispers.
+      - You instantaneously cause an unlocked door or window to fly open or
+        slam shut.
+      - You alter the appearance of your eyes for 1 minute.
+      - Any similar effect.
+
+      If you cast this spell multiple times, you can have up to three of its
+      1-minute effects active at a time, and you can dismiss such an effect as
+      an action.

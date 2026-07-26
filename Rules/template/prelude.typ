@@ -27,11 +27,21 @@
 // Call these from a chapter, e.g.
 //
 //     ```{=typst}
-//     #render-spells("/data/spells/tier-1-divine.yaml")
+//     #render-spells("/data/spells/cantrips.yaml")
 //     ```
 
-#let render-spells(path) = {
-  for s in yaml(path).spells {
+// `list` filters to one spell list, so a chapter section such as "Tier 1
+// Divine Spells" can draw from the whole tier's file:
+//
+//     #render-spells("/data/spells/tier-1.yaml", list: "Divine")
+//
+// Omit it to render every spell in the file.
+#let render-spells(path, list: none) = {
+  let all = yaml(path).spells
+  let selected = if list == none { all } else {
+    all.filter(s => list in s.at("lists", default: ()))
+  }
+  for s in selected {
     spell(
       name: s.name,
       tier: s.at("tier", default: 0),
