@@ -573,7 +573,7 @@ A creature that has died can't regain hit points until magic such as the *revivi
 At or below 0 HP a character is mortally wounded, goes to level 5 exhaustion, loses all prepared spells, and is *unconscious*.
 For each round after being brought to 0 or fewer hit points the character must make a death save on each round.
 For each failed save the character loses 3 HP, and at -10 or fewer HP the character is dead.
-Death saves are DC10 and adjusted only by the character's constitution modifier.
+Death saves are DC10 and adjusted only by the character's constitution modifier. If a character sustains damage while subject to death saves the death save automatically fails.
 
 If the character takes damage that would take them below -10 HP, that character is slain, and only powerful divine magic can bring them back from the dead.
 
@@ -595,7 +595,9 @@ During combat non-player characters and monsters may need to check morale to det
 Player Characters **never** check morale.
 
 NPCs and Monsters have morale scores set by the judge based on several factors.
-Typically, this is based on monster level and an adjustment for the creatures' nature - Goblins are well known to be cowards and thus have a low morale score of -2. Creatures with greater bravery and discipline have higher scores, for example hobgoblins have a morale of +2. NPCs, such as retainers have morale scores determined by having a base score that is modified according to how they have been treated.
+Typically, this is based on monster level and an adjustment for the creatures' nature - Goblins are well known to be cowards and thus have a low morale score of -2. 
+Creatures with greater bravery and discipline have higher scores, for example hobgoblins have a morale of +2. 
+NPCs, such as retainers have morale scores determined by having a base score that is modified according to how they have been treated.
 Your judge has details on how to determine a retainer's morale.
 
 Morale checks are made in the following cases:
@@ -614,4 +616,4 @@ The judge will grant disadvantage or advantage when one side has a clear advanta
 Casualties include creatures who are incapacitated i.e. unconscious, stunned, paralyzed, petrified, or dead.
 Restrained creatures may be considered casualties depending on the situation.
 
-The judge will determine how the failing creature behaves according to the circumstances.
+The judge will determine how the failing creatures behave according to the circumstances.

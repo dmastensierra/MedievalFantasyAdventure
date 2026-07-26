@@ -1,5 +1,9 @@
 # Adventuring
 
+## Saving Throws
+During your adventuring career there will be many dangers that weill require a saving throw.
+Saving throws 
+
 ## Experience and Leveling
 
 +-----------------------+-----------+
@@ -46,16 +50,10 @@
 | 425,000               | 20        |
 +-----------------------+-----------+
 
-Experience points are given in one of two ways and depends on the type of game being played.
-For Heroic adventure, experience points are given for the successful use of adventuring skills.
-This includes defeating foes, sneaking past guards, overcoming obstacles, solving puzzles, and any other activity that brings the player characters closer to their goals.
-For a more swords and sorcery type game, experience is awarded for the value of treasure returned to civilization and for spending said treasure.
-In the swords and sorcery mode, each player should discuss with the judge what type of spending is appropriate for gaining XP; for example, a paladin or cleric giving to their holy order, a barbarian buying civilized goods for his tribe, a thief paying guild fees, and for most everyone buying food and drinks for their "friends" at the local watering hole.
-The judge and players should discuss which method will be used before the campaign begins.
-
-I recommend between 4 and 5 adventures per level.
-This is enough adventuring for most players to become comfortable with their character's capabilities before gaining new capabilities.
-This is also fast enough that the players do not become bored or frustrated.
+Experience points are given for a combination of the successful use of adventuring skills, the value of treasure returned to civilization and for spending said treasure.
+Use of adventuring skills includes defeating foes, sneaking past guards, overcoming obstacles, solving puzzles, and any other activity that brings the player characters closer to their goals.
+For spending treasure, each player should discuss with the judge what type of spending is appropriate for gaining XP; for example, a paladin or cleric giving to their holy order, a barbarian buying civilized goods for his tribe, a mage donating books, and for most everyone buying food and drinks for their "friends" at the local watering hole.
+The general rule for spending gold for XP being that the funds do not go to another PC nor does the PC (or party) derive any benefit beyond goodwill.
 
 When a character has enough experience to gain a level, two weeks must be spent in training, study, prayer, or other appropriate activities to gain the level.
 Finding a teacher to help reduces the time required to one week but may entail other costs which the judge will inform you of.

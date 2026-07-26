@@ -19,20 +19,18 @@ When the paladin first calls for the sword, you should tell the player how long 
 
 *Designer note: I am an avid fan of playing paladins and far too often I have not received a holy sword despite playing to a very high level.
 Thus, I have added a mechanism for a paladin to pray for one and become aware of how to obtain it.
-Additionally, the Judge must balance the power of the holy weapon and the paladin getting the holy weapon before he retires, that is he should have a long adventuring career still in front of him.*
+Additionally, the Judge must balance the power of the holy weapon and the paladin getting the holy weapon before he retires, that is, he should have a long adventuring career still in front of him.*
 
 ## Awarding experience
-
-We provide two methods for determining how much experience to award characters, the Heroic method and the Swords and Sorcery method.
-The first is recommended for campaigns where the purpose of adventures is heroism where the characters are rewarded for overcoming challenges.
-The Swords & Sorcery option is provided for campaigns where getting and spending (or losing) loot is the purpose of the game.
 
 While MFA provides tables of how much XP to award for each specific activity, the judge should adjust the XP numbers based on role-play and general gameplay.
 If a player's character is nearing a level-up, but the player is still having difficulty remembering how to use the character's features and skills, then XP should be greatly reduced!
 Likewise, if a player is playing a paladin with questionable or no honor, XP should be withheld.
 On the other hand, if a player is showing mastery of the character's capabilities and is roleplaying the character very well, then award extra XP.
 
-### Heroic
+I recommend between 4 and 5 adventures per level.
+This is enough adventuring for most players to become comfortable with their character's capabilities before gaining new capabilities.
+This is also fast enough that the players do not become bored or frustrated.
 
 Experience is awarded for creatures defeated, traps disabled, locks picked, ancient prophecies translated, puzzles solved, and so forth.
 Or in other words when PCs use their skills and abilities to overcome obstacles.
@@ -86,13 +84,12 @@ A creature is considered overcome if it has been killed, captured, runs away, sn
 | 20+           | 7000+1000/level | 31+           | 3100+300/DC   |
 +---------------+-----------------+---------------+---------------+
 
-### Swords & Sorcery
-
 Award 1 XP for each 1 GP worth of treasure brought to civilization AND safety to the group.
 
 Each character is also awarded 1 XP for each GP worth of treasure that is lost, given away to worthy *institutions*, spent foolishly, spent wisely, or whatever according to each PC's character.
-Examples include clerics and paladins donating to their order, the thief paying guild fees, the wizard buying books, the barbarian drinking to excess or buying the goods of civilization and sending them home.
+Examples include clerics and paladins donating to their order, the wizard buying books, the barbarian drinking to excess or buying the goods of civilization and sending them home.
 In other words, the character "buys" experience points with their hard-earned treasure, but it must be in keeping with the PC's character and should be role-played.
+Likewise the character should not gain much more benefit than goodwill.
 
 ## Higher Level Play
 

@@ -11,14 +11,14 @@
 modifiers:
   # Rows below are taken verbatim from the ability score table in
   # "Brandon 5e.docx" (Character Creation -> Ability Scores).
-  - { min: 3, max: 3, modifier: -3 }
-  - { min: 4, max: 5, modifier: -2 }
-  - { min: 6, max: 8, modifier: -1 }
-  - { min: 9, max: 12, modifier: 0 }
-  - { min: 13, max: 15, modifier: +1 }
-  - { min: 16, max: 17, modifier: +2 }
-  - { min: 18, max: 19, modifier: +3 }
-  - { min: 20, max: 20, modifier: +4 }
+  # - { min: 3, max: 3, modifier: -3 }
+  # - { min: 4, max: 5, modifier: -2 }
+  # - { min: 6, max: 8, modifier: -1 }
+  # - { min: 9, max: 12, modifier: 0 }
+  # - { min: 13, max: 15, modifier: +1 }
+  # - { min: 16, max: 17, modifier: +2 }
+  # - { min: 18, max: 19, modifier: +3 }
+  # - { min: 20, max: 20, modifier: +4 }
 
   # README tasks 3.1 and 4 call for the table to cover 1--24 and 1--25
   # respectively, but the source document stops at 3--20. Scores 1--2 and
@@ -34,3 +34,17 @@ modifiers:
   # - { min: 25, max: 25, modifier: +7 }
   #
   # Uncomment and adjust once the progression above 20 is settled.
+  - { min: 1, max: 1, modifier: -5 }
+  - { min: 2, max: 2, modifier: -4 }
+  - { min: 3, max: 3, modifier: -3 }
+  - { min: 4, max: 5, modifier: -2 }
+  - { min: 6, max: 8, modifier: -1 }
+  - { min: 9, max: 12, modifier: 0 }
+  - { min: 13, max: 15, modifier: +1 }
+  - { min: 16, max: 17, modifier: +2 }
+  - { min: 18, max: 19, modifier: +3 }
+  - { min: 20, max: 20, modifier: +4 }
+  - { min: 21, max: 22, modifier: +5 }
+  - { min: 23, max: 23, modifier: +6 }
+  - { min: 24, max: 24, modifier: +7 }
+  - { min: 25, max: 25, modifier: +8 }

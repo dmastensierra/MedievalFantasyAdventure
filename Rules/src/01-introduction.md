@@ -10,6 +10,22 @@ The second goal of this ruleset is to have a set of rules that bring the best of
 The third goal is to have a system that allows much less magic in the world while still maintaining a fantastic feel.
 Thus, unlike any of the d20 based versions of D&D, most classes have no spell casting.
 
+## Differences from 5e and AD&D
+- There are fewer playable races
+- While skills are heavily taken from 5e, there are more skills, toolkits are re-made into ancillary skills, and expertise does not follow 5e's doubling of proficiency bonus.
+- These rules encourage the player to describe what they want to do rather than say they are using a skill, and clarify how to use skills in creative ways.
+- Magic is neither Vancian nor 5e spell slots, but is instead heavily influenced by Dungeon Crawl Classics and Shadowdark.
+  The intent is to make magic more chaotic and unreliable, instead of an alternate form of technology.
+- Rest is completely re-done, it is far more difficult to get the necessary rest to heal and recover spells. 
+  In order to heal or regain spells, one must get a *good* rest, which requires a DC check.
+- Death is a mix of the AD&D Zero Hit Points rule (DMG pg. 82) and 5e. 
+  Unlike 5e, a character who is brought to 0 HP (or lower) will not be able to rejoin combat or do much of anything for a long time.
+  The effects of being injured to 0 HP or less include severe exhaustion and inability to heal even with most healing magic.
+- Spells and spell power are reconsidered.
+  In a very hand-wavy fashion, spell power correlates to E=mc^2^ such that spells that, for example, create food and water are not available until much higher levels.
+  The intent is to make wilderness exploration more difficult, enabling adventures where nature becomes a formidable foe.
+- Those character classes that would be half-casters in 5e or get spells at high level in AD&D get no spells at all.
+
 ## The Judge
 
 In other games there is a gamemaster, dungeon master, or storyteller.

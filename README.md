@@ -26,13 +26,13 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
     1. when a spell's casting time is listed as '1 action' or '1 bonus action' change to integer of 2 + the spell level
     2. Make a note of spells with casting time of 'reaction', I need to make significant changes to these spells
 3. migrate monsters from `SRD5.1-CCBY4.0License.pdf` into the base rules
-    1. At the beginning of the monster section, add a table with the MFA attribute modifiers from 1 to 24
+    1. At the beginning of the monster section, add a table with the MFA attribute modifiers from 1 to 25
     2. Change the abiity modifiers to match MFA rules i.e. STR 17 (+3) becomes STR 17 (+2)
     3. Change 'Hit Points' value to Xd8 where X is twice their Challenge rating. (Example: Orc with Challenge 1/2 becomes Hit Points 1d8)
     4. Remove the 'Challenge' line from each creature
-    5. Human review of all the monsters.
-4. Add full ability score table (Ability scores from 1-25)
-5. Review rules for consistency
+    5. Add a Morale: field to each monster. Initialize with 0.
+    6. Human review of all the monsters and modification of morale scores.
+4. Review rules for consistency
 
 ### Roll20 Character Sheet
 1. Human task - initial layout of sheet elements

@@ -32,17 +32,17 @@ Some spells and magic items increase scores temporarily, either for a short peri
 Some rare and hard to find magics may grant permanent increases.
 Your judge will give you those details when they come up.
 
-### Strength
+- **Strength** describes how much power your body can bring to bear wielding a melee weapon, how far you can jump,  how much weight you can carry, and how difficult it is for you to open stuck doors.
 
-### Dexterity
+- **Dexterity** describes hand-eye coordination, agility, reflexes, and fine-motor control of your hands and feet.  
 
-### Constitution
+- **Constitution** describes your body's ability to handle poison, fight off disease, and endurance.
 
-### Intelligence
+- **Intelligence** describes your ability to learn, reasoning, memory, and ability to use arcane magic.
 
-### Wisdom
+- **Wisdom** describes your perceptiveness, willpower, and ability to use divine or primal magic.
 
-### Charisma
+- **Charisma** describes your force of personality, persuasiveness, and personal magnetism. 
 
 ## Choose a Race
 
@@ -63,7 +63,21 @@ Demi-human races (Dwarf, Elf, Halfling) give specific race-based advantages, whi
 Also note that there are ability score requirements for the demi-human races.
 
 ## Develop a Background
+MFA assumes that beginning characters have just finished their apprenticeships or training and have just reached adulthood. 
+MFA is also quite deadly to adventurers.
+Backgrounds should be limited to a couple of sentences and provide just enough information to explain how you came to have adventuring skills.
+If you are expecting to multi-class, describe in a couple sentences how you have gained the capabilities of each class.
+Above all, talk things through with the judge.
 
 ## Choose a Class
+Character class describes what profession you have as an adventurer.
+Select a class that you would like to play, noting what skills the class gives.
+Each class has *mandatory* skills that everyone of that class learns and *chosen* skills where you will pick a few skills from a longer list of skills available.
+Some classes allow you to pick *expertise* in one or more skills.
+Also note what class features you get.
+If you are playing a spell-caster check with your judge to see what spells are available to you.
+
+Once you know what class you are, roll for hit points and record them on your character sheet.
 
 ## Choose Equipment
+Based on your class, roll for starting wealth and then acquire the gear you wish to start adventuring with.

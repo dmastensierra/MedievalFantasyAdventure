@@ -425,7 +425,7 @@ Some speaking dragons are also literate and spell-using.
 
 All dragons emanate a fear aura.
 Just the sight or sound of a dragon is enough to bring foreboding.
-Within 240' creatures must make a Wisdom save or become *afraid*.
+Within 240' creatures must make a Wisdom save or become *frightened*.
 Within 60' creatures must make another Wisdom save, becoming *terrified* or *paralyzed* with fear.
 DCs vary with dragon type.
 
@@ -474,4 +474,4 @@ Each eyestalk has one magic power chosen by the judge or rolled from the followi
 No two eyestalks on an eye will have the same power.
 The Eye can only use 3 eye-stalk eyes each round and cannot use an eye power within its anti-magic cone.
 
-[^1]: The judge's section has suggestions for running gambling.
+

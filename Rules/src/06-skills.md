@@ -40,7 +40,6 @@ The ancillary skills tend to be craft and artisanal trade skills where an advent
 For example, an adventurer with smithy skill could repair metal armor but would have difficulty making a full suit of plate armor, and even that would be ill-fitting and of mediocre quality.
 A character may not gain expertise in *ancillary* skills.
 On the other hand, the adventurer can become a master of core skills, such as lock picking or riding.
-Ancillary skills are marked with an asterisk.
 
 Many skills can be used in conjunction with each other, and a few must be used together.
 Some are listed below, such as the requirement that performing music for a crowd would require having the music skill then rolling a performance check.
@@ -53,6 +52,7 @@ Some skills require equipment or tools to do certain tasks.
 If the ideal equipment is not available, the judge may allow a skill check but with disadvantage or the judge may disallow the check altogether.
 For example, a thief may be able to pick a lock without thieves' tools using small bits of metal and taking more time.
 
+### Core skills
 **Acrobatics (Dex)** -- Tumbling, swinging, contortion, rope walking, and other body motions requiring superior agility, balance, and flexibility.
 
 **Alchemy** **(Int)** - With alchemy skill, alchemist's supplies, and the right ingredients an adventurer can do many useful things, such as creating a puff of smoke, starting a fire, neutralize acid, identify a poison, and with some arcana skill identify a potion.
@@ -69,16 +69,10 @@ For example, a thief may be able to pick a lock without thieves' tools using sma
 Athletics only applies to climbing when there are plentiful, obvious handholds and footholds.
 Technical climbing is covered by the *climbing* skill.
 
-**Brewing & Vinting (Int)\*** - A character with this skill will be able to assess the quality of the beer or wine.
-Given enough downtime and the proper gear, a character can make a passable beer or wine.
-
 **Calligraphy (Int \| Dex)** -- From preparing inks and quills to drawing the most delicate illuminations, the calligrapher can write a manuscript that is both legible and beautiful.
 The calligrapher may also be able to determine the age, authenticity, and/or origin of a document.
 
 **Cards (Int)** -- The person proficient in cards knows the rules to several strategic and luck-based card games, can efficiently shuffle cards, and can generally perform well at card games.
-
-**Carpentry\*** - The person proficient in carpentry can repair wooden items and can make simple wood structures.
-This skill also allows one to determine the quality of a wooden item.
 
 **Cartography (Int \| Dex)** -- Reading and making maps.
 This skill allows a person to make fairly accurate maps and do basic surveying.
@@ -93,9 +87,6 @@ This skill represents the appropriate game for the culture of the area the chara
 **Climbing (Str)** -- Climbing up shear walls with only a few, small finger and toe holds.
 This is technical climbing.
 Rope handling skill, rope, and pitons used in conjunction with the climbing skill can mitigate damage from a fall.
-
-**Cobbler\*** - This is one of the least heroic, yet most important skills an adventuring group can have.
-Being able to repair one's boots after stepping on a spike trap or in a black pudding is particularly important.
 
 **Deception (Chr)** -- the ability to convincingly hide the truth, either verbally or through your actions.
 This deception can encompass everything from misleading others through ambiguity to telling outright lies.
@@ -125,14 +116,8 @@ Normally the check is made based on charisma, but if a character is attempting t
 You might deduce the location of a hidden object, discern from the appearance of a wound what kind of weapon dealt it, or determine the weakest point in a tunnel that could cause it to collapse.
 Poring through ancient scrolls in search of a hidden fragment of knowledge might also call for an Intelligence (Investigation) check.
 
-**Leather Working\***
-
 **Lock Picking (Dex \| Int)** -- one of the thief's core skills, lock picking usually requires thieves' tools, and allows the proficient character to pick locks.
 Lock picking is usually a matter of dexterity, but the judge may decide that some locks require more intelligence, such as puzzle locks.
-
-**Masonry & Stone Working\***
-
-**Medicine\* (Wis \| Int)** - A medicine check lets you try to stabilize a dying companion or diagnose an illness.
 
 **Music (Dex \| Int)** -- Music skill gives the character the ability to play one or more musical instruments, sing, compose tunes, and learn songs from others easily.
 
@@ -141,9 +126,7 @@ As a guide for which check would be required, the individual members of an orche
 
 **Nature (Int)** -- the ability to recall information about terrain, plants, animals, weather, and natural cycles.
 
-**Navigation (Int)** -- the ability to determine where you are based on star positions,
-
-**Painting\***
+**Navigation (Int)** -- the ability to determine where you are based on star positions.
 
 **Perception (Wis)** -- the ability to notice things through seeing, hearing, smelling, or feeling.
 This is awareness of one's surroundings and the ability to tell when something is 'not right'.
@@ -162,9 +145,7 @@ Of course, if such a bold character rolls a failure, the king would banish the c
 
 **Poisoning (Int)** -- one of the core assassin skills, this skill includes the knowledge to recognize various poisons, craft poisons, and how to best employ the poison.
 
-**Pottery\***
-
-**Religion** -- Your Intelligence (Religion) check measures your ability to recall lore about deities, rites and prayers, religious hierarchies, holy symbols, and the practices of secret cults.
+**Religion (Int)** -- Your Intelligence (Religion) check measures your ability to recall lore about deities, rites and prayers, religious hierarchies, holy symbols, and the practices of secret cults.
 
 **Riding** -- While it is assumed that all PCs can ride a horse (or pony for smaller PCs), only characters with proficiency in this skill can fight from the back of a mount, stay on a mount in difficult circumstances, get on or off the mount in an unusual manner, or urge a mount into greater feats of speed and/or endurance.
 Also, this skill is required for flying mounts!
@@ -180,20 +161,45 @@ These two skills are often learned at the same time.
 **Sleight of Hand (Dex)** - Whenever you attempt an act of legerdemain or manual trickery, such as planting something on someone else or concealing an object on your person, make a Dexterity (Sleight of Hand) check.
 The judge might also call for a Dexterity (Sleight of Hand) check to determine whether you can lift a coin purse off another person or slip something out of another person's pocket.
 
-**Smithing\*** - This skill allows a character to maintain and repair metal objects including armor and weapons.
-
 **Stealth (Dex)** -- Make a Dexterity (Stealth) check when you attempt to conceal yourself from enemies, slink past guards, slip away without being noticed, or sneak up on someone without being seen or heard.
+Stealth tends to be either moving silently or hiding.
+When you try to hide there must be somewhere to hide, something that obscures or camouflages you.
+In a dungeon lit only by a couple torches or lanterns, there are many shadows near the edge of the light to hide in.
+You may also try to hide from a specific creature but not from others around you.
+For example, hiding in a crowd.
 
 **Survival (Wis)** - The judge might ask you to make a Wisdom (Survival) check to follow tracks, hunt wild game, guide your group through frozen wastelands, identify signs that owlbears live nearby, predict the weather, or avoid quicksand and other natural hazards.
-
-**Tinkering\* (Dex \| Int)**
 
 **Traps** -- This skill includes the ability to set traps, fashion snares, and disarm traps.
 Disarming traps may be helped by or even require a set of thieves' tools or similar.
 
-**Weaving & Sewing\***
+### Ancillary Skills
+**Brewing & Vinting (Int)** - A character with this skill will be able to assess the quality of the beer or wine.
+Given enough downtime and the proper gear, a character can make a passable beer or wine.
 
-**Woodworking\***
+**Carpentry** - The person proficient in carpentry can repair wooden items and can make simple wood structures.
+This skill also allows one to determine the quality of a wooden item.
+
+**Cobbler** - This is one of the least heroic, yet most important skills an adventuring group can have.
+Being able to repair one's boots after stepping on a spike trap or in a black pudding is particularly important.
+
+**Leather Working**
+
+**Masonry & Stone Working**
+
+**Medicine (Wis \| Int)** - A medicine check lets you try to stabilize a dying companion or diagnose an illness.
+
+**Painting**
+
+**Pottery**
+
+**Smithing** - This skill allows a character to maintain and repair metal objects including armor and weapons.
+
+**Tinkering (Dex \| Int)**
+
+**Weaving & Sewing**
+
+**Woodworking**
 
 ## Weapon Proficiencies
 
@@ -201,7 +207,8 @@ Your race and class give you weapon proficiencies.
 
 ## Weapon Specialization
 
-Fighters and assassins can specialize in weapons.
+Fighters and assassins can specialize in weapons. 
+This is equivelant to having expertise for proficiency bonus.
 Specialization is by weapon class, though there are some weapon classes that have only one weapon.
 
 - **One Handed Axes** -- hand axe, battle axe (one handed)
@@ -277,7 +284,7 @@ These are just examples, and the judge may alter the exact values as the judge s
 ### Chaining skills
 
 There are cases where using one skill may increase the chance that another skill will succeed.
-Our thief, just back from looting that chest decides to go gambling\*[^1], being of dubious morality, he decides he wants to cheat.
+Our thief, just back from looting that chest decides to go gambling\*[^1]. Being of dubious morality, he decides he wants to cheat.
 The thief describes how he will cheat as follows: "I carefully observe how the dealer and other players are paying attention or not to best determine when to slip the right cards into and out of my hand to increase my odds of winning."
 The judge determines that there are three skill checks required -- first Insight to when to use Sleight of Hand to then get better odds of winning.
 The judge determines that the dealer is pretty experienced and is hard to read, so the Insight is DC18, then if the insight is successful grants advantage on using sleight of hand (dealer's passive perception is DC14) to pocket cards and return them to his hand.
@@ -330,3 +337,5 @@ There may be cases where it is not possible to help, cases where you can help bu
 The thief trying to pick a small lock is unable to be helped, there is no room for another hand.
 The bard distracts the guard requiring a Performance check to give the thief advantage on trying to sneak by.
 Two fighters try to force the door together giving advantage to the stronger fighter's bashing check.
+
+[^1]: The judge's section has suggestions for running gambling.
