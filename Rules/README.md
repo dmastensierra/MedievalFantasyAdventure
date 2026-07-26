@@ -15,7 +15,12 @@ template/*.typ  layout ---------------------------------------------'
 ```powershell
 python tools/srd_index.py             # index every spell in the SRD PDF
 python tools/srd_index.py --reactions # the ones that need rewriting by hand
+python tools/srd_migrate.py           # show what a migration would add
+python tools/srd_migrate.py --write   # add missing spells to data/spells/
 ```
+
+`srd_migrate.py` only ever *adds* spells it cannot find by name, so it is
+safe to re-run and never overwrites hand-written wording.
 
 ```powershell
 ./build.ps1              # build/MFA.pdf
@@ -168,6 +173,26 @@ git config diff.word.textconv "pandoc --to=markdown"
 `./build.ps1 -Gaps` lists headings with nothing under them — 13 at the time
 of the conversion, all of them pre-existing gaps in the Word document rather
 than conversion damage.
+
+### Spells needing hand attention
+
+The SRD migration left four kinds of entry that a script cannot finish:
+
+- **Reaction casting times** — Counterspell, Feather Fall, Hellish Rebuke
+  and Shield. Their casting time is the string `reaction` and prints
+  verbatim (README task 2.2).
+- **No spell list** — Branding Smite, Compulsion, Divine Favor, Eldritch
+  Blast, Enthrall, Find Steed, Glibness, Hellish Rebuke, Heroism, Hunter's
+  Mark and Vicious Mockery have `lists: []`. In 5e only a bard, paladin,
+  ranger, sorcerer or warlock could cast them, and MFA has none of those.
+  Assign them a list or delete the entry.
+- **Flattened tables** — Animate Objects, Confusion, Reincarnate and
+  Control Weather each contain a table that the PDF text layer renders as a
+  run-on sentence. They need rebuilding as real tables.
+- **Dropped text** — the PDF's text layer omits "for each slo[t]" from
+  Animal Friendship. Restored by hand against the printed SRD, and marked
+  with a comment in the data file. It is the only instance a scan for stray
+  single letters turned up, but it shows the text layer is not perfect.
 
 One other thing carried over from the conversion still wants a decision:
 

@@ -25,8 +25,13 @@ still an open design decision — see the note in the file.
 
 ## `spells/*.yaml`
 
-One file per tier — `cantrips.yaml`, `tier-1.yaml`, … — with `lists` saying
-which spell lists each spell appears on. Top-level key is `spells:`.
+One file per tier — `cantrips.yaml`, `tier-1.yaml` … `tier-9.yaml` — with
+`lists` saying which spell lists each spell appears on. Entries are
+alphabetical. Top-level key is `spells:`.
+
+Most entries were migrated from the SRD by `Rules/tools/srd_migrate.py`.
+Edit them freely: the tool only ever *adds* spells it cannot already find by
+name, so hand-written wording survives a re-run.
 
 Tier is the unit of organisation rather than list, because a spell can be on
 several lists at once (Detect Magic is Divine, Primal and Arcane) and would

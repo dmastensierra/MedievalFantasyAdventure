@@ -10,6 +10,41 @@
 # stays 1 minute here.
 
 spells:
+  - name: Acid Splash
+    tier: 0
+    school: conjuration
+    lists: [Arcane]
+    casting-time: 2
+    range: 60 feet
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      You hurl a bubble of acid.
+      Choose one creature within range, or choose two creatures within range that are within 5 feet of each other.
+      A target must succeed on a Dexterity saving throw or take 1d6 acid damage.
+
+      This spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).
+
+  - name: Chill Touch
+    tier: 0
+    school: necromancy
+    lists: [Arcane]
+    casting-time: 2
+    range: 120 feet
+    components:
+      letters: [V, S]
+    duration: 1 round
+    text: |
+      You create a ghostly, skeletal hand in the space of a creature within range.
+      Make a ranged spell attack against the creature to assail it with the chill of the grave.
+      On a hit, the target takes 1d8 necrotic damage, and it can't regain hit points until the start of your next turn.
+      Until then, the hand clings to the target.
+
+      If you hit an undead target, it also has disadvantage on attack rolls against you until the end of your next turn.
+
+      This spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).
+
   - name: Control Normal Fire
     tier: 0
     school: transmutation
@@ -59,6 +94,58 @@ spells:
       created by this spell, and a light winks out if it exceeds the spell's
       range.
 
+  - name: Druidcraft
+    tier: 0
+    school: transmutation
+    lists: [Primal]
+    casting-time: 2
+    range: 30 feet
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      Whispering to the spirits of nature, you create one of the following effects within range:
+
+      - You create a tiny, harmless sensory effect that predicts what the weather will be at your location for the next 24 hours. The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on. This effect persists for 1 round.
+      - You instantly make a flower blossom, a seed pod open, or a leaf bud bloom.
+      - You create an instantaneous, harmless sensory effect, such as falling leaves, a puff of wind, the sound of a small animal, or the faint odor of skunk. The effect must fit in a 5-foot cube.
+      - You instantly light or snuff out a candle, a torch, or a small campfire.
+
+  - name: Eldritch Blast
+    tier: 0
+    school: evocation
+    lists: []
+    casting-time: 2
+    range: 120 feet
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      A beam of crackling energy streaks toward a creature within range.
+      Make a ranged spell attack against the target.
+      On a hit, the target takes 1d10 force damage.
+
+      The spell creates more than one beam when you reach higher levels: two beams at 5th level, three beams at 11th level, and four beams at 17th level.
+      You can direct the beams at the same target or at different ones.
+      Make a separate attack roll for each beam.
+
+  - name: Fire Bolt
+    tier: 0
+    school: evocation
+    lists: [Arcane]
+    casting-time: 2
+    range: 120 feet
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      You hurl a mote of fire at a creature or object within range.
+      Make a ranged spell attack against the target.
+      On a hit, the target takes 1d10 fire damage.
+      A flammable object hit by this spell ignites if it isn't being worn or carried.
+
+      This spell's damage increases by 1d10 when you reach 5th level (2d10), 11th level (3d10), and 17th level (4d10).
+
   - name: Guidance
     tier: 0
     school: divination
@@ -95,6 +182,26 @@ spells:
       If you target an object held or worn by a hostile creature, that creature
       must succeed on a Dexterity saving throw to avoid the spell.
 
+  - name: Mage Hand
+    tier: 0
+    school: conjuration
+    lists: [Arcane]
+    casting-time: 2
+    range: 30 feet
+    components:
+      letters: [V, S]
+    duration: 1 minute
+    text: |
+      A spectral, floating hand appears at a point you choose within range.
+      The hand lasts for the duration or until you dismiss it as an action.
+      The hand vanishes if it is ever more than 30 feet away from you or if you cast this spell again.
+
+      You can use your action to control the hand.
+      You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial.
+      You can move the hand up to 30 feet each time you use it.
+
+      The hand can't attack, activate magic items, or carry more than 10 pounds.
+
   - name: Mending
     tier: 0
     school: transmutation
@@ -115,6 +222,122 @@ spells:
       This spell can physically repair a magic item or construct, but the spell
       can't restore magic to such an object.
 
+  - name: Message
+    tier: 0
+    school: transmutation
+    lists: [Arcane]
+    casting-time: 2
+    range: 120 feet
+    components:
+      letters: [V, S, M]
+      material: a short piece of copper wire
+    duration: 1 round
+    text: |
+      You point your finger toward a creature within range and whisper a message.
+      The target (and only the target) hears the message and can reply in a whisper that only you can hear.
+
+      You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier.
+      Magical silence, 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood blocks the spell.
+      The spell doesn't have to follow a straight line and can travel freely around corners or through openings.
+
+  - name: Minor Illusion
+    tier: 0
+    school: illusion
+    lists: [Arcane]
+    casting-time: 2
+    range: 30 feet
+    components:
+      letters: [S, M]
+      material: a bit of fleece
+    duration: 1 minute
+    text: |
+      You create a sound or an image of an object within range that lasts for the duration.
+      The illusion also ends if you dismiss it as an action or cast this spell again.
+
+      If you create a sound, its volume can range from a whisper to a scream.
+      It can be your voice, someone else's voice, a lion's roar, a beating of drums, or any other sound you choose.
+      The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.
+
+      If you create an image of an object---such as a chair, muddy footprints, or a small chest---it must be no larger than a 5-foot cube.
+      The image can't create sound, light, smell, or any other sensory effect.
+      Physical interaction with the image reveals it to be an illusion, because things can pass through it.
+
+      If a creature uses its action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC.
+      If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.
+
+  - name: Poison Spray
+    tier: 0
+    school: conjuration
+    lists: [Arcane, Primal]
+    casting-time: 2
+    range: 10 feet
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      You extend your hand toward a creature you can see within range and project a puff of noxious gas from your palm.
+      The creature must succeed on a Constitution saving throw or take 1d12 poison damage.
+
+      This spell's damage increases by 1d12 when you reach 5th level (2d12), 11th level (3d12), and 17th level (4d12).
+
+  - name: Prestidigitation
+    tier: 0
+    school: transmutation
+    lists: [Arcane]
+    casting-time: 2
+    range: 10 feet
+    components:
+      letters: [V, S]
+    duration: Up to 1 hour
+    text: |
+      This spell is a minor magical trick that novice spellcasters use for practice.
+      You create one of the following magical effects within range:
+
+      - You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor.
+      - You instantaneously light or snuff out a candle, a torch, or a small campfire.
+      - You instantaneously clean or soil an object no larger than 1 cubic foot.
+      - You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour.
+      - You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour.
+      - You create a nonmagical trinket or an illusory image that can fit in your hand and that lasts until the end of your next turn. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action.
+
+  - name: Produce Flame
+    tier: 0
+    school: conjuration
+    lists: [Primal]
+    casting-time: 2
+    range: Self
+    components:
+      letters: [V, S]
+    duration: 10 minutes
+    text: |
+      A flickering flame appears in your hand.
+      The flame remains there for the duration and harms neither you nor your equipment.
+      The flame sheds bright light in a 10-foot radius and dim light for an additional 10 feet.
+      The spell ends if you dismiss it as an action or if you cast it again.
+
+      You can also attack with the flame, although doing so ends the spell.
+      When you cast this spell, or as an action on a later turn, you can hurl the flame at a creature within 30 feet of you.
+      Make a ranged spell attack.
+      On a hit, the target takes 1d8 fire damage.
+
+      This spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).
+
+  - name: Ray of Frost
+    tier: 0
+    school: evocation
+    lists: [Arcane]
+    casting-time: 2
+    range: 60 feet
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      A frigid beam of blue-white light streaks toward a creature within range.
+      Make a ranged spell attack against the target.
+      On a hit, it takes 1d8 cold damage, and its speed is reduced by 10 feet until the start of your next turn.
+
+      The spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).
+
   - name: Resistance
     tier: 0
     school: abjuration
@@ -131,6 +354,55 @@ spells:
       can roll a d4 and add the number rolled to one saving throw of its
       choice. It can roll the die before or after making the saving throw. The
       spell then ends.
+
+  - name: Sacred Flame
+    tier: 0
+    school: evocation
+    lists: [Divine]
+    casting-time: 2
+    range: 60 feet
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      Flame-like radiance descends on a creature that you can see within range.
+      The target must succeed on a Dexterity saving throw or take 1d8 radiant damage.
+      The target gains no benefit from cover for this saving throw.
+
+      The spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).
+
+  - name: Shillelagh
+    tier: 0
+    school: transmutation
+    lists: [Primal]
+    casting-time: 2
+    range: Touch
+    components:
+      letters: [V, S, M]
+      material: "mistletoe, a shamrock leaf, and a club or quarterstaff"
+    duration: 1 minute
+    text: |
+      The wood of a club or quarterstaff you are holding is imbued with nature's power.
+      For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls of melee attacks using that weapon, and the weapon's damage die becomes a d8.
+      The weapon also becomes magical, if it isn't already.
+      The spell ends if you cast it again or if you let go of the weapon.
+
+  - name: Shocking Grasp
+    tier: 0
+    school: evocation
+    lists: [Arcane]
+    casting-time: 2
+    range: Touch
+    components:
+      letters: [V, S]
+    duration: Instantaneous
+    text: |
+      Lightning springs from your hand to deliver a shock to a creature you try to touch.
+      Make a melee spell attack against the target.
+      You have advantage on the attack roll if the target is wearing armor made of metal.
+      On a hit, the target takes 1d8 lightning damage, and it can't take reactions until the start of its next turn.
+
+      The spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).
 
   - name: Spare the Dying
     tier: 0
@@ -174,3 +446,33 @@ spells:
       If you cast this spell multiple times, you can have up to three of its
       1-minute effects active at a time, and you can dismiss such an effect as
       an action.
+
+  - name: True Strike
+    tier: 0
+    school: divination
+    lists: [Arcane]
+    casting-time: 2
+    range: 30 feet
+    components:
+      letters: [S]
+    duration: up to 1 round
+    concentration: true
+    text: |
+      You extend your hand and point a finger at a target in range.
+      Your magic grants you a brief insight into the target's defenses.
+      On your next turn, you gain advantage on your first attack roll against the target, provided that this spell hasn't ended.
+
+  - name: Vicious Mockery
+    tier: 0
+    school: enchantment
+    lists: []
+    casting-time: 2
+    range: 60 feet
+    components:
+      letters: [V]
+    duration: Instantaneous
+    text: |
+      You unleash a string of insults laced with subtle enchantments at a creature you can see within range.
+      If the target can hear you (though it need not understand you), it must succeed on a Wisdom saving throw or take 1d4 psychic damage and have disadvantage on the next attack roll it makes before the end of its next turn.
+
+      This spell's damage increases by 1d4 when you reach 5th level (2d4), 11th level (3d4), and 17th level (4d4).
