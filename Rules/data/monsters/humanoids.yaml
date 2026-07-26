@@ -19,11 +19,798 @@
 # recompute hit points later.
 
 monsters:
+  - name: Acolyte
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 10
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 14, cha: 11 }
+    skills: "Medicine +4, Religion +2"
+    senses: passive Perception 12
+    languages: any one language (usually Common)
+    traits:
+      - name: Spellcasting
+        text: |
+            The acolyte is a 1st-level spellcaster.
+            Its spellcasting ability is Wisdom (spell save DC 12, +4 to hit with spell attacks).
+            The acolyte has following cleric spells prepared: Cantrips (at will): light, sacred flame, thaumaturgy 1st level (3 slots): bless, cure wounds, sanctuary
+    actions:
+      - name: Club
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 2 (1d4) bludgeoning damage.
+            Acolytes are junior members of a clergy, usually answerable to a priest.
+            They perform a variety of functions in a temple and are granted minor spellcasting power by their deities.
+
+  - name: Archmage
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 12  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 12 (15 with mage armor)
+    hp: 24d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 14, con: 12, int: 20, wis: 15, cha: 16 }
+    saves: "Int +9, Wis +6"
+    skills: "Arcana +13, History +13 Damage Resistance damage from spells; nonmagical bludgeoning, piercing, and slashing (from stoneskin)"
+    senses: passive Perception 12
+    languages: any six languages
+    traits:
+      - name: Magic Resistance
+        text: |
+            The archmage has advantage on saving throws against spells and other magical effects.
+      - name: Spellcasting
+        text: |
+            The archmage is an 18th-level spellcaster.
+            Its spellcasting ability is Intelligence (spell save DC 17, +9 to hit with spell attacks).
+            The archmage can cast disguise self and invisibility at will and has the following wizard spells prepared: Cantrips (at will): fire bolt, light, mage hand, prestidigitation, shocking grasp 1st level (4 slots): detect magic, identify, mage armor,* magic missile 2nd level (3 slots): detect thoughts, mirror image, misty step 3rd level (3 slots): counterspell, fly, lightning bolt 4th level (3 slots): banishment, fire shield, stoneskin* 5th level (3 slots): cone of cold, scrying, wall of force 6th level (1 slot): globe of invulnerability 7th level (1 slot): teleport 8th level (1 slot): mind blank* 9th level (1 slot): time stop *The archmage casts these spells on itself before combat.
+    actions:
+      - name: Dagger
+        text: |
+            _Melee or Ranged Weapon Attack:_ +6 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+            Archmages are powerful (and usually quite old) spellcasters dedicated to the study of the arcane arts.
+            Benevolent ones counsel kings and queens, while evil ones rule as tyrants and pursue lichdom.
+            Those who are neither good nor evil sequester themselves in remote towers to practice their magic without interruption.
+            An archmage typically has one or more apprentice mages, and an archmage's abode has numerous magical wards and guardians to discourage interlopers.
+
+  - name: Assassin
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any non-good alignment
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 15 (studded leather)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 11, dex: 16, con: 14, int: 13, wis: 11, cha: 10 }
+    saves: "Dex +6, Int +4"
+    skills: "Acrobatics +6, Deception +3, Perception +3, Stealth +9"
+    damage-resistances: poison
+    senses: passive Perception 13
+    languages: Thieves' cant plus any two languages
+    traits:
+      - name: Assassinate
+        text: |
+            During its first turn, the assassin has advantage on attack rolls against any creature that hasn't taken a turn.
+            Any hit the assassin scores against a surprised creature is a critical hit.
+      - name: Evasion
+        text: |
+            If the assassin is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, the assassin instead takes no damage if it succeeds on the saving throw, and only half damage if it fails.
+      - name: Sneak Attack
+        text: |
+            Once per turn, the assassin deals an extra 14 (4d6) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the assassin that isn't incapacitated and the assassin doesn't have disadvantage on the attack roll.
+    actions:
+      - name: Multiattack
+        text: |
+            The assassin makes two shortsword attacks.
+      - name: Shortsword
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one.
+      - name: Light Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +6 to hit, range 80/320 ft., one target. _Hit:_ 7 (1d8 + 3) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one.
+            Trained in the use of poison, assassins are remorseless killers who work for nobles, guildmasters, sovereigns, and anyone else who can afford them.
+
+  - name: Bandit
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any non-lawful alignment
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 12 (leather armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 11, dex: 12, con: 12, int: 10, wis: 10, cha: 10 }
+    senses: passive Perception 10
+    languages: any one language (usually Common)
+    actions:
+      - name: Scimitar
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) slashing damage.
+      - name: Light Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +3 to hit, range 80 ft./320 ft., one target. _Hit:_ 5 (1d8 + 1) piercing damage.
+            Bandits rove in gangs and are sometimes led by thugs, veterans, or spellcasters.
+            Not all bandits are evil.
+            Oppression, drought, disease, or famine can often drive otherwise honest folk to a life of banditry.
+            Pirates are bandits of the high seas.
+            They might be freebooters interested only in treasure and murder, or they might be privateers sanctioned by the crown to attack and plunder an enemy nation's vessels.
+
+  - name: Bandit Captain
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any non-lawful alignment
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 15 (studded leather)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 15, dex: 16, con: 14, int: 14, wis: 11, cha: 14 }
+    saves: "Str +4, Dex +5, Wis +2"
+    skills: "Athletics +4, Deception +4"
+    senses: passive Perception 10
+    languages: any two languages
+    actions:
+      - name: Multiattack
+        text: |
+            The captain makes three melee attacks: two with its scimitar and one with its dagger.
+            Or the captain makes two ranged attacks with its daggers.
+      - name: Scimitar
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) slashing damage.
+      - name: Dagger
+        text: |
+            _Melee or Ranged Weapon Attack:_ +5 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 5 (1d4 + 3) piercing damage.
+    reactions:
+      - name: Parry
+        text: |
+            The captain adds 2 to its AC against one melee attack that would hit it.
+            To do so, the captain must see the attacker and be wielding a melee weapon.
+            It takes a strong personality, ruthless cunning, and a silver tongue to keep a gang of bandits in line.
+            The bandit captain has these qualities in spades.
+            In addition to managing a crew of selfish malcontents, the pirate captain is a variation of the bandit captain, with a ship to protect and command.
+            To keep the crew in line, the captain must mete out rewards and punishment on a regular basis.
+            More than treasure, a bandit captain or pirate captain craves infamy.
+            A prisoner who appeals to the captain's vanity or ego is more likely to be treated fairly than a prisoner who does not or claims not to know anything of the captain's colorful reputation.
+
+  - name: Berserker
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any chaotic alignment
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 13 (hide armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 16, dex: 12, con: 17, int: 9, wis: 11, cha: 9 }
+    senses: passive Perception 10
+    languages: any one language (usually Common)
+    traits:
+      - name: Reckless
+        text: |
+            At the start of its turn, the berserker can gain advantage on all melee weapon attack rolls during that turn, but attack rolls against it have advantage until the start of its next turn.
+    actions:
+      - name: Greataxe
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 9 (1d12 + 3) slashing damage.
+            Hailing from uncivilized lands, unpredictable berserkers come together in war parties and seek conflict wherever they can find it.
+
+  - name: Bugbear
+    size: Medium
+    kind: humanoid (goblinoid)
+    alignment: chaotic evil
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: "16 (hide armor, shield)"
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 15, dex: 14, con: 13, int: 8, wis: 11, cha: 9 }
+    skills: "Stealth +6, Survival +2"
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: "Common, Goblin"
+    traits:
+      - name: Brute
+        text: |
+            A melee weapon deals one extra die of its damage when the bugbear hits with it (included in the attack).
+      - name: Surprise Attack
+        text: |
+            If the bugbear surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 7 (2d6) damage from the attack.
+    actions:
+      - name: Morningstar
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 11 (2d8 + 2) piercing damage.
+      - name: Javelin
+        text: |
+            _Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 9 (2d6 + 2) piercing damage in melee or 5 (1d6 + 2) piercing damage at range.
+
+  - name: Commoner
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -6
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }
+    senses: passive Perception 10
+    languages: any one language (usually Common)
+    actions:
+      - name: Club
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 2 (1d4) bludgeoning damage.
+            Commoners include peasants, serfs, slaves, servants, pilgrims, merchants, artisans, and hermits.
+
+  - name: Cult Fanatic
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any non-good alignment
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 13 (leather armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 11, dex: 14, con: 12, int: 10, wis: 13, cha: 14 }
+    skills: "Deception +4, Persuasion +4, Religion +2"
+    senses: passive Perception 11
+    languages: any one language (usually Common)
+    traits:
+      - name: Dark Devotion
+        text: |
+            The fanatic has advantage on saving throws against being charmed or frightened.
+      - name: Spellcasting
+        text: |
+            The fanatic is a 4th-level spellcaster.
+            Its spellcasting ability is Wisdom (spell save DC 11, +3 to hit with spell attacks).
+            The fanatic has the following cleric spells prepared: Cantrips (at will): light, sacred flame, thaumaturgy 1st level (4 slots): command, inflict wounds, shield of faith 2nd level (3 slots): hold person, spiritual weapon
+    actions:
+      - name: Multiattack
+        text: |
+            The fanatic makes two melee attacks.
+      - name: Dagger
+        text: |
+            _Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 20/60 ft., one creature. _Hit:_ 4 (1d4 + 2) piercing damage.
+            Fanatics are often part of a cult's leadership, using their charisma and dogma to influence and prey on those of weak will.
+            Most are interested in personal power above all else.
+
+  - name: Cultist
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any non-good alignment
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 12 (leather armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 11, dex: 12, con: 10, int: 10, wis: 11, cha: 10 }
+    skills: "Deception +2, Religion +2"
+    senses: passive Perception 10
+    languages: any one language (usually Common)
+    traits:
+      - name: Dark Devotion
+        text: |
+            The cultist has advantage on saving throws against being charmed or frightened.
+    actions:
+      - name: Scimitar
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d6 + 1) slashing damage.
+            Cultists swear allegiance to dark powers such as elemental princes, demon lords, or archdevils.
+            Most conceal their loyalties to avoid being ostracized, imprisoned, or executed for their beliefs.
+            Unlike evil acolytes, cultists often show signs of insanity in their beliefs and practices.
+
+  - name: Drow
+    size: Medium
+    kind: humanoid (elf)
+    alignment: neutral evil
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 15 (chain shirt)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 14, con: 10, int: 11, wis: 11, cha: 12 }
+    skills: "Perception +2, Stealth +4"
+    senses: "darkvision 120 ft., passive Perception 12"
+    languages: "Elvish, Undercommon"
+    traits:
+      - name: Fey Ancestry
+        text: |
+            The drow has advantage on saving throws against being charmed, and magic can't put the drow to sleep.
+      - name: Innate Spellcasting
+        text: |
+            The drow's spellcasting ability is Charisma (spell save DC 11).
+            It can innately cast the following spells, requiring no material components: At will: dancing lights 1/day each: darkness, faerie fire Sunlight Sensitivity.
+            While in sunlight, the drow has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.
+    actions:
+      - name: Shortsword
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Hand Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour.
+            If the saving throw fails by 5 or more, the target is also unconscious while poisoned in this way.
+            The target wakes up if it takes damage or if another creature takes an action to shake it awake.
+
+  - name: Druid
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 3
+    ac: 11 (16 with barkskin)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 12, con: 13, int: 12, wis: 15, cha: 11 }
+    skills: "Medicine +4, Nature +3, Perception +4"
+    senses: passive Perception 14
+    languages: Druidic plus any two languages
+    traits:
+      - name: Spellcasting
+        text: |
+            The druid is a 4th-level spellcaster.
+            Its spellcasting ability is Wisdom (spell save DC 12, +4 to hit with spell attacks).
+            It has the following druid spells prepared: Cantrips (at will): druidcraft, produce flame, shillelagh 1st level (4 slots): entangle, longstrider, speak with animals, thunderwave 2nd level (3 slots): animal messenger, barkskin
+    actions:
+      - name: Quarterstaff
+        text: |
+            _Melee Weapon Attack:_ +2 to hit (+4 to hit with shillelagh), reach 5 ft., one target. _Hit:_ 3 (1d6) bludgeoning damage, 4 (1d8) bludgeoning damage if wielded with two hands, or 6 (1d8 + 2) bludgeoning damage with shillelagh.
+            Druids dwell in forests and other secluded wilderness locations, where they protect the natural world from monsters and the encroachment of civilization.
+            Some are tribal shamans who heal the sick, pray to animal spirits, and provide spiritual guidance.
+
+  - name: Duergar
+    size: Medium
+    kind: humanoid (dwarf)
+    alignment: lawful evil
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 3
+    ac: "16 (scale mail, shield)"
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 25 ft.
+    abilities: { str: 14, dex: 11, con: 14, int: 11, wis: 10, cha: 9 }
+    damage-resistances: poison
+    senses: "darkvision 120 ft., passive Perception 10"
+    languages: "Dwarvish, Undercommon"
+    traits:
+      - name: Duergar Resilience
+        text: |
+            The duergar has advantage on saving throws against poison, spells, and illusions, as well as to resist being charmed or paralyzed.
+      - name: Sunlight Sensitivity
+        text: |
+            While in sunlight, the duergar has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.
+    actions:
+      - name: Enlarge (Recharges after a Short or Long Rest)
+        text: |
+            For 1 minute, the duergar magically increases in size, along with anything it is wearing or carrying.
+            While enlarged, the duergar is Large, doubles its damage dice on Strength-based weapon attacks (included in the attacks), and makes Strength checks and Strength saving throws with advantage.
+            If the duergar lacks the room to become Large, it attains the maximum size possible in the space available.
+      - name: War Pick
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8 + 2) piercing damage, or 11 (2d8 + 2) piercing damage while enlarged.
+      - name: Javelin
+        text: |
+            _Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage, or 9 (2d6 + 2) piercing damage while enlarged.
+      - name: Invisibility (Recharges after a Short or Long Rest)
+        text: |
+            The duergar magically turns invisible until it attacks, casts a spell, or uses its Enlarge, or until its concentration is broken, up to 1 hour (as if concentrating on a spell).
+            Any equipment the duergar wears or carries is invisible with it.
+
+  - name: Gladiator
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: "16 (studded leather, shield)"
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 18, dex: 15, con: 16, int: 10, wis: 12, cha: 15 }
+    saves: "Str +7, Dex +5, Con +6"
+    skills: "Athletics +10, Intimidation +5"
+    senses: passive Perception 11
+    languages: any one language (usually Common)
+    traits:
+      - name: Brave
+        text: |
+            The gladiator has advantage on saving throws against being frightened.
+      - name: Brute
+        text: |
+            A melee weapon deals one extra die of its damage when the gladiator hits with it (included in the attack).
+    actions:
+      - name: Multiattack
+        text: |
+            The gladiator makes three melee attacks or two ranged attacks.
+      - name: Spear
+        text: |
+            _Melee or Ranged Weapon Attack:_ +7 to hit, reach 5 ft. and range 20/60 ft., one target. _Hit:_ 11 (2d6 + 4) piercing damage, or 13 (2d8 + 4) piercing damage if used with two hands to make a melee attack.
+      - name: Shield Bash
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one creature. _Hit:_ 9 (2d4 + 4) bludgeoning damage.
+            If the target is a Medium or smaller creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.
+    reactions:
+      - name: Parry
+        text: |
+            The gladiator adds 3 to its AC against one melee attack that would hit it.
+            To do so, the gladiator must see the attacker and be wielding a melee weapon.
+            Gladiators battle for the entertainment of raucous crowds.
+            Some gladiators are brutal pit fighters who treat each match as a life-or-death struggle, while others are professional duelists who command huge fees but rarely fight to the death.
+
+  - name: Gnoll
+    size: Medium
+    kind: humanoid (gnoll)
+    alignment: chaotic evil
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: "15 (hide armor, shield)"
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 14, dex: 12, con: 11, int: 6, wis: 10, cha: 7 }
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: Gnoll
+    traits:
+      - name: Rampage
+        text: |
+            When the gnoll reduces a creature to 0 hit points with a melee attack on its turn, the gnoll can take a bonus action to move up to half its speed and make a bite attack.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d4 + 2) piercing damage.
+      - name: Spear
+        text: |
+            _Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) piercing damage if used with two hands to make a melee attack.
+      - name: Longbow
+        text: |
+            _Ranged Weapon Attack:_ +3 to hit, range 150/600 ft., one target. _Hit:_ 5 (1d8 + 1) piercing damage.
+
+  - name: "Gnome, Deep (Svirfneblin)"
+    size: Small
+    kind: humanoid (gnome)
+    alignment: neutral good
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 0
+    ac: 15 (chain shirt)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 20 ft.
+    abilities: { str: 15, dex: 14, con: 14, int: 12, wis: 10, cha: 9 }
+    skills: "Investigation +3, Perception +2, Stealth +4"
+    senses: "darkvision 120 ft., passive Perception 12"
+    languages: "Gnomish, Terran, Undercommon"
+    traits:
+      - name: Stone Camouflage
+        text: |
+            The gnome has advantage on Dexterity (Stealth) checks made to hide in rocky terrain.
+      - name: Gnome Cunning
+        text: |
+            The gnome has advantage on Intelligence, Wisdom, and Charisma saving throws against magic.
+      - name: Innate Spellcasting
+        text: |
+            The gnome's innate spellcasting ability is Intelligence (spell save DC 11).
+            It can innately cast the following spells, requiring no material components: At will: nondetection (self only) 1/day each: blindness/deafness, blur, disguise self
+    actions:
+      - name: War Pick
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8 + 2) piercing damage.
+      - name: Poisoned Dart
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one creature. _Hit:_ 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute.
+            The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+  - name: Goblin
+    size: Small
+    kind: humanoid (goblinoid)
+    alignment: neutral evil
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: "15 (leather armor, shield)"
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 8, dex: 14, con: 10, int: 10, wis: 8, cha: 8 }
+    skills: Stealth +6
+    senses: "darkvision 60 ft., passive Perception 9"
+    languages: "Common, Goblin"
+    traits:
+      - name: Nimble Escape
+        text: |
+            The goblin can take the Disengage or Hide action as a bonus action on each of its turns.
+    actions:
+      - name: Scimitar
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) slashing damage.
+      - name: Shortbow
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, range 80/320 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+
+  - name: Grimlock
+    size: Medium
+    kind: humanoid (grimlock)
+    alignment: neutral evil
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 0
+    ac: 11
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 16, dex: 12, con: 12, int: 9, wis: 8, cha: 6 }
+    skills: "Athletics +5, Perception +3, Stealth +3"
+    condition-immunities: blinded
+    senses: "blindsight 30 ft. or 10 ft. while deafened (blind beyond this radius), passive Perception 13"
+    languages: Undercommon
+    traits:
+      - name: Blind Senses
+        text: |
+            The grimlock can't use its blindsight while deafened and unable to smell.
+      - name: Keen Hearing and Smell
+        text: |
+            The grimlock has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+      - name: Stone Camouflage
+        text: |
+            The grimlock has advantage on Dexterity (Stealth) checks made to hide in rocky terrain.
+    actions:
+      - name: Spiked Bone Club
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4 + 3) bludgeoning damage plus 2 (1d4) piercing damage.
+
+  - name: Guard
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: "16 (chain shirt, shield)"
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 13, dex: 12, con: 12, int: 10, wis: 11, cha: 10 }
+    skills: Perception +2
+    senses: passive Perception 12
+    languages: any one language (usually Common)
+    actions:
+      - name: Spear
+        text: |
+            _Melee or Ranged Weapon Attack:_ +3 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.
+            Guards include members of a city watch, sentries in a citadel or fortified town, and the bodyguards of merchants and nobles.
+
+  - name: Half-Red Dragon Veteran
+    size: Medium
+    kind: humanoid (human)
+    alignment: any alignment
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 18 (plate)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 16, dex: 13, con: 14, int: 10, wis: 11, cha: 10 }
+    skills: "Athletics +5, Perception +2"
+    damage-resistances: fire
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 12"
+    languages: "Common, Draconic"
+    actions:
+      - name: Multiattack
+        text: |
+            The veteran makes two longsword attacks.
+            If it has a shortsword drawn, it can also make a shortsword attack.
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands.
+      - name: Shortsword
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.
+      - name: Heavy Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +3 to hit, range 100/400 ft., one target. _Hit:_ 6 (1d10 + 1) piercing damage.
+      - name: Fire Breath (Recharge 5--6)
+        text: |
+            The veteran exhales fire in a 15-foot cone.
+            Each creature in that area must make a DC 15 Dexterity saving throw, taking 24 (7d6) fire damage on a failed save, or half as much damage on a successful one.
+
+  - name: Hobgoblin
+    size: Medium
+    kind: humanoid (goblinoid)
+    alignment: lawful evil
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: "18 (chain mail, shield)"
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 13, dex: 12, con: 12, int: 10, wis: 10, cha: 9 }
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: "Common, Goblin"
+    traits:
+      - name: Martial Advantage
+        text: |
+            Once per turn, the hobgoblin can deal an extra 7 (2d6) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the hobgoblin that isn't incapacitated.
+    actions:
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 5 (1d8 + 1) slashing damage, or 6 (1d10 + 1) slashing damage if used with two hands.
+      - name: Longbow
+        text: |
+            _Ranged Weapon Attack:_ +3 to hit, range 150/600 ft., one target. _Hit:_ 5 (1d8 + 1) piercing damage.
+
+  - name: Knight
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 18 (plate)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 16, dex: 11, con: 14, int: 11, wis: 11, cha: 15 }
+    saves: "Con +4, Wis +2"
+    senses: passive Perception 10
+    languages: any one language (usually Common)
+    traits:
+      - name: Brave
+        text: |
+            The knight has advantage on saving throws against being frightened.
+    actions:
+      - name: Multiattack
+        text: |
+            The knight makes two melee attacks.
+      - name: Greatsword
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) slashing damage.
+      - name: Heavy Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +2 to hit, range 100/400 ft., one target. _Hit:_ 5 (1d10) piercing damage.
+      - name: Leadership (Recharges after a Short or Long Rest)
+        text: |
+            For 1 minute, the knight can utter a special command or warning whenever a nonhostile creature that it can see within 30 feet of it makes an attack roll or a saving throw.
+            The creature can add a d4 to its roll provided it can hear and understand the knight.
+            A creature can benefit from only one Leadership die at a time.
+            This effect ends if the knight is incapacitated.
+    reactions:
+      - name: Parry
+        text: |
+            The knight adds 2 to its AC against one melee attack that would hit it.
+            To do so, the knight must see the attacker and be wielding a melee weapon.
+            Knights are warriors who pledge service to rulers, religious orders, and noble causes.
+            A knight's alignment determines the extent to which a pledge is honored.
+            Whether undertaking a quest or patrolling a realm, a knight often travels with an entourage that includes squires and hirelings who are commoners.
+
+  - name: Kobold
+    size: Small
+    kind: humanoid (kobold)
+    alignment: lawful evil
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -4
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 7, dex: 15, con: 9, int: 8, wis: 7, cha: 8 }
+    senses: "darkvision 60 ft., passive Perception 8"
+    languages: "Common, Draconic"
+    traits:
+      - name: Sunlight Sensitivity
+        text: |
+            While in sunlight, the kobold has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.
+      - name: Pack Tactics
+        text: |
+            The kobold has advantage on an attack roll against a creature if at least one of the kobold's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Dagger
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+      - name: Sling
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 4 (1d4 + 2) bludgeoning damage.
+
+  - name: Lizardfolk
+    size: Medium
+    kind: humanoid (lizardfolk)
+    alignment: neutral
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: "15 (natural armor, shield)"
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 30 ft."
+    abilities: { str: 15, dex: 10, con: 13, int: 7, wis: 12, cha: 7 }
+    skills: "Perception +3, Stealth +4, Survival +5"
+    senses: passive Perception 13
+    languages: Draconic
+    traits:
+      - name: Hold Breath
+        text: |
+            The lizardfolk can hold its breath for 15 minutes.
+    actions:
+      - name: Multiattack
+        text: |
+            The lizardfolk makes two melee attacks, each one with a different weapon.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Heavy Club
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) bludgeoning damage.
+      - name: Javelin
+        text: |
+            _Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Spiked Shield
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+
+  - name: Mage
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 6  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 12 (15 with mage armor)
+    hp: 12d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 9, dex: 14, con: 11, int: 17, wis: 12, cha: 11 }
+    saves: "Int +6, Wis +4"
+    skills: "Arcana +6, History +6"
+    senses: passive Perception 11
+    languages: any four languages
+    traits:
+      - name: Spellcasting
+        text: |
+            The mage is a 9th-level spellcaster.
+            Its spellcasting ability is Intelligence (spell save DC 14, +6 to hit with spell attacks).
+            The mage has the following wizard spells prepared: Cantrips (at will): fire bolt, light, mage hand, prestidigitation 1st level (4 slots): detect magic, mage armor, magic missile, shield 2nd level (3 slots): misty step, suggestion 3rd level (3 slots): counterspell, fireball, fly 4th level (3 slots): greater invisibility, ice storm 5th level (1 slot): cone of cold
+    actions:
+      - name: Dagger
+        text: |
+            _Melee or Ranged Weapon Attack:_ +5 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+            Mages spend their lives in the study and practice of magic.
+            Good-aligned mages offer counsel to nobles and others in power, while evil mages dwell in isolated sites to perform unspeakable experiments without interference.
+
+  - name: Merfolk
+    size: Medium
+    kind: humanoid (merfolk)
+    alignment: neutral
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 11
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "10 ft., swim 40 ft."
+    abilities: { str: 10, dex: 13, con: 12, int: 11, wis: 11, cha: 12 }
+    skills: Perception +2
+    senses: passive Perception 12
+    languages: "Aquan, Common"
+    traits:
+      - name: Amphibious
+        text: |
+            The merfolk can breathe air and water.
+    actions:
+      - name: Spear
+        text: |
+            _Melee or Ranged Weapon Attack:_ +2 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 3 (1d6) piercing damage, or 4 (1d8) piercing damage if used with two hands to make a melee attack.
+
+  - name: Noble
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -4
+    ac: 15 (breastplate)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 11, dex: 12, con: 11, int: 12, wis: 14, cha: 16 }
+    skills: "Deception +5, Insight +4, Persuasion +5"
+    senses: passive Perception 12
+    languages: any two languages
+    actions:
+      - name: Rapier
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 5 (1d8 + 1) piercing damage.
+    reactions:
+      - name: Parry
+        text: |
+            The noble adds 2 to its AC against one melee attack that would hit it.
+            To do so, the noble must see the attacker and be wielding a melee weapon.
+            Nobles wield great authority and influence as members of the upper class, possessing wealth and connections that can make them as powerful as monarchs and generals.
+            A noble often travels in the company of guards, as well as servants who are commoners.
+            The noble's statistics can also be used to represent courtiers who aren't of noble birth.
+
   - name: Orc
     size: Medium
     kind: humanoid (orc)
     alignment: chaotic evil
     srd-cr: 1/2 # source challenge rating; not printed
+    morale: 3
     ac: 13 (hide armor)
     hp: 1d8 # 2 x CR(1/2) = 1
     speed: 30 ft.
@@ -45,3 +832,426 @@ monsters:
         text: |
           _Melee or Ranged Weapon Attack:_ +5 to hit, reach 5 ft. or range
           30/120 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.
+
+  - name: Priest
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 3
+    ac: 13 (chain shirt)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 25 ft.
+    abilities: { str: 10, dex: 10, con: 12, int: 13, wis: 16, cha: 13 }
+    skills: "Medicine +7, Persuasion +3, Religion +4"
+    senses: passive Perception 13
+    languages: any two languages
+    traits:
+      - name: Divine Eminence
+        text: |
+            As a bonus action, the priest can expend a spell slot to cause its melee weapon attacks to magically deal an extra 10 (3d6) radiant damage to a target on a hit.
+            This benefit lasts until the end of the turn.
+            If the priest expends a spell slot of 2nd level or higher, the extra damage increases by 1d6 for each level above 1st.
+      - name: Spellcasting
+        text: |
+            The priest is a 5th-level spellcaster.
+            Its spellcasting ability is Wisdom (spell save DC 13, +5 to hit with spell attacks).
+            The priest has the following cleric spells prepared: Cantrips (at will): light, sacred flame, thaumaturgy 1st level (4 slots): cure wounds, guiding bolt, sanctuary 2nd level (3 slots): lesser restoration, spiritual weapon 3rd level (2 slots): dispel magic, spirit guardians
+    actions:
+      - name: Mace
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 3 (1d6) bludgeoning damage.
+            Priests bring the teachings of their gods to the common folk.
+            They are the spiritual leaders of temples and shrines and often hold positions of influence in their communities.
+            Evil priests might work openly under a tyrant, or they might be the leaders of religious sects hidden in the shadows of good society, overseeing depraved rites.
+            A priest typically has one or more acolytes to help with religious ceremonies and other sacred duties.
+
+  - name: Sahuagin
+    size: Medium
+    kind: humanoid (sahuagin)
+    alignment: lawful evil
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 3
+    ac: 12 (natural armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 40 ft."
+    abilities: { str: 13, dex: 11, con: 12, int: 12, wis: 13, cha: 9 }
+    skills: Perception +5
+    senses: "darkvision 120 ft., passive Perception 15"
+    languages: Sahuagin
+    traits:
+      - name: Blood Frenzy
+        text: |
+            The sahuagin has advantage on melee attack rolls against any creature that doesn't have all its hit points.
+      - name: Limited Amphibiousness
+        text: |
+            The sahuagin can breathe air and water, but it needs to be submerged at least once every 4 hours to avoid suffocating.
+      - name: Shark Telepathy
+        text: |
+            The sahuagin can magically command any shark within 120 feet of it, using a limited telepathy.
+    actions:
+      - name: Multiattack
+        text: |
+            The sahuagin makes two melee attacks: one with its bite and one with its claws or spear.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4 + 1) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4 + 1) slashing damage.
+      - name: Spear
+        text: |
+            _Melee or Ranged Weapon Attack:_ +3 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.
+
+  - name: Scout
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 0
+    ac: 13 (leather armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 11, dex: 14, con: 12, int: 11, wis: 13, cha: 11 }
+    skills: "Nature +4, Perception +5, Stealth +6, Survival +5"
+    senses: passive Perception 15
+    languages: any one language (usually Common)
+    traits:
+      - name: Keen Hearing and Sight
+        text: |
+            The scout has advantage on Wisdom (Perception) checks that rely on hearing or sight.
+    actions:
+      - name: Multiattack
+        text: |
+            The scout makes two melee attacks or two ranged attacks.
+      - name: Shortsword
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Longbow
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, ranged 150/600 ft., one target. _Hit:_ 6 (1d8 + 2) piercing damage.
+            Scouts are skilled hunters and trackers who offer their services for a fee.
+            Most hunt wild game, but a few work as bounty hunters, serve as guides, or provide military reconnaissance.
+
+  - name: Spy
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 0
+    ac: 12
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 15, con: 10, int: 12, wis: 14, cha: 16 }
+    skills: "Deception +5, Insight +4, Investigation +5, Perception +6, Persuasion +5, Sleight of Hand +4, Stealth +4"
+    senses: passive Perception 16
+    languages: any two languages
+    traits:
+      - name: Cunning Action
+        text: |
+            On each of its turns, the spy can use a bonus action to take the Dash, Disengage, or Hide action.
+      - name: Sneak Attack (1/Turn)
+        text: |
+            The spy deals an extra 7 (2d6) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the spy that isn't incapacitated and the spy doesn't have disadvantage on the attack roll.
+    actions:
+      - name: Multiattack
+        text: |
+            The spy makes two melee attacks.
+      - name: Shortsword
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Hand Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+            Rulers, nobles, merchants, guildmasters, and other wealthy individuals use spies to gain the upper hand in a world of cutthroat politics.
+            A spy is trained to secretly gather information.
+            Loyal spies would rather die than divulge information that could compromise them or their employers.
+
+  - name: Thug
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any non-good alignment
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 0
+    ac: 11 (leather armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 15, dex: 11, con: 14, int: 10, wis: 10, cha: 11 }
+    skills: Intimidation +2
+    senses: passive Perception 10
+    languages: any one language (usually Common)
+    traits:
+      - name: Pack Tactics
+        text: |
+            The thug has advantage on an attack roll against a creature if at least one of the thug's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Multiattack
+        text: |
+            The thug makes two melee attacks.
+      - name: Mace
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6 + 2) bludgeoning damage.
+      - name: Heavy Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +2 to hit, range 100/400 ft., one target. _Hit:_ 5 (1d10) piercing damage.
+            Thugs are ruthless enforcers skilled at intimidation and violence.
+            They work for money and have few scruples.
+
+  - name: Tribal Warrior
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 12 (hide armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 13, dex: 11, con: 12, int: 8, wis: 11, cha: 8 }
+    senses: passive Perception 10
+    languages: any one language
+    traits:
+      - name: Pack Tactics
+        text: |
+            The warrior has advantage on an attack roll against a creature if at least one of the warrior's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Spear
+        text: |
+            _Melee or Ranged Weapon Attack:_ +3 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.
+            Tribal warriors live beyond civilization, most often subsisting on fishing and hunting.
+            Each tribe acts in accordance with the wishes of its chief, who is the greatest or oldest warrior of the tribe or a tribe member blessed by the gods.
+
+  - name: Veteran
+    size: Medium
+    kind: humanoid (any race)
+    alignment: any alignment
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 17 (splint)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 16, dex: 13, con: 14, int: 10, wis: 11, cha: 10 }
+    skills: "Athletics +5, Perception +2"
+    senses: passive Perception 12
+    languages: any one language (usually Common)
+    actions:
+      - name: Multiattack
+        text: |
+            The veteran makes two longsword attacks.
+            If it has a shortsword drawn, it can also make a shortsword attack.
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands.
+      - name: Shortsword
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.
+      - name: Heavy Crossbow
+        text: |
+            _Ranged Weapon Attack:_ +3 to hit, range 100/400 ft., one target. _Hit:_ 6 (1d10 + 1) piercing damage.
+            Veterans are professional fighters that take up arms for pay or to protect something they believe in or value.
+            Their ranks include soldiers retired from long service and warriors who never served anyone but themselves.
+
+  - name: Werebear
+    size: Medium
+    kind: "humanoid (human, shapechanger)"
+    alignment: neutral good
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: "10 in humanoid form, 11 (natural armor) in bear and hybrid form"
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "30 ft. (40 ft., climb 30 ft. in bear or hybrid form)"
+    abilities: { str: 19, dex: 10, con: 17, int: 11, wis: 12, cha: 12 }
+    skills: Perception +7
+    damage-immunities: "bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons"
+    senses: passive Perception 17
+    languages: Common (can't speak in bear form)
+    traits:
+      - name: Shapechanger
+        text: |
+            The werebear can use its action to polymorph into a Large bear-humanoid hybrid or into a Large bear, or back into its true form, which is humanoid.
+            Its statistics, other than its size and AC, are the same in each form.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+      - name: Keen Smell
+        text: |
+            The werebear has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Multiattack
+        text: |
+            In bear form, the werebear makes two claw attacks.
+            In humanoid form, it makes two greataxe attacks.
+            In hybrid form, it can attack like a bear or a humanoid.
+      - name: Bite (Bear or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 15 (2d10 + 4) piercing damage.
+            If the target is a humanoid, it must succeed on a DC 14 Constitution saving throw or be cursed with werebear lycanthropy.
+      - name: Claw (Bear or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) slashing damage.
+      - name: Greataxe (Humanoid or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 10 (1d12 + 4) slashing damage.
+
+  - name: Wereboar
+    size: Medium
+    kind: "humanoid (human, shapechanger)"
+    alignment: neutral evil
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: "10 in humanoid form, 11 (natural armor) in boar or hybrid form"
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: 30 ft. (40 ft. in boar form)
+    abilities: { str: 17, dex: 10, con: 15, int: 10, wis: 11, cha: 8 }
+    skills: Perception +2
+    damage-immunities: "bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons"
+    senses: passive Perception 12
+    languages: Common (can't speak in boar form)
+    traits:
+      - name: Shapechanger
+        text: |
+            The wereboar can use its action to polymorph into a boar-humanoid hybrid or into a boar, or back into its true form, which is humanoid.
+            Its statistics, other than its AC, are the same in each form.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+      - name: Charge (Boar or Hybrid Form Only)
+        text: |
+            If the wereboar moves at least 15 feet straight toward a target and then hits it with its tusks on the same turn, the target takes an extra 7 (2d6) slashing damage.
+            If the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.
+      - name: Relentless (Recharges after a Short or Long Rest)
+        text: |
+            If the wereboar takes 14 damage or less that would reduce it to 0 hit points, it is reduced to 1 hit point instead.
+    actions:
+      - name: Multiattack (Humanoid or Hybrid Form Only)
+        text: |
+            The wereboar makes two attacks, only one of which can be with its tusks.
+      - name: Maul (Humanoid or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) bludgeoning damage.
+      - name: Tusks (Boar or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) slashing damage.
+            If the target is a humanoid, it must succeed on a DC 12 Constitution saving throw or be cursed with wereboar lycanthropy.
+
+  - name: Wererat
+    size: Medium
+    kind: "humanoid (human, shapechanger)"
+    alignment: lawful evil
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 12
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 15, con: 12, int: 11, wis: 10, cha: 8 }
+    skills: "Perception +2, Stealth +4"
+    damage-immunities: "bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons"
+    senses: "darkvision 60 ft. (rat form only), passive Perception 12"
+    languages: Common (can't speak in rat form)
+    traits:
+      - name: Shapechanger
+        text: |
+            The wererat can use its action to polymorph into a rat-humanoid hybrid or into a giant rat, or back into its true form, which is humanoid.
+            Its statistics, other than its size, are the same in each form.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+      - name: Keen Smell
+        text: |
+            The wererat has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Multiattack (Humanoid or Hybrid Form Only)
+        text: |
+            The wererat makes two attacks, only one of which can be a bite.
+      - name: Bite (Rat or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+            If the target is a humanoid, it must succeed on a DC 11 Constitution saving throw or be cursed with wererat lycanthropy.
+      - name: Shortsword (Humanoid or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Hand Crossbow (Humanoid or Hybrid Form Only)
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+
+  - name: Weretiger
+    size: Medium
+    kind: "humanoid (human, shapechanger)"
+    alignment: neutral
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 12
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: 30 ft. (40 ft. in tiger form)
+    abilities: { str: 17, dex: 15, con: 16, int: 10, wis: 13, cha: 11 }
+    skills: "Perception +5, Stealth +4"
+    damage-immunities: "bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons"
+    senses: "darkvision 60 ft., passive Perception 15"
+    languages: Common (can't speak in tiger form)
+    traits:
+      - name: Shapechanger
+        text: |
+            The weretiger can use its action to polymorph into a tiger-humanoid hybrid or into a tiger, or back into its true form, which is humanoid.
+            Its statistics, other than its size, are the same in each form.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+      - name: Keen Hearing and Smell
+        text: |
+            The weretiger has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+      - name: Pounce (Tiger or Hybrid Form Only)
+        text: |
+            If the weretiger moves at least 15 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 14 Strength saving throw or be knocked prone.
+            If the target is prone, the weretiger can make one bite attack against it as a bonus action.
+    actions:
+      - name: Multiattack (Humanoid or Hybrid Form Only)
+        text: |
+            In humanoid form, the weretiger makes two scimitar attacks or two longbow attacks.
+            In hybrid form, it can attack like a humanoid or make two claw attacks.
+      - name: Bite (Tiger or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10 + 3) piercing damage.
+            If the target is a humanoid, it must succeed on a DC 13 Constitution saving throw or be cursed with weretiger lycanthropy.
+      - name: Claw (Tiger or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8 + 3) slashing damage.
+      - name: Scimitar (Humanoid or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) slashing damage.
+      - name: Longbow (Humanoid or Hybrid Form Only)
+        text: |
+            _Ranged Weapon Attack:_ +4 to hit, range 150/600 ft., one target. _Hit:_ 6 (1d8 + 2) piercing damage.
+
+  - name: Werewolf
+    size: Medium
+    kind: "humanoid (human, shapechanger)"
+    alignment: chaotic evil
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: "11 in humanoid form, 12 (natural armor) in wolf or hybrid form"
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: 30 ft. (40 ft. in wolf form)
+    abilities: { str: 15, dex: 13, con: 14, int: 10, wis: 11, cha: 10 }
+    skills: "Perception +4, Stealth +3"
+    damage-immunities: "bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons"
+    senses: passive Perception 14
+    languages: Common (can't speak in wolf form)
+    traits:
+      - name: Shapechanger
+        text: |
+            The werewolf can use its action to polymorph into a wolf-humanoid hybrid or into a wolf, or back into its true form, which is humanoid.
+            Its statistics, other than its AC, are the same in each form.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+      - name: Keen Hearing and Smell
+        text: |
+            The werewolf has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+    actions:
+      - name: Multiattack (Humanoid or Hybrid Form Only)
+        text: |
+            The werewolf makes two attacks: one with its bite and one with its claws or spear.
+      - name: Bite (Wolf or Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8 + 2) piercing damage.
+            If the target is a humanoid, it must succeed on a DC 12 Constitution saving throw or be cursed with werewolf lycanthropy.
+      - name: Claws (Hybrid Form Only)
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 7 (2d4 + 2) slashing damage.
+      - name: Spear (Humanoid Form Only)
+        text: |
+            _Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 20/60 ft., one creature. _Hit:_ 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) piercing damage if used with two hands to make a melee attack.

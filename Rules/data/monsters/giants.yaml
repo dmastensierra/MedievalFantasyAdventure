@@ -1,0 +1,320 @@
+# Giants.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Cloud Giant
+    size: Huge
+    kind: giant
+    alignment: "neutral good (50%) or neutral evil (50%)"
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 14 (natural armor)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 27, dex: 10, con: 22, int: 12, wis: 16, cha: 16 }
+    saves: "Con +10, Wis +7, Cha +7"
+    skills: "Insight +7, Perception +7"
+    senses: passive Perception 17
+    languages: "Common, Giant"
+    traits:
+      - name: Keen Smell
+        text: |
+            The giant has advantage on Wisdom (Perception) checks that rely on smell.
+      - name: Innate Spellcasting
+        text: |
+            The giant's innate spellcasting ability is Charisma.
+            It can innately cast the following spells, requiring no material components: At will: detect magic, fog cloud, light 3/day each: feather fall, fly, misty step, telekinesis 1/day each: control weather, gaseous form
+    actions:
+      - name: Multiattack
+        text: |
+            The giant makes two morningstar attacks.
+      - name: Morningstar
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 21 (3d8 + 8) piercing damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +12 to hit, range 60/240 ft., one target. _Hit:_ 30 (4d10 + 8) bludgeoning damage.
+
+  - name: Ettin
+    size: Large
+    kind: giant
+    alignment: chaotic evil
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 12 (natural armor)
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 21, dex: 8, con: 17, int: 6, wis: 10, cha: 8 }
+    skills: Perception +4
+    senses: "darkvision 60 ft., passive Perception 14"
+    languages: "Giant, Orc"
+    traits:
+      - name: Two Heads
+        text: |
+            The ettin has advantage on Wisdom (Perception) checks and on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious.
+      - name: Wakeful
+        text: |
+            When one of the ettin's heads is asleep, its other head is awake.
+    actions:
+      - name: Multiattack
+        text: |
+            The ettin makes two attacks: one with its battleaxe and one with its morningstar.
+      - name: Battleaxe
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 14 (2d8 + 5) slashing damage.
+      - name: Morningstar
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 14 (2d8 + 5) piercing damage.
+
+  - name: Fire Giant
+    size: Huge
+    kind: giant
+    alignment: lawful evil
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 18 (plate)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 25, dex: 9, con: 23, int: 10, wis: 14, cha: 13 }
+    saves: "Dex +3, Con +10, Cha +5"
+    skills: "Athletics +11, Perception +6"
+    damage-immunities: fire
+    senses: passive Perception 16
+    languages: Giant
+    actions:
+      - name: Multiattack
+        text: |
+            The giant makes two greatsword attacks.
+      - name: Greatsword
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 28 (6d6 + 7) slashing damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +11 to hit, range 60/240 ft., one target. _Hit:_ 29 (4d10 + 7) bludgeoning damage.
+
+  - name: Frost Giant
+    size: Huge
+    kind: giant
+    alignment: neutral evil
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 15 (patchwork armor)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 23, dex: 9, con: 21, int: 9, wis: 10, cha: 12 }
+    saves: "Con +8, Wis +3, Cha +4"
+    skills: "Athletics +9, Perception +3"
+    damage-immunities: cold
+    senses: passive Perception 13
+    languages: Giant
+    actions:
+      - name: Multiattack
+        text: |
+            The giant makes two greataxe attacks.
+      - name: Greataxe
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 25 (3d12 + 6) slashing damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +9 to hit, range 60/240 ft., one target. _Hit:_ 28 (4d10 + 6) bludgeoning damage.
+
+  - name: Hill Giant
+    size: Huge
+    kind: giant
+    alignment: chaotic evil
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 13 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 21, dex: 8, con: 19, int: 5, wis: 9, cha: 6 }
+    skills: Perception +2
+    senses: passive Perception 12
+    languages: Giant
+    actions:
+      - name: Multiattack
+        text: |
+            The giant makes two greatclub attacks.
+      - name: Greatclub
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 18 (3d8 + 5) bludgeoning damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +8 to hit, range 60/240 ft., one target. _Hit:_ 21 (3d10 + 5) bludgeoning damage.
+
+  - name: Ogre
+    size: Large
+    kind: giant
+    alignment: chaotic evil
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 11 (hide armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 19, dex: 8, con: 16, int: 5, wis: 7, cha: 7 }
+    senses: "darkvision 60 ft., passive Perception 8"
+    languages: "Common, Giant"
+    actions:
+      - name: Greatclub
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) bludgeoning damage.
+      - name: Javelin
+        text: |
+            _Melee or Ranged Weapon Attack:_ +6 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 11 (2d6 + 4) piercing damage.
+
+  - name: Oni
+    size: Large
+    kind: giant
+    alignment: lawful evil
+    srd-cr: 7  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 16 (chain mail)
+    hp: 14d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 30 ft."
+    abilities: { str: 19, dex: 11, con: 16, int: 14, wis: 12, cha: 15 }
+    saves: "Dex +3, Con +6, Wis +4, Cha +5"
+    skills: "Arcana +5, Deception +8, Perception +4"
+    senses: "darkvision 60 ft., passive Perception 14"
+    languages: "Common, Giant"
+    traits:
+      - name: Innate Spellcasting
+        text: |
+            The oni's innate spellcasting ability is Charisma (spell save DC 13).
+            The oni can innately cast the following spells, requiring no material components: At will: darkness, invisibility 1/day each: charm person, cone of cold, gaseous form, sleep Magic Weapons.
+            The oni's weapon attacks are magical.
+      - name: Regeneration
+        text: |
+            The oni regains 10 hit points at the start of its turn if it has at least 1 hit point.
+    actions:
+      - name: Multiattack
+        text: |
+            The oni makes two attacks, either with its claws or its glaive.
+      - name: Claw (Oni Form Only)
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 8 (1d8 + 4) slashing damage.
+      - name: Glaive
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10 + 4) slashing damage, or 9 (1d10 + 4) slashing damage in Small or Medium form.
+      - name: Change Shape
+        text: |
+            The oni magically polymorphs into a Small or Medium humanoid, into a Large giant, or back into its true form.
+            Other than its size, its statistics are the same in each form.
+            The only equipment that is transformed is its glaive, which shrinks so that it can be wielded in humanoid form.
+            If the oni dies, it reverts to its true form, and its glaive reverts to its normal size.
+
+  - name: Stone Giant
+    size: Huge
+    kind: giant
+    alignment: neutral
+    srd-cr: 7  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 17 (natural armor)
+    hp: 14d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 23, dex: 15, con: 20, int: 10, wis: 12, cha: 9 }
+    saves: "Dex +5, Con +8, Wis +4"
+    skills: "Athletics +12, Perception +4"
+    senses: "darkvision 60 ft., passive Perception 14"
+    languages: Giant
+    traits:
+      - name: Stone Camouflage
+        text: |
+            The giant has advantage on Dexterity (Stealth) checks made to hide in rocky terrain.
+    actions:
+      - name: Multiattack
+        text: |
+            The giant makes two greatclub attacks.
+      - name: Greatclub
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 15 ft., one target. _Hit:_ 19 (3d8 + 6) bludgeoning damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +9 to hit, range 60/240 ft., one target. _Hit:_ 28 (4d10 + 6) bludgeoning damage.
+            If the target is a creature, it must succeed on a DC 17 Strength saving throw or be knocked prone.
+    reactions:
+      - name: Rock Catching
+        text: |
+            If a rock or similar object is hurled at the giant, the giant can, with a successful DC 10 Dexterity saving throw, catch the missile and take no bludgeoning damage from it.
+
+  - name: Storm Giant
+    size: Huge
+    kind: giant
+    alignment: chaotic good
+    srd-cr: 13  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 16 (scale mail)
+    hp: 26d8  # 2 x CR, per README task 3.3
+    speed: "50 ft., swim 50 ft."
+    abilities: { str: 29, dex: 14, con: 20, int: 16, wis: 18, cha: 18 }
+    saves: "Str +14, Con +10, Wis +9, Cha +9"
+    skills: "Arcana +8, Athletics +14, History +8, Perception +9"
+    damage-resistances: cold
+    damage-immunities: "lightning, thunder"
+    senses: passive Perception 19
+    languages: "Common, Giant"
+    traits:
+      - name: Amphibious
+        text: |
+            The giant can breathe air and water.
+      - name: Innate Spellcasting
+        text: |
+            The giant's innate spellcasting ability is Charisma (spell save DC 17).
+            It can innately cast the following spells, requiring no material components: At will: detect magic, feather fall, levitate, light 3/day each: control weather, water breathing
+    actions:
+      - name: Multiattack
+        text: |
+            The giant makes two greatsword attacks.
+      - name: Greatsword
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 30 (6d6 + 9) slashing damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +14 to hit, range 60/240 ft., one target. _Hit:_ 35 (4d12 + 9) bludgeoning damage.
+      - name: Lightning Strike (Recharge 5--6)
+        text: |
+            The giant hurls a magical lightning bolt at a point it can see within 500 feet of it.
+            Each creature within 10 feet of that point must make a DC 17 Dexterity saving throw, taking 54 (12d8) lightning damage on a failed save, or half as much damage on a successful one.
+
+  - name: Troll
+    size: Large
+    kind: giant
+    alignment: chaotic evil
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 15 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 18, dex: 13, con: 20, int: 7, wis: 9, cha: 7 }
+    skills: Perception +2
+    senses: "darkvision 60 ft., passive Perception 12"
+    languages: Giant
+    traits:
+      - name: Keen Smell
+        text: |
+            The troll has advantage on Wisdom (Perception) checks that rely on smell.
+      - name: Regeneration
+        text: |
+            The troll regains 10 hit points at the start of its turn.
+            If the troll takes acid or fire damage, this trait doesn't function at the start of the troll's next turn.
+            The troll dies only if it starts its turn with 0 hit points and doesn't regenerate.
+    actions:
+      - name: Multiattack
+        text: |
+            The troll makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6 + 4) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.

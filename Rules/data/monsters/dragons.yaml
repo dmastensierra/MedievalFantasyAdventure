@@ -1,0 +1,2155 @@
+# Dragons.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Adult Black Dragon
+    size: Huge
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 14  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 28d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 23, dex: 14, con: 21, int: 14, wis: 13, cha: 17 }
+    saves: "Dex +7, Con +10, Wis +6, Cha +8"
+    skills: "Perception +11, Stealth +7"
+    damage-immunities: acid
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 21"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage plus 4 (1d8) acid damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 15 ft., one target. _Hit:_ 15 (2d8 + 6) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Acid Breath (Recharge 5--6)
+        text: |
+            The dragon exhales acid in a 60-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 18 Dexterity saving throw, taking 54 (12d8) acid damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity saving throw or take 13 (2d6 + 6) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Blue Dragon
+    size: Huge
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 16  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 32d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 30 ft., fly 80 ft."
+    abilities: { str: 25, dex: 10, con: 23, int: 16, wis: 15, cha: 19 }
+    saves: "Dex +5, Con +11, Wis +7, Cha +9"
+    skills: "Perception +12, Stealth +5"
+    damage-immunities: lightning
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 22"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 18 (2d10 + 7) piercing damage plus 5 (1d10) lightning damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 14 (2d6 + 7) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 15 ft., one target. _Hit:_ 16 (2d8 + 7) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 17 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Lightning Breath (Recharge 5--6)
+        text: |
+            The dragon exhales lightning in a 90-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 19 Dexterity saving throw, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity saving throw or take 14 (2d6 + 7) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Brass Dragon
+    size: Huge
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 13  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 18 (natural armor)
+    hp: 26d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 30 ft., fly 80 ft."
+    abilities: { str: 23, dex: 10, con: 21, int: 14, wis: 13, cha: 17 }
+    saves: "Dex +5, Con +10, Wis +6, Cha +8"
+    skills: "History +7, Perception +11, Persuasion +8, Stealth +5"
+    damage-immunities: fire
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 21"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 15 ft., one target. _Hit:_ 15 (2d8 + 6) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Fire Breath
+        text: |
+            The dragon exhales fire in an 60-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 18 Dexterity saving throw, taking 45 (13d6) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Sleep Breath
+        text: |
+            The dragon exhales sleep gas in a 60-foot cone.
+            Each creature in that area must succeed on a DC 18 Constitution saving throw or fall unconscious for 10 minutes.
+            This effect ends for a creature if the creature takes damage or someone uses an action to wake it.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity saving throw or take 13 (2d6 + 6) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Bronze Dragon
+    size: Huge
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 15  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 30d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 25, dex: 10, con: 23, int: 16, wis: 15, cha: 19 }
+    saves: "Dex +5, Con +11, Wis +7, Cha +9"
+    skills: "Insight +7, Perception +12, Stealth +5"
+    damage-immunities: lightning
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 22"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 10 ft., one target. _Hit:_ 18 (2d10 + 7) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 14 (2d6 + 7) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 15 ft., one target. _Hit:_ 16 (2d8 + 7) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 17 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Lightning Breath
+        text: |
+            The dragon exhales lightning in a 90- foot line that is 5 feet wide.
+            Each creature in that line must make a DC 19 Dexterity saving throw, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one.
+      - name: Repulsion Breath
+        text: |
+            The dragon exhales repulsion energy in a 30-foot cone.
+            Each creature in that area must succeed on a DC 19 Strength saving throw.
+            On a failed save, the creature is pushed 60 feet away from the dragon.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 20 Dexterity saving throw or take 14 (2d6 + 7) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Copper Dragon
+    size: Huge
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 14  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 18 (natural armor)
+    hp: 28d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft., fly 80 ft."
+    abilities: { str: 23, dex: 12, con: 21, int: 18, wis: 15, cha: 17 }
+    saves: "Dex +6, Con +10, Wis +7, Cha +8"
+    skills: "Deception +8, Perception +12, Stealth +6"
+    damage-immunities: acid
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 22"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 15 ft., one target. _Hit:_ 15 (2d8 + 6) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Acid Breath
+        text: |
+            The dragon exhales acid in an 60-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 18 Dexterity saving throw, taking 54 (12d8) acid damage on a failed save, or half as much damage on a successful one.
+      - name: Slowing Breath
+        text: |
+            The dragon exhales gas in a 60-foot cone.
+            Each creature in that area must succeed on a DC 18 Constitution saving throw.
+            On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn.
+            In addition, the creature can use either an action or a bonus action on its turn, but not both.
+            These effects last for 1 minute.
+            The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a successful save.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity saving throw or take 13 (2d6 + 6) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Gold Dragon
+    size: Huge
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 17  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 34d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 27, dex: 14, con: 25, int: 16, wis: 15, cha: 24 }
+    saves: "Dex +8, Con +13, Wis +8, Cha +13"
+    skills: "Insight +8, Perception +14, Persuasion +13, Stealth +8"
+    damage-immunities: fire
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 24"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 5 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 15 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 21 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Fire Breath
+        text: |
+            The dragon exhales fire in a 60-foot cone.
+            Each creature in that area must make a DC 21 Dexterity saving throw, taking 66 (12d10) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Weakening Breath
+        text: |
+            The dragon exhales gas in a 60-foot cone.
+            Each creature in that area must succeed on a DC 21 Strength saving throw or have disadvantage on Strength-based attack rolls, Strength checks, and Strength saving throws for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Green Dragon
+    size: Huge
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 15  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 30d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 23, dex: 12, con: 21, int: 18, wis: 15, cha: 17 }
+    saves: "Dex +6, Con +10, Wis +7, Cha +8"
+    skills: "Deception +8, Insight +7, Perception +12, Persuasion +8, Stealth +6"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 22"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage plus 7 (2d6) poison damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 15 ft., one target. _Hit:_ 15 (2d8 + 6) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Poison Breath (Recharge 5--6)
+        text: |
+            The dragon exhales poisonous gas in a 60-foot cone.
+            Each creature in that area must make a DC 18 Constitution saving throw, taking 56 (16d6) poison damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity saving throw or take 13 (2d6 + 6) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Red Dragon
+    size: Huge
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 17  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 34d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft., fly 80 ft."
+    abilities: { str: 27, dex: 10, con: 25, int: 16, wis: 13, cha: 21 }
+    saves: "Dex +6, Con +13, Wis +7, Cha +11"
+    skills: "Perception +13, Stealth +6"
+    damage-immunities: fire
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 23"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage plus 7 (2d6) fire damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 5 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 15 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Fire Breath (Recharge 5--6)
+        text: |
+            The dragon exhales fire in a 60-foot cone.
+            Each creature in that area must make a DC 21 Dexterity saving throw, taking 63 (18d6) fire damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult Silver Dragon
+    size: Huge
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 16  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 32d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft."
+    abilities: { str: 27, dex: 10, con: 25, int: 16, wis: 13, cha: 21 }
+    saves: "Dex +5, Con +12, Wis +6, Cha +10"
+    skills: "Arcana +8, History +8, Perception +11, Stealth +5"
+    damage-immunities: cold
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 21"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 10 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 5 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 15 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Cold Breath
+        text: |
+            The dragon exhales an icy blast in a 60- foot cone.
+            Each creature in that area must make a DC 20 Constitution saving throw, taking 58 (13d8) cold damage on a failed save, or half as much damage on a successful one.
+      - name: Paralyzing Breath
+        text: |
+            The dragon exhales paralyzing gas in a 60-foot cone.
+            Each creature in that area must succeed on a DC 20 Constitution saving throw or be paralyzed for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 21 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Adult White Dragon
+    size: Huge
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 13  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 18 (natural armor)
+    hp: 26d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 30 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 22, dex: 10, con: 22, int: 8, wis: 12, cha: 12 }
+    saves: "Dex +5, Con +11, Wis +6, Cha +6"
+    skills: "Perception +11, Stealth +5"
+    damage-immunities: cold
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 21"
+    languages: "Common, Draconic"
+    traits:
+      - name: Ice Walk
+        text: |
+            The dragon can move across and climb icy surfaces without needing to make an ability check.
+            Additionally, difficult terrain composed of ice or snow doesn't cost it extra moment.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage plus 4 (1d8) cold damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +11 to hit, reach 15 ft., one target. _Hit:_ 15 (2d8 + 6) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 14 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Cold Breath (Recharge 5--6)
+        text: |
+            The dragon exhales an icy blast in a 60-foot cone.
+            Each creature in that area must make a DC 19 Constitution saving throw, taking 54 (12d8) cold damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 10 feet of the dragon must succeed on a DC 19 Dexterity saving throw or take 13 (2d6 + 6) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Black Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 21  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 22 (natural armor)
+    hp: 42d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 27, dex: 14, con: 25, int: 16, wis: 15, cha: 19 }
+    saves: "Dex +9, Con +14, Wis +9, Cha +11"
+    skills: "Perception +16, Stealth +9"
+    damage-immunities: acid
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 26"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 15 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage plus 9 (2d8) acid damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 20 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Acid Breath (Recharge 5--6)
+        text: |
+            The dragon exhales acid in a 90-foot line that is 10 feet wide.
+            Each creature in that line must make a DC 22 Dexterity saving throw, taking 67 (15d8) acid damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 23 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Blue Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 23  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 22 (natural armor)
+    hp: 46d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 40 ft., fly 80 ft."
+    abilities: { str: 29, dex: 10, con: 27, int: 18, wis: 17, cha: 21 }
+    saves: "Dex +7, Con +15, Wis +10, Cha +12"
+    skills: "Perception +17, Stealth +7"
+    damage-immunities: lightning
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 27"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +16 to hit, reach 15 ft., one target. _Hit:_ 20 (2d10 + 9) piercing damage plus 11 (2d10) lightning damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +16 to hit, reach 10 ft., one target. _Hit:_ 16 (2d6 + 9) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +16 to hit, reach 20 ft., one target. _Hit:_ 18 (2d8 + 9) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 20 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Lightning Breath (Recharge 5--6)
+        text: |
+            The dragon exhales lightning in a 120-foot line that is 10 feet wide.
+            Each creature in that line must make a DC 23 Dexterity saving throw, taking 88 (16d10) lightning damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 24 Dexterity saving throw or take 16 (2d6 + 9) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Brass Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 20  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 20 (natural armor)
+    hp: 40d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 40 ft., fly 80 ft."
+    abilities: { str: 27, dex: 10, con: 25, int: 16, wis: 15, cha: 19 }
+    saves: "Dex +6, Con +13, Wis +8, Cha +10"
+    skills: "History +9, Perception +14, Persuasion +10, Stealth +6"
+    damage-immunities: fire
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 24"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 15 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 20 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons: Fire Breath.
+            The dragon exhales fire in an 90-foot line that is 10 feet wide.
+            Each creature in that line must make a DC 21 Dexterity saving throw, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Sleep Breath
+        text: |
+            The dragon exhales sleep gas in a 90-foot cone.
+            Each creature in that area must succeed on a DC 21 Constitution saving throw or fall unconscious for 10 minutes.
+            This effect ends for a creature if the creature takes damage or someone uses an action to wake it.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Bronze Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 22  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 22 (natural armor)
+    hp: 44d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 29, dex: 10, con: 27, int: 18, wis: 17, cha: 21 }
+    saves: "Dex +7, Con +15, Wis +10, Cha +12"
+    skills: "Insight +10, Perception +17, Stealth +7"
+    damage-immunities: lightning
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 27"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +16 to hit, reach 15 ft., one target. _Hit:_ 20 (2d10 + 9) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +16 to hit, reach 10 ft., one target. _Hit:_ 16 (2d6 + 9) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +16 to hit, reach 20 ft., one target. _Hit:_ 18 (2d8 + 9) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 20 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Lightning Breath
+        text: |
+            The dragon exhales lightning in a 120-foot line that is 10 feet wide.
+            Each creature in that line must make a DC 23 Dexterity saving throw, taking 88 (16d10) lightning damage on a failed save, or half as much damage on a successful one.
+      - name: Repulsion Breath
+        text: |
+            The dragon exhales repulsion energy in a 30-foot cone.
+            Each creature in that area must succeed on a DC 23 Strength saving throw.
+            On a failed save, the creature is pushed 60 feet away from the dragon.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 24 Dexterity saving throw or take 16 (2d6 + 9) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Copper Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 21  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 21 (natural armor)
+    hp: 42d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft., fly 80 ft."
+    abilities: { str: 27, dex: 12, con: 25, int: 20, wis: 17, cha: 19 }
+    saves: "Dex +8, Con +14, Wis +10, Cha +11"
+    skills: "Deception +11, Perception +17, Stealth +8"
+    damage-immunities: acid
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 27"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 15 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 20 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Acid Breath
+        text: |
+            The dragon exhales acid in an 90-foot line that is 10 feet wide.
+            Each creature in that line must make a DC 22 Dexterity saving throw, taking 63 (14d8) acid damage on a failed save, or half as much damage on a successful one.
+      - name: Slowing Breath
+        text: |
+            The dragon exhales gas in a 90-foot cone.
+            Each creature in that area must succeed on a DC 22 Constitution saving throw.
+            On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn.
+            In addition, the creature can use either an action or a bonus action on its turn, but not both.
+            These effects last for 1 minute.
+            The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a successful save.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 23 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Gold Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 24  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 22 (natural armor)
+    hp: 48d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 30, dex: 14, con: 29, int: 18, wis: 17, cha: 28 }
+    saves: "Dex +9, Con +16, Wis +10, Cha +16"
+    skills: "Insight +10, Perception +17, Persuasion +16, Stealth +9"
+    damage-immunities: fire
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 27"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 15 ft., one target. _Hit:_ 21 (2d10 + 10) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 10 ft., one target. _Hit:_ 17 (2d6 + 10) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 20 ft., one target. _Hit:_ 19 (2d8 + 10) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 24 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Fire Breath
+        text: |
+            The dragon exhales fire in a 90-foot cone.
+            Each creature in that area must make a DC 24 Dexterity saving throw, taking 71 (13d10) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Weakening Breath
+        text: |
+            The dragon exhales gas in a 90-foot cone.
+            Each creature in that area must succeed on a DC 24 Strength saving throw or have disadvantage on Strength-based attack rolls, Strength checks, and Strength saving throws for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 25 Dexterity saving throw or take 17 (2d6 + 10) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Green Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 22  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 21 (natural armor)
+    hp: 44d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 27, dex: 12, con: 25, int: 20, wis: 17, cha: 19 }
+    saves: "Dex +8, Con +14, Wis +10, Cha +11"
+    skills: "Deception +11, Insight +10, Perception +17, Persuasion +11, Stealth +8"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 27"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 15 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage plus 10 (3d6) poison damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 10 ft., one target. _Hit:_ 22 (4d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 20 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Poison Breath (Recharge 5--6)
+        text: |
+            The dragon exhales poisonous gas in a 90-foot cone.
+            Each creature in that area must make a DC 22 Constitution saving throw, taking 77 (22d6) poison damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 23 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Red Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 24  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 22 (natural armor)
+    hp: 48d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft., fly 80 ft."
+    abilities: { str: 30, dex: 10, con: 29, int: 18, wis: 15, cha: 23 }
+    saves: "Dex +7, Con +16, Wis +9, Cha +13"
+    skills: "Perception +16, Stealth +7"
+    damage-immunities: fire
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 26"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 15 ft., one target. _Hit:_ 21 (2d10 + 10) piercing damage plus 14 (4d6) fire damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 10 ft., one target. _Hit:_ 17 (2d6 + 10) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 20 ft., one target. _Hit:_ 19 (2d8 + 10) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 21 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Fire Breath (Recharge 5--6)
+        text: |
+            The dragon exhales fire in a 90-foot cone.
+            Each creature in that area must make a DC 24 Dexterity saving throw, taking 91 (26d6) fire damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 25 Dexterity saving throw or take 17 (2d6 + 10) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient Silver Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 23  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 22 (natural armor)
+    hp: 46d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft."
+    abilities: { str: 30, dex: 10, con: 29, int: 18, wis: 15, cha: 23 }
+    saves: "Dex +7, Con +16, Wis +9, Cha +13"
+    skills: "Arcana +11, History +11, Perception +16, Stealth +7"
+    damage-immunities: cold
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 26"
+    languages: "Common, Draconic"
+    traits:
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 15 ft., one target. _Hit:_ 21 (2d10 + 10) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 10 ft., one target. _Hit:_ 17 (2d6 + 10) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +17 to hit, reach 20 ft., one target. _Hit:_ 19 (2d8 + 10) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 21 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Cold Breath
+        text: |
+            The dragon exhales an icy blast in a 90- foot cone.
+            Each creature in that area must make a DC 24 Constitution saving throw, taking 67 (15d8) cold damage on a failed save, or half as much damage on a successful one.
+      - name: Paralyzing Breath
+        text: |
+            The dragon exhales paralyzing gas in a 90-foot cone.
+            Each creature in that area must succeed on a DC 24 Constitution saving throw or be paralyzed for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      - name: Change Shape
+        text: |
+            The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).
+            In a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action.
+            Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 25 Dexterity saving throw or take 17 (2d6 + 10) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Ancient White Dragon
+    size: Gargantuan
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 20  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 20 (natural armor)
+    hp: 40d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 26, dex: 10, con: 26, int: 10, wis: 13, cha: 14 }
+    saves: "Dex +6, Con +14, Wis +7, Cha +8"
+    skills: "Perception +13, Stealth +6"
+    damage-immunities: cold
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 23"
+    languages: "Common, Draconic"
+    traits:
+      - name: Ice Walk
+        text: |
+            The dragon can move across and climb icy surfaces without needing to make an ability check.
+            Additionally, difficult terrain composed of ice or snow doesn't cost it extra moment.
+      - name: Legendary Resistance (3/Day)
+        text: |
+            If the dragon fails a saving throw, it can choose to succeed instead.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon can use its Frightful Presence.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 15 ft., one target. _Hit:_ 19 (2d10 + 8) piercing damage plus 9 (2d8) cold damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 20 ft., one target. _Hit:_ 17 (2d8 + 8) bludgeoning damage.
+      - name: Frightful Presence
+        text: |
+            Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.
+      - name: Cold Breath (Recharge 5--6)
+        text: |
+            The dragon exhales an icy blast in a 90-foot cone.
+            Each creature in that area must make a DC 22 Constitution saving throw, taking 72 (16d8) cold damage on a failed save, or half as much damage on a successful one.
+    legendary-actions:
+      - name: ""
+        text: |
+            The dragon can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The dragon regains spent legendary actions at the start of its turn.
+      - name: Detect
+        text: |
+            The dragon makes a Wisdom (Perception) check.
+      - name: Tail Attack
+        text: |
+            The dragon makes a tail attack.
+      - name: Wing Attack (Costs 2 Actions)
+        text: |
+            The dragon beats its wings.
+            Each creature within 15 feet of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.
+            The dragon can then fly up to half its flying speed.
+
+  - name: Black Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft., swim 30 ft."
+    abilities: { str: 15, dex: 14, con: 13, int: 10, wis: 11, cha: 13 }
+    saves: "Dex +4, Con +3, Wis +2, Cha +3"
+    skills: "Perception +4, Stealth +4"
+    damage-immunities: acid
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10 + 2) piercing damage plus 2 (1d4) acid damage.
+      - name: Acid Breath (Recharge 5--6)
+        text: |
+            The dragon exhales acid in a 15-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 11 Dexterity saving throw, taking 22 (5d8) acid damage on a failed save, or half as much damage on a successful one.
+            Blue Dragon
+
+  - name: Blue Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., burrow 15 ft., fly 60 ft."
+    abilities: { str: 17, dex: 10, con: 15, int: 12, wis: 11, cha: 15 }
+    saves: "Dex +2, Con +4, Wis +2, Cha +4"
+    skills: "Perception +4, Stealth +2"
+    damage-immunities: lightning
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10 + 3) piercing damage plus 3 (1d6) lightning damage.
+      - name: Lightning Breath (Recharge 5--6)
+        text: |
+            The dragon exhales lightning in a 30-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 12 Dexterity saving throw, taking 22 (4d10) lightning damage on a failed save, or half as much damage on a successful one.
+
+  - name: Brass Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 16 (natural armor)
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., burrow 15 ft., fly 60 ft."
+    abilities: { str: 15, dex: 10, con: 13, int: 10, wis: 11, cha: 13 }
+    saves: "Dex +2, Con +3, Wis +2, Cha +3"
+    skills: "Perception +4, Stealth +2"
+    damage-immunities: fire
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10 + 2) piercing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Fire Breath
+        text: |
+            The dragon exhales fire in an 20-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 11 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Sleep Breath
+        text: |
+            The dragon exhales sleep gas in a 15-foot cone.
+            Each creature in that area must succeed on a DC 11 Constitution saving throw or fall unconscious for 1 minute.
+            This effect ends for a creature if the creature takes damage or someone uses an action to wake it.
+
+  - name: Bronze Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft., swim 30 ft."
+    abilities: { str: 17, dex: 10, con: 15, int: 12, wis: 11, cha: 15 }
+    saves: "Dex +2, Con +4, Wis +2, Cha +4"
+    skills: "Perception +4, Stealth +2"
+    damage-immunities: lightning
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10 + 3) piercing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Lightning Breath
+        text: |
+            The dragon exhales lightning in a 40- foot line that is 5 feet wide.
+            Each creature in that line must make a DC 12 Dexterity saving throw, taking 16 (3d10) lightning damage on a failed save, or half as much damage on a successful one.
+      - name: Repulsion Breath
+        text: |
+            The dragon exhales repulsion energy in a 30-foot cone.
+            Each creature in that area must succeed on a DC 12 Strength saving throw.
+            On a failed save, the creature is pushed 30 feet away from the dragon.
+
+  - name: Copper Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 16 (natural armor)
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., climb 30 ft., fly 60 ft."
+    abilities: { str: 15, dex: 12, con: 13, int: 14, wis: 11, cha: 13 }
+    saves: "Dex +3, Con +3, Wis +2, Cha +3"
+    skills: "Perception +4, Stealth +3"
+    damage-immunities: acid
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10 + 2) piercing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Acid Breath
+        text: |
+            The dragon exhales acid in an 20-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 11 Dexterity saving throw, taking 18 (4d8) acid damage on a failed save, or half as much damage on a successful one.
+      - name: Slowing Breath
+        text: |
+            The dragon exhales gas in a 15-foot cone.
+            Each creature in that area must succeed on a DC 11 Constitution saving throw.
+            On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn.
+            In addition, the creature can use either an action or a bonus action on its turn, but not both.
+            These effects last for 1 minute.
+            The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a successful save.
+
+  - name: Dragon Turtle
+    size: Gargantuan
+    kind: dragon
+    alignment: neutral
+    srd-cr: 17  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 20 (natural armor)
+    hp: 34d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., swim 40 ft."
+    abilities: { str: 25, dex: 10, con: 20, int: 10, wis: 12, cha: 12 }
+    saves: "Dex +6, Con +11, Wis +7"
+    damage-resistances: fire
+    senses: "darkvision 120 ft., passive Perception 11"
+    languages: "Aquan, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon turtle can breathe air and water.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon turtle makes three attacks: one with its bite and two with its claws.
+            It can make one tail attack in place of its two claw attacks.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 15 ft., one target. _Hit:_ 26 (3d12 + 7) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 10 ft., one target. _Hit:_ 16 (2d8 + 7) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 15 ft., one target. _Hit:_ 26 (3d12 + 7) bludgeoning damage.
+            If the target is a creature, it must succeed on a DC 20 Strength saving throw or be pushed up to 10 feet away from the dragon turtle and knocked prone.
+      - name: Steam Breath (Recharge 5--6)
+        text: |
+            The dragon turtle exhales scalding steam in a 60-foot cone.
+            Each creature in that area must make a DC 18 Constitution saving throw, taking 52 (15d6) fire damage on a failed save, or half as much damage on a successful one.
+            Being underwater doesn't grant resistance against this damage.
+
+  - name: Gold Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft., swim 30 ft."
+    abilities: { str: 19, dex: 14, con: 17, int: 14, wis: 11, cha: 16 }
+    saves: "Dex +4, Con +5, Wis +2, Cha +5"
+    skills: "Perception +4, Stealth +4"
+    damage-immunities: fire
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10 + 4) piercing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Fire Breath
+        text: |
+            The dragon exhales fire in a 15-foot cone.
+            Each creature in that area must make a DC 13 Dexterity saving throw, taking 22 (4d10) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Weakening Breath
+        text: |
+            The dragon exhales gas in a 15-foot cone.
+            Each creature in that area must succeed on a DC 13 Strength saving throw or have disadvantage on Strength-based attack rolls, Strength checks, and Strength saving throws for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+  - name: Green Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft., swim 30 ft."
+    abilities: { str: 15, dex: 12, con: 13, int: 14, wis: 11, cha: 13 }
+    saves: "Dex +3, Con +3, Wis +2, Cha +3"
+    skills: "Perception +4, Stealth +3"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10 + 2) piercing damage plus 3 (1d6) poison damage.
+      - name: Poison Breath (Recharge 5--6)
+        text: |
+            The dragon exhales poisonous gas in a 15-foot cone.
+            Each creature in that area must make a DC 11 Constitution saving throw, taking 21 (6d6) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Pseudodragon
+    size: Tiny
+    kind: dragon
+    alignment: neutral good
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 13 (natural armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "15 ft., fly 60 ft."
+    abilities: { str: 6, dex: 15, con: 13, int: 10, wis: 12, cha: 10 }
+    skills: "Perception +3, Stealth +4"
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 13"
+    languages: understands Common and Draconic but can't speak
+    traits:
+      - name: Keen Senses
+        text: |
+            The pseudodragon has advantage on Wisdom (Perception) checks that rely on sight, hearing, or smell.
+      - name: Magic Resistance
+        text: |
+            The pseudodragon has advantage on saving throws against spells and other magical effects.
+      - name: Limited Telepathy
+        text: |
+            The pseudodragon can magically communicate simple ideas, emotions, and images telepathically with any creature within 100 feet of it that can understand a language.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+      - name: Sting
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 11 Constitution saving throw or become poisoned for 1 hour.
+            If the saving throw fails by 5 or more, the target falls unconscious for the same duration, or until it takes damage or another creature uses an action to shake it awake.
+
+  - name: Red Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., climb 30 ft., fly 60 ft."
+    abilities: { str: 19, dex: 10, con: 17, int: 12, wis: 11, cha: 15 }
+    saves: "Dex +2, Con +5, Wis +2, Cha +4"
+    skills: "Perception +4, Stealth +2"
+    damage-immunities: fire
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10 + 4) piercing damage plus 3 (1d6) fire damage.
+      - name: Fire Breath (Recharge 5--6)
+        text: |
+            The dragon exhales fire in a 15-foot cone.
+            Each creature in that area must make a DC 13 Dexterity saving throw, taking 24 (7d6) fire damage on a failed save, or half as much damage on a successful one.
+
+  - name: Silver Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft."
+    abilities: { str: 19, dex: 10, con: 17, int: 12, wis: 11, cha: 15 }
+    saves: "Dex +2, Con +5, Wis +2, Cha +4"
+    skills: "Perception +4, Stealth +2"
+    damage-immunities: cold
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (1d10 + 4) piercing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Cold Breath
+        text: |
+            The dragon exhales an icy blast in a 15- foot cone.
+            Each creature in that area must make a DC 13 Constitution saving throw, taking 18 (4d8) cold damage on a failed save, or half as much damage on a successful one.
+      - name: Paralyzing Breath
+        text: |
+            The dragon exhales paralyzing gas in a 15-foot cone.
+            Each creature in that area must succeed on a DC 13 Constitution saving throw or be paralyzed for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+  - name: White Dragon Wyrmling
+    size: Medium
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 16 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., burrow 15 ft., fly 60 ft., swim 30 ft."
+    abilities: { str: 14, dex: 10, con: 14, int: 5, wis: 10, cha: 11 }
+    saves: "Dex +2, Con +4, Wis +2, Cha +2"
+    skills: "Perception +4, Stealth +2"
+    damage-immunities: cold
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 14"
+    languages: Draconic
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10 + 2) piercing damage plus 2 (1d4) cold damage.
+      - name: Cold Breath (Recharge 5--6)
+        text: |
+            The dragon exhales an icy blast of hail in a 15-foot cone.
+            Each creature in that area must make a DC 12 Constitution saving throw, taking 22 (5d8) cold damage on a failed save, or half as much damage on a successful one.
+            Dragons,
+
+  - name: Wyvern
+    size: Large
+    kind: dragon
+    alignment: unaligned
+    srd-cr: 6  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 13 (natural armor)
+    hp: 12d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., fly 80 ft."
+    abilities: { str: 19, dex: 10, con: 16, int: 5, wis: 12, cha: 6 }
+    skills: Perception +4
+    senses: "darkvision 60 ft., passive Perception 14"
+    languages: "---"
+    actions:
+      - name: Multiattack
+        text: |
+            The wyvern makes two attacks: one with its bite and one with its stinger.
+            While flying, it can use its claws in place of one other attack.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one creature. _Hit:_ 11 (2d6 + 4) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) slashing damage.
+      - name: Stinger
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one creature. _Hit:_ 11 (2d6 + 4) piercing damage.
+            The target must make a DC 15 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Young Black Dragon
+    size: Large
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 7  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 18 (natural armor)
+    hp: 14d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 19, dex: 14, con: 17, int: 12, wis: 11, cha: 15 }
+    saves: "Dex +5, Con +6, Wis +3, Cha +5"
+    skills: "Perception +6, Stealth +5"
+    damage-immunities: acid
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 16"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10 + 4) piercing damage plus 4 (1d8) acid damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+      - name: Acid Breath (Recharge 5--6)
+        text: |
+            The dragon exhales acid in a 30-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 14 Dexterity saving throw, taking 49 (11d8) acid damage on a failed save, or half as much damage on a successful one.
+
+  - name: Young Blue Dragon
+    size: Large
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 18 (natural armor)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 20 ft., fly 80 ft."
+    abilities: { str: 21, dex: 10, con: 19, int: 14, wis: 13, cha: 17 }
+    saves: "Dex +4, Con +8, Wis +5, Cha +7"
+    skills: "Perception +9, Stealth +4"
+    damage-immunities: lightning
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 19"
+    languages: "Common, Draconic"
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 16 (2d10 + 5) piercing damage plus 5 (1d10) lightning damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6 + 5) slashing damage.
+      - name: Lightning Breath (Recharge 5--6)
+        text: |
+            The dragon exhales lightning in an 60-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 16 Dexterity saving throw, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.
+
+  - name: Young Brass Dragon
+    size: Large
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 6  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 12d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 20 ft., fly 80 ft."
+    abilities: { str: 19, dex: 10, con: 17, int: 12, wis: 11, cha: 15 }
+    saves: "Dex +3, Con +6, Wis +3, Cha +5"
+    skills: "Perception +6, Persuasion +5, Stealth +3"
+    damage-immunities: fire
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 16"
+    languages: "Common, Draconic"
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10 + 4) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Fire Breath
+        text: |
+            The dragon exhales fire in a 40-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 14 Dexterity saving throw, taking 42 (12d6) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Sleep Breath
+        text: |
+            The dragon exhales sleep gas in a 30-foot cone.
+            Each creature in that area must succeed on a DC 14 Constitution saving throw or fall unconscious for 5 minutes.
+            This effect ends for a creature if the creature takes damage or someone uses an action to wake it.
+
+  - name: Young Bronze Dragon
+    size: Large
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 18 (natural armor)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 21, dex: 10, con: 19, int: 14, wis: 13, cha: 17 }
+    saves: "Dex +3, Con +7, Wis +4, Cha +6"
+    skills: "Insight +4, Perception +7, Stealth +3"
+    damage-immunities: lightning
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 17"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 16 (2d10 + 5) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6 + 5) slashing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Lightning Breath
+        text: |
+            The dragon exhales lightning in a 60- foot line that is 5 feet wide.
+            Each creature in that line must make a DC 15 Dexterity saving throw, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.
+      - name: Repulsion Breath
+        text: |
+            The dragon exhales repulsion energy in a 30-foot cone.
+            Each creature in that area must succeed on a DC 15 Strength saving throw.
+            On a failed save, the creature is pushed 40 feet away from the dragon.
+
+  - name: Young Copper Dragon
+    size: Large
+    kind: dragon
+    alignment: chaotic good
+    srd-cr: 7  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 14d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft., fly 80 ft."
+    abilities: { str: 19, dex: 12, con: 17, int: 16, wis: 13, cha: 15 }
+    saves: "Dex +4, Con +6, Wis +4, Cha +5"
+    skills: "Deception +5, Perception +7, Stealth +4"
+    damage-immunities: acid
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 17"
+    languages: "Common, Draconic"
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10 + 4) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Acid Breath
+        text: |
+            The dragon exhales acid in an 40-foot line that is 5 feet wide.
+            Each creature in that line must make a DC 14 Dexterity saving throw, taking 40 (9d8) acid damage on a failed save, or half as much damage on a successful one.
+      - name: Slowing Breath
+        text: |
+            The dragon exhales gas in a 30-foot cone.
+            Each creature in that area must succeed on a DC 14 Constitution saving throw.
+            On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn.
+            In addition, the creature can use either an action or a bonus action on its turn, but not both.
+            These effects last for 1 minute.
+            The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a successful save.
+
+  - name: Young Gold Dragon
+    size: Large
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 10  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 18 (natural armor)
+    hp: 20d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 23, dex: 14, con: 21, int: 16, wis: 13, cha: 20 }
+    saves: "Dex +6, Con +9, Wis +5, Cha +9"
+    skills: "Insight +5, Perception +9, Persuasion +9, Stealth +6"
+    damage-immunities: fire
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 19"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Fire Breath
+        text: |
+            The dragon exhales fire in a 30-foot cone.
+            Each creature in that area must make a DC 17 Dexterity saving throw, taking 55 (10d10) fire damage on a failed save, or half as much damage on a successful one.
+      - name: Weakening Breath
+        text: |
+            The dragon exhales gas in a 30-foot cone.
+            Each creature in that area must succeed on a DC 17 Strength saving throw or have disadvantage on Strength-based attack rolls, Strength checks, and Strength saving throws for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+  - name: Young Green Dragon
+    size: Large
+    kind: dragon
+    alignment: lawful evil
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 18 (natural armor)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 19, dex: 12, con: 17, int: 16, wis: 13, cha: 15 }
+    saves: "Dex +4, Con +6, Wis +4, Cha +5"
+    skills: "Deception +5, Perception +7, Stealth +4"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 17"
+    languages: "Common, Draconic"
+    traits:
+      - name: Amphibious
+        text: |
+            The dragon can breathe air and water.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10 + 4) piercing damage plus 7 (2d6) poison damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+      - name: Poison Breath (Recharge 5--6)
+        text: |
+            The dragon exhales poisonous gas in a 30-foot cone.
+            Each creature in that area must make a DC 14 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Young Red Dragon
+    size: Large
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 10  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 18 (natural armor)
+    hp: 20d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft., fly 80 ft."
+    abilities: { str: 23, dex: 10, con: 21, int: 14, wis: 11, cha: 19 }
+    saves: "Dex +4, Con +9, Wis +4, Cha +8"
+    skills: "Perception +8, Stealth +4"
+    damage-immunities: fire
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 18"
+    languages: "Common, Draconic"
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage plus 3 (1d6) fire damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Fire Breath (Recharge 5--6)
+        text: |
+            The dragon exhales fire in a 30-foot cone.
+            Each creature in that area must make a DC 17 Dexterity saving throw, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one.
+
+  - name: Young Silver Dragon
+    size: Large
+    kind: dragon
+    alignment: lawful good
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 18 (natural armor)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft."
+    abilities: { str: 23, dex: 10, con: 21, int: 14, wis: 11, cha: 19 }
+    saves: "Dex +4, Con +9, Wis +4, Cha +8"
+    skills: "Arcana +6, History +6, Perception +8, Stealth +4"
+    damage-immunities: cold
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 18"
+    languages: "Common, Draconic"
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 17 (2d10 + 6) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage.
+      - name: Breath Weapons (Recharge 5--6)
+        text: |
+            The dragon uses one of the following breath weapons.
+      - name: Cold Breath
+        text: |
+            The dragon exhales an icy blast in a 30- foot cone.
+            Each creature in that area must make a DC 17 Constitution saving throw, taking 54 (12d8) cold damage on a failed save, or half as much damage on a successful one.
+      - name: Paralyzing Breath
+        text: |
+            The dragon exhales paralyzing gas in a 30-foot cone.
+            Each creature in that area must succeed on a DC 17 Constitution saving throw or be paralyzed for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+  - name: Young White Dragon
+    size: Large
+    kind: dragon
+    alignment: chaotic evil
+    srd-cr: 6  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 12d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., burrow 20 ft., fly 80 ft., swim 40 ft."
+    abilities: { str: 18, dex: 10, con: 18, int: 6, wis: 11, cha: 12 }
+    saves: "Dex +3, Con +7, Wis +3, Cha +4"
+    skills: "Perception +6, Stealth +3"
+    damage-immunities: cold
+    senses: "blindsight 30 ft., darkvision 120 ft., passive Perception 16"
+    languages: "Common, Draconic"
+    traits:
+      - name: Ice Walk
+        text: |
+            The dragon can move across and climb icy surfaces without needing to make an ability check.
+            Additionally, difficult terrain composed of ice or snow doesn't cost it extra moment.
+    actions:
+      - name: Multiattack
+        text: |
+            The dragon makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 15 (2d10 + 4) piercing damage plus 4 (1d8) cold damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+      - name: Cold Breath (Recharge 5--6)
+        text: |
+            The dragon exhales an icy blast in a 30-foot cone.
+            Each creature in that area must make a DC 15 Constitution saving throw, taking 45 (10d8) cold damage on a failed save, or half as much damage on a successful one.

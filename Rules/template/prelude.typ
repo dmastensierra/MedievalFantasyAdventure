@@ -75,15 +75,22 @@
       ac: m.at("ac", default: none),
       hp: m.at("hp", default: none),
       speed: m.at("speed", default: none),
+      morale: m.at("morale", default: none),
       abilities: m.at("abilities", default: none),
       modifiers: modifiers,
       saves: m.at("saves", default: none),
       skills: m.at("skills", default: none),
+      damage-vulnerabilities: m.at("damage-vulnerabilities", default: none),
+      damage-resistances: m.at("damage-resistances", default: none),
+      damage-immunities: m.at("damage-immunities", default: none),
+      condition-immunities: m.at("condition-immunities", default: none),
       senses: m.at("senses", default: none),
       languages: m.at("languages", default: none),
       traits: m.at("traits", default: ()).map(t => (name: t.name, text: md(t.text))),
       actions: m.at("actions", default: ()).map(a => (name: a.name, text: md(a.text))),
       reactions: m.at("reactions", default: ()).map(r => (name: r.name, text: md(r.text))),
+      legendary-actions: m.at("legendary-actions", default: ()).map(
+        l => (name: l.name, text: md(l.text))),
     )
   }
 }

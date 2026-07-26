@@ -110,6 +110,15 @@
   #line(length: 100%, stroke: 0.6pt + accent-light)
 ]
 
+// Morale prints as a signed score, or as a dash for a creature that never
+// checks — one that does not know pain or death.
+#let format-morale(value) = {
+  if value == none { return none }
+  if type(value) == int {
+    if value >= 0 { [+#value] } else { [#value] }
+  } else [--- #text(size: 7.5pt, style: "italic", fill: muted)[never checks]]
+}
+
 // `Challenge` is deliberately absent — MFA drops it, and hit points are
 // expressed as dice (2 x CR d8) at data-entry time instead.
 #let monster(
@@ -120,15 +129,21 @@
   ac: none,
   hp: none,
   speed: none,
+  morale: none,
   abilities: none,
   modifiers: (),
   saves: none,
   skills: none,
+  damage-vulnerabilities: none,
+  damage-resistances: none,
+  damage-immunities: none,
+  condition-immunities: none,
   senses: none,
   languages: none,
   traits: (),
   actions: (),
   reactions: (),
+  legendary-actions: (),
 ) = block(
   breakable: true,
   width: 100%,
@@ -150,7 +165,8 @@
 
   #if ac != none [*Armor Class* #ac \ ]
   #if hp != none [*Hit Points* #hp \ ]
-  #if speed != none [*Speed* #speed]
+  #if speed != none [*Speed* #speed \ ]
+  #if morale != none [*Morale* #format-morale(morale)]
 
   #v(0.15em)
   #line(length: 100%, stroke: 0.6pt + accent-light)
@@ -160,6 +176,10 @@
 
   #if saves != none [*Saving Throws* #saves \ ]
   #if skills != none [*Skills* #skills \ ]
+  #if damage-vulnerabilities != none [*Damage Vulnerabilities* #damage-vulnerabilities \ ]
+  #if damage-resistances != none [*Damage Resistances* #damage-resistances \ ]
+  #if damage-immunities != none [*Damage Immunities* #damage-immunities \ ]
+  #if condition-immunities != none [*Condition Immunities* #condition-immunities \ ]
   #if senses != none [*Senses* #senses \ ]
   #if languages != none [*Languages* #languages]
 
@@ -176,6 +196,15 @@
   #if reactions.len() > 0 [
     #section-rule("Reactions")
     #for r in reactions [#named-entry(r.name, r.text)]
+  ]
+
+  #if legendary-actions.len() > 0 [
+    #section-rule("Legendary Actions")
+    #for l in legendary-actions [
+      // The first entry is the unnamed preamble explaining how many
+      // legendary actions the creature gets.
+      #if l.name == "" [#l.text #parbreak()] else [#named-entry(l.name, l.text)]
+    ]
   ]
 ]
 

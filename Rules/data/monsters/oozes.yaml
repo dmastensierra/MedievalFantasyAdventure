@@ -1,0 +1,167 @@
+# Oozes.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Black Pudding
+    size: Large
+    kind: ooze
+    alignment: unaligned
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 7
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., climb 20 ft."
+    abilities: { str: 16, dex: 5, con: 16, int: 1, wis: 6, cha: 1 }
+    damage-immunities: "acid, cold, lightning, slashing"
+    condition-immunities: "blinded, charmed, deafened, exhaustion, frightened, prone"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 8"
+    languages: "---"
+    traits:
+      - name: Amorphous
+        text: |
+            The pudding can move through a space as narrow as 1 inch wide without squeezing.
+      - name: Corrosive Form
+        text: |
+            A creature that touches the pudding or hits it with a melee attack while within 5 feet of it takes 4 (1d8) acid damage.
+            Any nonmagical weapon made of metal or wood that hits the pudding corrodes.
+            After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls.
+            If its penalty drops to -5, the weapon is destroyed.
+            Nonmagical ammunition made of metal or wood that hits the pudding is destroyed after dealing damage.
+            The pudding can eat through 2-inch-thick, nonmagical wood or metal in 1 round.
+      - name: Spider Climb
+        text: |
+            The pudding can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+    actions:
+      - name: Pseudopod
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) bludgeoning damage plus 18 (4d8) acid damage.
+            In addition, nonmagical armor worn by the target is partly dissolved and takes a permanent and cumulative -1 penalty to the AC it offers.
+            The armor is destroyed if the penalty reduces its AC to 10.
+    reactions:
+      - name: Split
+        text: |
+            When a pudding that is Medium or larger is subjected to lightning or slashing damage, it splits into two new puddings if it has at least 10 hit points.
+            Each new pudding has hit points equal to half the original pudding's, rounded down.
+            New puddings are one size smaller than the original pudding.
+
+  - name: Gelatinous Cube
+    size: Large
+    kind: ooze
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 6
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 15 ft.
+    abilities: { str: 14, dex: 3, con: 20, int: 1, wis: 6, cha: 1 }
+    condition-immunities: "blinded, charmed, deafened, exhaustion, frightened, prone"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 8"
+    languages: "---"
+    traits:
+      - name: Ooze Cube
+        text: |
+            The cube takes up its entire space.
+            Other creatures can enter the space, but a creature that does so is subjected to the cube's Engulf and has disadvantage on the saving throw.
+            Creatures inside the cube can be seen but have total cover.
+            A creature within 5 feet of the cube can take an action to pull a creature or object out of the cube.
+            Doing so requires a successful DC 12 Strength check, and the creature making the attempt takes 10 (3d6) acid damage.
+            The cube can hold only one Large creature or up to four Medium or smaller creatures inside it at a time.
+      - name: Transparent
+        text: |
+            Even when the cube is in plain sight, it takes a successful DC 15 Wisdom (Perception) check to spot a cube that has neither moved nor attacked.
+            A creature that tries to enter the cube's space while unaware of the cube is surprised by the cube.
+    actions:
+      - name: Pseudopod
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 10 (3d6) acid damage.
+      - name: Engulf
+        text: |
+            The cube moves up to its speed.
+            While doing so, it can enter Large or smaller creatures' spaces.
+            Whenever the cube enters a creature's space, the creature must make a DC 12 Dexterity saving throw.
+            On a successful save, the creature can choose to be pushed 5 feet back or to the side of the cube.
+            A creature that chooses not to be pushed suffers the consequences of a failed saving throw.
+            On a failed save, the cube enters the creature's space, and the creature takes 10 (3d6) acid damage and is engulfed.
+            The engulfed creature can't breathe, is restrained, and takes 21 (6d6) acid damage at the start of each of the cube's turns.
+            When the cube moves, the engulfed creature moves with it.
+            An engulfed creature can try to escape by taking an action to make a DC 12 Strength check.
+            On a success, the creature escapes and enters a space of its choice within 5 feet of the cube.
+
+  - name: Gray Ooze
+    size: Medium
+    kind: ooze
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 8
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "10 ft., climb 10 ft."
+    abilities: { str: 12, dex: 6, con: 16, int: 1, wis: 6, cha: 2 }
+    skills: Stealth +2
+    damage-resistances: "acid, cold, fire"
+    condition-immunities: "blinded, charmed, deafened, exhaustion, frightened, prone"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 8"
+    languages: "---"
+    traits:
+      - name: Amorphous
+        text: |
+            The ooze can move through a space as narrow as 1 inch wide without squeezing.
+      - name: Corrode Metal
+        text: |
+            Any nonmagical weapon made of metal that hits the ooze corrodes.
+            After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls.
+            If its penalty drops to -5, the weapon is destroyed.
+            Nonmagical ammunition made of metal that hits the ooze is destroyed after dealing damage.
+            The ooze can eat through 2-inch-thick, nonmagical metal in 1 round.
+      - name: False Appearance
+        text: |
+            While the ooze remains motionless, it is indistinguishable from an oily pool or wet rock.
+    actions:
+      - name: Pseudopod
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) bludgeoning damage plus 7 (2d6) acid damage, and if the target is wearing nonmagical metal armor, its armor is partly corroded and takes a permanent and cumulative -1 penalty to the AC it offers.
+            The armor is destroyed if the penalty reduces its AC to 10.
+
+  - name: Ochre Jelly
+    size: Large
+    kind: ooze
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 8
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "10 ft., climb 10 ft."
+    abilities: { str: 15, dex: 6, con: 14, int: 2, wis: 6, cha: 1 }
+    damage-resistances: acid
+    damage-immunities: "lightning, slashing"
+    condition-immunities: "blinded, charmed, deafened, exhaustion, frightened, prone"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 8"
+    languages: "---"
+    traits:
+      - name: Amorphous
+        text: |
+            The jelly can move through a space as narrow as 1 inch wide without squeezing.
+      - name: Spider Climb
+        text: |
+            The jelly can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+    actions:
+      - name: Pseudopod
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 9 (2d6 + 2) bludgeoning damage plus 3 (1d6) acid damage.
+    reactions:
+      - name: Split
+        text: |
+            When a jelly that is Medium or larger is subjected to lightning or slashing damage, it splits into two new jellies if it has at least 10 hit points.
+            Each new jelly has hit points equal to half the original jelly's, rounded down.
+            New jellies are one size smaller than the original jelly.

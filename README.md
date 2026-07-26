@@ -22,15 +22,16 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
     2. ~~determine best tool to layout the base file into a PDF~~ — Typst, with pandoc converting the Markdown
     3. ~~make a script to make it easy to do~~ — [Rules/build.ps1](Rules/build.ps1)
     4. ~~convert the MS Word doc into the text file~~ — [Rules/src/](Rules/src/); `Brandon 5e.docx` is now a frozen reference
-2. migrate spells from `SRD5.1-CCBY4.0License.pdf` into the base rules
-    1. when a spell's casting time is listed as '1 action' or '1 bonus action' change to integer of 2 + the spell level
-    2. Make a note of spells with casting time of 'reaction', I need to make significant changes to these spells
-3. migrate monsters from `SRD5.1-CCBY4.0License.pdf` into the base rules
-    1. At the beginning of the monster section, add a table with the MFA attribute modifiers from 1 to 25
-    2. Change the abiity modifiers to match MFA rules i.e. STR 17 (+3) becomes STR 17 (+2)
-    3. Change 'Hit Points' value to Xd8 where X is twice their Challenge rating. (Example: Orc with Challenge 1/2 becomes Hit Points 1d8)
-    4. Remove the 'Challenge' line from each creature
-    5. Add a Morale: field to each monster. Initialize with 0.
+2. ~~migrate spells from `SRD5.1-CCBY4.0License.pdf` into the base rules~~
+    ~~1. spell level in the SRD is the same as spell tier in MFA~~
+    ~~2. when a spell's casting time is listed as '1 action' or '1 bonus action' change to integer of 2 + the spell level~~
+    ~~3. Make a note of spells with casting time of 'reaction', I need to make significant changes to these spells~~ 
+3. ~~migrate monsters from `SRD5.1-CCBY4.0License.pdf` into the base rules~~ — 311 migrated to [Rules/data/monsters/](Rules/data/monsters/)
+    1. ~~At the beginning of the monster section, add a table with the MFA attribute modifiers from 1 to 25~~ — done
+    2. ~~Change the abiity modifiers to match MFA rules i.e. STR 17 (+3) becomes STR 17 (+2)~~ — done — looked up at render time from `ability-modifiers.yaml`
+    3. ~~Change 'Hit Points' value to Xd8 where X is twice their Challenge rating. (Example: Orc with Challenge 1/2 becomes Hit Points 1d8). For lower challenge ratings - challenge ratings 0 and 1/8 become 1d4, 1/4 becomes 1d6.~~ — done
+    4. ~~Remove the 'Challenge' line from each creature~~ — done — `srd-cr` kept in the data but not printed
+    5. ~~Add a `Morale:` field to each monster.~~ — seeded; see Rules/data/README.md for how. Original brief: Feel free to choose values based on training and knowledge, a creature that is fearful and never fights unless cornered might be as low as -10, average morale is 0, and the most fanatical might be as high as +10. A well-trained, elite human soldier would be +4 or +5. We should have an indicator for those creatures that do not know pain or death and will therefore never check morale, such as skeletons and some constructs.
     6. Human review of all the monsters and modification of morale scores.
 4. Review rules for consistency
 

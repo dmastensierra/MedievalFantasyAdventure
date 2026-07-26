@@ -1,0 +1,184 @@
+# Plants.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Awakened Shrub
+    size: Small
+    kind: plant
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 9
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 20 ft.
+    abilities: { str: 3, dex: 8, con: 11, int: 10, wis: 10, cha: 6 }
+    damage-vulnerabilities: fire
+    damage-resistances: piercing
+    senses: passive Perception 10
+    languages: one language known by its creator
+    traits:
+      - name: False Appearance
+        text: |
+            While the shrub remains motionless, it is indistinguishable from a normal shrub.
+    actions:
+      - name: Rake
+        text: |
+            _Melee Weapon Attack:_ +1 to hit, reach 5 ft., one target. _Hit:_ 1 (1d4 - 1) slashing damage.
+            An awakened shrub is an ordinary shrub given sentience and mobility by the awaken spell or similar magic.
+
+  - name: Awakened Tree
+    size: Huge
+    kind: plant
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 3
+    ac: 13 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 20 ft.
+    abilities: { str: 19, dex: 6, con: 15, int: 10, wis: 10, cha: 7 }
+    damage-vulnerabilities: fire
+    damage-resistances: "bludgeoning, piercing"
+    senses: passive Perception 10
+    languages: one language known by its creator
+    traits:
+      - name: False Appearance
+        text: |
+            While the tree remains motionless, it is indistinguishable from a normal tree.
+    actions:
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 14 (3d6 + 4) bludgeoning damage.
+            An awakened tree is an ordinary tree given sentience and mobility by the awaken spell or similar magic.
+
+  - name: Shambling Mound
+    size: Large
+    kind: plant
+    alignment: unaligned
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 15 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., swim 20 ft."
+    abilities: { str: 18, dex: 8, con: 16, int: 5, wis: 10, cha: 5 }
+    skills: Stealth +2
+    damage-resistances: "cold, fire"
+    damage-immunities: lightning
+    condition-immunities: "blinded, deafened, exhaustion"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 10"
+    languages: "---"
+    traits:
+      - name: Lightning Absorption
+        text: |
+            Whenever the shambling mound is subjected to lightning damage, it takes no damage and regains a number of hit points equal to the lightning damage dealt.
+    actions:
+      - name: Multiattack
+        text: |
+            The shambling mound makes two slam attacks.
+            If both attacks hit a Medium or smaller target, the target is grappled (escape DC 14), and the shambling mound uses its Engulf on it.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) bludgeoning damage.
+      - name: Engulf
+        text: |
+            The shambling mound engulfs a Medium or smaller creature grappled by it.
+            The engulfed target is blinded, restrained, and unable to breathe, and it must succeed on a DC 14 Constitution saving throw at the start of each of the mound's turns or take 13 (2d8 + 4) bludgeoning damage.
+            If the mound moves, the engulfed target moves with it.
+            The mound can have only one creature engulfed at a time.
+
+  - name: Shrieker
+    size: Medium
+    kind: plant
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 5
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 0 ft.
+    abilities: { str: 1, dex: 1, con: 10, int: 1, wis: 3, cha: 1 }
+    condition-immunities: "blinded, deafened, frightened"
+    senses: "blindsight 30 ft. (blind beyond this radius), passive Perception 6"
+    languages: "---"
+    traits:
+      - name: False Appearance
+        text: |
+            While the shrieker remains motionless, it is indistinguishable from an ordinary fungus.
+    reactions:
+      - name: Shriek
+        text: |
+            When bright light or a creature is within 30 feet of the shrieker, it emits a shriek audible within 300 feet of it.
+            The shrieker continues to shriek until the disturbance moves out of range and for 1d4 of the shrieker's turns afterward.
+
+  - name: Treant
+    size: Huge
+    kind: plant
+    alignment: chaotic good
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: 3
+    ac: 16 (natural armor)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 23, dex: 8, con: 21, int: 12, wis: 16, cha: 12 }
+    damage-vulnerabilities: fire
+    damage-resistances: "bludgeoning, piercing"
+    senses: passive Perception 13
+    languages: "Common, Druidic, Elvish, Sylvan"
+    traits:
+      - name: False Appearance
+        text: |
+            While the treant remains motionless, it is indistinguishable from a normal tree.
+      - name: Siege Monster
+        text: |
+            The treant deals double damage to objects and structures.
+    actions:
+      - name: Multiattack
+        text: |
+            The treant makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 16 (3d6 + 6) bludgeoning damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +10 to hit, range 60/180 ft., one target. _Hit:_ 28 (4d10 + 6) bludgeoning damage.
+      - name: Animate Trees (1/Day)
+        text: |
+            The treant magically animates one or two trees it can see within 60 feet of it.
+            These trees have the same statistics as a treant, except they have Intelligence and Charisma scores of 1, they can't speak, and they have only the Slam action option.
+            An animated tree acts as an ally of the treant.
+            The tree remains animate for 1 day or until it dies; until the treant dies or is more than 120 feet from the tree; or until the treant takes a bonus action to turn it back into an inanimate tree.
+            The tree then takes root if possible.
+
+  - name: Violet Fungus
+    size: Medium
+    kind: plant
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 5
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 5 ft.
+    abilities: { str: 3, dex: 1, con: 10, int: 1, wis: 3, cha: 1 }
+    condition-immunities: "blinded, deafened, frightened"
+    senses: "blindsight 30 ft. (blind beyond this radius), passive Perception 6"
+    languages: "---"
+    traits:
+      - name: False Appearance
+        text: |
+            While the violet fungus remains motionless, it is indistinguishable from an ordinary fungus.
+    actions:
+      - name: Multiattack
+        text: |
+            The fungus makes 1d4 Rotting Touch attacks.
+      - name: Rotting Touch
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 10 ft., one creature. _Hit:_ 4 (1d8) necrotic damage.

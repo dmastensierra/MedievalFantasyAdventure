@@ -1,0 +1,2153 @@
+# Beasts.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Ape
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 12
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., climb 30 ft."
+    abilities: { str: 16, dex: 14, con: 14, int: 6, wis: 12, cha: 7 }
+    skills: "Athletics +5, Perception +3"
+    senses: passive Perception 13
+    languages: "---"
+    actions:
+      - name: Multiattack
+        text: |
+            The ape makes two fist attacks.
+      - name: Fist
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) bludgeoning damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +5 to hit, range 25/50 ft., one target. _Hit:_ 6 (1d6 + 3) bludgeoning damage.
+
+  - name: Axe Beak
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 14, dex: 12, con: 12, int: 2, wis: 10, cha: 5 }
+    senses: passive Perception 10
+    languages: "---"
+    actions:
+      - name: Beak
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8 + 2) slashing damage.
+            An axe beak is a tall flightless bird with strong legs and a heavy, wedge-shaped beak.
+            It has a nasty disposition and tends to attack any unfamiliar creature that wanders too close.
+
+  - name: Baboon
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "30 ft., climb 30 ft."
+    abilities: { str: 8, dex: 14, con: 11, int: 4, wis: 12, cha: 6 }
+    senses: passive Perception 11
+    languages: "---"
+    traits:
+      - name: Pack Tactics
+        text: |
+            The baboon has advantage on an attack roll against a creature if at least one of the baboon's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +1 to hit, reach 5 ft., one target. _Hit:_ 1 (1d4 - 1) piercing damage.
+
+  - name: Badger
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "20 ft., burrow 5 ft."
+    abilities: { str: 4, dex: 11, con: 12, int: 2, wis: 12, cha: 5 }
+    senses: "darkvision 30 ft., passive Perception 11"
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The badger has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage.
+
+  - name: Bat
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "5 ft., fly 30 ft."
+    abilities: { str: 2, dex: 15, con: 8, int: 2, wis: 12, cha: 4 }
+    senses: "blindsight 60 ft., passive Perception 11"
+    languages: "---"
+    traits:
+      - name: Echolocation
+        text: |
+            The bat can't use its blindsight while deafened.
+      - name: Keen Hearing
+        text: |
+            The bat has advantage on Wisdom (Perception) checks that rely on hearing.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +0 to hit, reach 5 ft., one creature. _Hit:_ 1 piercing damage.
+
+  - name: Black Bear
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 11 (natural armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 30 ft."
+    abilities: { str: 15, dex: 10, con: 14, int: 2, wis: 12, cha: 7 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The bear has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Multiattack
+        text: |
+            The bear makes two attacks: one with its bite and one with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4 + 2) slashing damage.
+
+  - name: Blood Hawk
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 60 ft."
+    abilities: { str: 6, dex: 14, con: 10, int: 3, wis: 14, cha: 5 }
+    skills: Perception +4
+    senses: passive Perception 14
+    languages: "---"
+    traits:
+      - name: Keen Sight
+        text: |
+            The hawk has advantage on Wisdom (Perception) checks that rely on sight.
+      - name: Pack Tactics
+        text: |
+            The hawk has advantage on an attack roll against a creature if at least one of the hawk's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Beak
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+            Taking its name from its crimson feathers and aggressive nature, the blood hawk fearlessly attacks almost any animal, stabbing it with its daggerlike beak.
+            Blood hawks flock together in large numbers, attacking as a pack to take down prey.
+
+  - name: Boar
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11 (natural armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 13, dex: 11, con: 12, int: 2, wis: 9, cha: 5 }
+    senses: passive Perception 9
+    languages: "---"
+    traits:
+      - name: Charge
+        text: |
+            If the boar moves at least 20 feet straight toward a target and then hits it with a tusk attack on the same turn, the target takes an extra 3 (1d6) slashing damage.
+            If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.
+      - name: Relentless (Recharges after a Short or Long Rest)
+        text: |
+            If the boar takes 7 damage or less that would reduce it to 0 hit points, it is reduced to 1 hit point instead.
+    actions:
+      - name: Tusk
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) slashing damage.
+
+  - name: Brown Bear
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 11 (natural armor)
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 30 ft."
+    abilities: { str: 19, dex: 10, con: 16, int: 2, wis: 13, cha: 7 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The bear has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Multiattack
+        text: |
+            The bear makes two attacks: one with its bite and one with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d8 + 4) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+
+  - name: Camel
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 9
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 16, dex: 8, con: 14, int: 2, wis: 8, cha: 5 }
+    senses: passive Perception 9
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 2 (1d4) bludgeoning damage.
+
+  - name: Cat
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 30 ft."
+    abilities: { str: 3, dex: 15, con: 10, int: 3, wis: 12, cha: 7 }
+    skills: "Perception +3, Stealth +4"
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The cat has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +0 to hit, reach 5 ft., one target. _Hit:_ 1 slashing damage.
+
+  - name: Constrictor Snake
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 30 ft."
+    abilities: { str: 15, dex: 14, con: 12, int: 1, wis: 10, cha: 3 }
+    senses: "blindsight 10 ft., passive Perception 10"
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Constrict
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 6 (1d8 + 2) bludgeoning damage, and the target is grappled (escape DC 14).
+            Until this grapple ends, the creature is restrained, and the snake can't constrict another target.
+
+  - name: Crab
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11 (natural armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "20 ft., swim 20 ft."
+    abilities: { str: 2, dex: 11, con: 10, int: 1, wis: 8, cha: 2 }
+    skills: Stealth +2
+    senses: "blindsight 30 ft., passive Perception 9"
+    languages: "---"
+    traits:
+      - name: Amphibious
+        text: |
+            The crab can breathe air and water.
+    actions:
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +0 to hit, reach 5 ft., one target. _Hit:_ 1 bludgeoning damage.
+
+  - name: Crocodile
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 12 (natural armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., swim 30 ft."
+    abilities: { str: 15, dex: 10, con: 13, int: 2, wis: 10, cha: 5 }
+    skills: Stealth +2
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Hold Breath
+        text: |
+            The crocodile can hold its breath for 15 minutes.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d10 + 2) piercing damage, and the target is grappled (escape DC 12).
+            Until this grapple ends, the target is restrained, and the crocodile can't bite another target.
+
+  - name: Deer
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 11, dex: 16, con: 11, int: 2, wis: 14, cha: 5 }
+    senses: passive Perception 12
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 2 (1d4) piercing damage.
+
+  - name: Dire Wolf
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 14 (natural armor)
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 17, dex: 15, con: 15, int: 3, wis: 12, cha: 7 }
+    skills: "Perception +3, Stealth +4"
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The wolf has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+      - name: Pack Tactics
+        text: |
+            The wolf has advantage on an attack roll against a creature if at least one of the wolf's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) piercing damage.
+            If the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.
+
+  - name: Draft Horse
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 18, dex: 10, con: 12, int: 2, wis: 11, cha: 7 }
+    senses: passive Perception 10
+    languages: "---"
+    actions:
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 9 (2d4 + 4) bludgeoning damage.
+
+  - name: Eagle
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 60 ft."
+    abilities: { str: 6, dex: 15, con: 10, int: 2, wis: 14, cha: 7 }
+    skills: Perception +4
+    senses: passive Perception 14
+    languages: "---"
+    traits:
+      - name: Keen Sight
+        text: |
+            The eagle has advantage on Wisdom (Perception) checks that rely on sight.
+    actions:
+      - name: Talons
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) slashing damage.
+
+  - name: Elephant
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12 (natural armor)
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 22, dex: 9, con: 17, int: 3, wis: 11, cha: 6 }
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Trampling Charge
+        text: |
+            If the elephant moves at least 20 feet straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a DC 12 Strength saving throw or be knocked prone.
+            If the target is prone, the elephant can make one stomp attack against it as a bonus action.
+    actions:
+      - name: Gore
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 19 (3d8 + 6) piercing damage.
+      - name: Stomp
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one prone creature. _Hit:_ 22 (3d10 + 6) bludgeoning damage.
+
+  - name: Elk
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 16, dex: 10, con: 12, int: 2, wis: 10, cha: 6 }
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Charge
+        text: |
+            If the elk moves at least 20 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 7 (2d6) damage.
+            If the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.
+    actions:
+      - name: Ram
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) bludgeoning damage.
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one prone creature. _Hit:_ 8 (2d4 + 3) bludgeoning damage.
+
+  - name: Flying Snake
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 14
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft., swim 30 ft."
+    abilities: { str: 4, dex: 18, con: 11, int: 2, wis: 12, cha: 5 }
+    senses: "blindsight 10 ft., passive Perception 11"
+    languages: "---"
+    traits:
+      - name: Flyby
+        text: |
+            The snake doesn't provoke opportunity attacks when it flies out of an enemy's reach.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage plus 7 (3d4) poison damage.
+            A flying snake is a brightly colored, winged serpent found in remote jungles.
+            Tribespeople and cultists sometimes domesticate flying snakes to serve as messengers that deliver scrolls wrapped in their coils.
+
+  - name: Frog
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "20 ft., swim 20 ft."
+    abilities: { str: 1, dex: 13, con: 8, int: 1, wis: 8, cha: 3 }
+    skills: "Perception +1, Stealth +3"
+    senses: "darkvision 30 ft., passive Perception 11"
+    languages: "---"
+    traits:
+      - name: Amphibious
+        text: |
+            The frog can breathe air and water.
+      - name: Standing Leap
+        text: |
+            The frog's long jump is up to 10 feet and its high jump is up to 5 feet, with or without a running start.
+            A frog has no effective attacks.
+            It feeds on small insects and typically dwells near water, in trees, or underground.
+            The frog's statistics can also be used to represent a toad.
+
+  - name: Giant Ape
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 7  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12
+    hp: 14d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft."
+    abilities: { str: 23, dex: 14, con: 18, int: 7, wis: 12, cha: 7 }
+    skills: "Athletics +9, Perception +4"
+    senses: passive Perception 14
+    languages: "---"
+    actions:
+      - name: Multiattack
+        text: |
+            The ape makes two fist attacks.
+      - name: Fist
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 22 (3d10 + 6) bludgeoning damage.
+      - name: Rock
+        text: |
+            _Ranged Weapon Attack:_ +9 to hit, range 50/100 ft., one target. _Hit:_ 30 (7d6 + 6) bludgeoning damage.
+
+  - name: Giant Badger
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "30 ft., burrow 10 ft."
+    abilities: { str: 13, dex: 10, con: 15, int: 2, wis: 12, cha: 5 }
+    senses: "darkvision 30 ft., passive Perception 11"
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The badger has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Multiattack
+        text: |
+            The badger makes two attacks: one with its bite and one with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 6 (2d4 + 1) slashing damage.
+
+  - name: Giant Bat
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 60 ft."
+    abilities: { str: 15, dex: 16, con: 11, int: 2, wis: 12, cha: 6 }
+    senses: "blindsight 60 ft., passive Perception 11"
+    languages: "---"
+    traits:
+      - name: Echolocation
+        text: |
+            The bat can't use its blindsight while deafened.
+      - name: Keen Hearing
+        text: |
+            The bat has advantage on Wisdom (Perception) checks that rely on hearing.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6 + 2) piercing damage.
+
+  - name: Giant Boar
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 17, dex: 10, con: 16, int: 2, wis: 7, cha: 5 }
+    senses: passive Perception 8
+    languages: "---"
+    traits:
+      - name: Charge
+        text: |
+            If the boar moves at least 20 feet straight toward a target and then hits it with a tusk attack on the same turn, the target takes an extra 7 (2d6) slashing damage.
+            If the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.
+      - name: Relentless (Recharges after a Short or Long Rest)
+        text: |
+            If the boar takes 10 damage or less that would reduce it to 0 hit points, it is reduced to 1 hit point instead.
+    actions:
+      - name: Tusk
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) slashing damage.
+
+  - name: Giant Centipede
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13 (natural armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "30 ft., climb 30 ft."
+    abilities: { str: 5, dex: 14, con: 12, int: 1, wis: 7, cha: 3 }
+    senses: "blindsight 30 ft., passive Perception 8"
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 11 Constitution saving throw or take 10 (3d6) poison damage.
+            If the poison damage reduces the target to 0 hit points, the target is stable but poisoned for 1 hour, even after regaining hit points, and is paralyzed while poisoned in this way.
+
+  - name: Giant Constrictor Snake
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 30 ft."
+    abilities: { str: 19, dex: 14, con: 12, int: 1, wis: 10, cha: 3 }
+    skills: Perception +2
+    senses: "blindsight 10 ft., passive Perception 12"
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 10 ft., one creature. _Hit:_ 11 (2d6 + 4) piercing damage.
+      - name: Constrict
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 13 (2d8 + 4) bludgeoning damage, and the target is grappled (escape DC 16).
+            Until this grapple ends, the creature is restrained, and the snake can't constrict another target.
+
+  - name: Giant Crab
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 15 (natural armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 30 ft."
+    abilities: { str: 13, dex: 15, con: 11, int: 1, wis: 9, cha: 3 }
+    skills: Stealth +4
+    senses: "blindsight 30 ft., passive Perception 9"
+    languages: "---"
+    traits:
+      - name: Amphibious
+        text: |
+            The crab can breathe air and water.
+    actions:
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) bludgeoning damage, and the target is grappled (escape DC 11).
+            The crab has two claws, each of which can grapple only one target.
+
+  - name: Giant Crocodile
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 14 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 50 ft."
+    abilities: { str: 21, dex: 9, con: 17, int: 2, wis: 10, cha: 7 }
+    skills: Stealth +5
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Hold Breath
+        text: |
+            The crocodile can hold its breath for 30 minutes.
+    actions:
+      - name: Multiattack
+        text: |
+            The crocodile makes two attacks: one with its bite and one with its tail.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 21 (3d10 + 5) piercing damage, and the target is grappled (escape DC 16).
+            Until this grapple ends, the target is restrained, and the crocodile can't bite another target.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target not grappled by the crocodile. _Hit:_ 14 (2d8 + 5) bludgeoning damage.
+            If the target is a creature, it must succeed on a DC 16 Strength saving throw or be knocked prone.
+
+  - name: Giant Eagle
+    size: Large
+    kind: beast
+    alignment: neutral good
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 13
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 80 ft."
+    abilities: { str: 16, dex: 17, con: 13, int: 8, wis: 14, cha: 10 }
+    skills: Perception +4
+    senses: passive Perception 14
+    languages: "Giant Eagle, understands Common and Auran but can't speak them"
+    traits:
+      - name: Keen Sight
+        text: |
+            The eagle has advantage on Wisdom (Perception) checks that rely on sight.
+    actions:
+      - name: Multiattack
+        text: |
+            The eagle makes two attacks: one with its beak and one with its talons.
+      - name: Beak
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.
+      - name: Talons
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) slashing damage.
+            A giant eagle is a noble creature that speaks its own language and understands speech in the Common tongue.
+            A mated pair of giant eagles typically has up to four eggs or young in their nest (treat the young as normal eagles).
+
+  - name: Giant Elk
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 14 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 60 ft.
+    abilities: { str: 19, dex: 16, con: 14, int: 7, wis: 14, cha: 10 }
+    skills: Perception +4
+    senses: passive Perception 14
+    languages: "Giant Elk, understands Common, Elvish, and Sylvan but can't speak them"
+    traits:
+      - name: Charge
+        text: |
+            If the elk moves at least 20 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 7 (2d6) damage.
+            If the target is a creature, it must succeed on a DC 14 Strength saving throw or be knocked prone.
+    actions:
+      - name: Ram
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 11 (2d6 + 4) bludgeoning damage.
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one prone creature. _Hit:_ 22 (4d8 + 4) bludgeoning damage.
+            The majestic giant elk is rare to the point that its appearance is often taken as a foreshadowing of an important event, such as the birth of a king.
+            Legends tell of gods that take the form of giant elk when visiting the Material Plane.
+            Many cultures therefore believe that to hunt these creatures is to invite divine wrath.
+
+  - name: Giant Fire Beetle
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13 (natural armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 8, dex: 10, con: 12, int: 1, wis: 7, cha: 3 }
+    senses: "blindsight 30 ft., passive Perception 8"
+    languages: "---"
+    traits:
+      - name: Illumination
+        text: |
+            The beetle sheds bright light in a 10-foot radius and dim light for an additional 10 feet.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +1 to hit, reach 5 ft., one target. _Hit:_ 2 (1d6 - 1) slashing damage.
+            A giant fire beetle is a nocturnal creature that takes its name from a pair of glowing glands that give off light.
+            Miners and adventurers prize these creatures, for a giant fire beetle's glands continue to shed light for 1d6 days after the beetle dies.
+            Giant fire beetles are most commonly found underground and in dark forests.
+
+  - name: Giant Frog
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 30 ft."
+    abilities: { str: 12, dex: 13, con: 11, int: 2, wis: 10, cha: 3 }
+    skills: "Perception +2, Stealth +3"
+    senses: "darkvision 30 ft., passive Perception 12"
+    languages: "---"
+    traits:
+      - name: Amphibious
+        text: |
+            The frog can breathe air and water.
+      - name: Standing Leap
+        text: |
+            The frog's long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) piercing damage, and the target is grappled (escape DC 11).
+            Until this grapple ends, the target is restrained, and the frog can't bite another target.
+      - name: Swallow
+        text: |
+            The frog makes one bite attack against a Small or smaller target it is grappling.
+            If the attack hits, the target is swallowed, and the grapple ends.
+            The swallowed target is blinded and restrained, it has total cover against attacks and other effects outside the frog, and it takes 5 (2d4) acid damage at the start of each of the frog's turns.
+            The frog can have only one target swallowed at a time.
+            If the frog dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone.
+
+  - name: Giant Goat
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 11 (natural armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 17, dex: 11, con: 12, int: 3, wis: 12, cha: 6 }
+    senses: passive Perception 11
+    languages: "---"
+    traits:
+      - name: Charge
+        text: |
+            If the goat moves at least 20 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 5 (2d4) bludgeoning damage.
+            If the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.
+      - name: Sure-Footed
+        text: |
+            The goat has advantage on Strength and Dexterity saving throws made against effects that would knock it prone.
+    actions:
+      - name: Ram
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (2d4 + 3) bludgeoning damage.
+
+  - name: Giant Hyena
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 16, dex: 14, con: 14, int: 2, wis: 12, cha: 7 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Rampage
+        text: |
+            When the hyena reduces a creature to 0 hit points with a melee attack on its turn, the hyena can take a bonus action to move up to half its speed and make a bite attack.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) piercing damage.
+
+  - name: Giant Lizard
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12 (natural armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "30 ft., climb 30 ft."
+    abilities: { str: 15, dex: 12, con: 13, int: 2, wis: 10, cha: 5 }
+    senses: "darkvision 30 ft., passive Perception 10"
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8 + 2) piercing damage.
+            A giant lizard can be ridden or used as a draft animal.
+            Lizardfolk also keep them as pets, and subterranean giant lizards are used as mounts and pack animals by drow, duergar, and others.
+
+  - name: Giant Octopus
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 11
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "10 ft., swim 60 ft."
+    abilities: { str: 17, dex: 13, con: 13, int: 4, wis: 10, cha: 4 }
+    skills: "Perception +4, Stealth +5"
+    senses: "darkvision 60 ft., passive Perception 14"
+    languages: "---"
+    traits:
+      - name: Hold Breath
+        text: |
+            While out of water, the octopus can hold its breath for 1 hour.
+      - name: Underwater Camouflage
+        text: |
+            The octopus has advantage on Dexterity (Stealth) checks made while underwater.
+      - name: Water Breathing
+        text: |
+            The octopus can breathe only underwater.
+    actions:
+      - name: Tentacles
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 15 ft., one target. _Hit:_ 10 (2d6 + 3) bludgeoning damage.
+            If the target is a creature, it is grappled (escape DC 16).
+            Until this grapple ends, the target is restrained, and the octopus can't use its tentacles on another target.
+      - name: Ink Cloud (Recharges after a Short or Long Rest)
+        text: |
+            A 20- foot-radius cloud of ink extends all around the octopus if it is underwater.
+            The area is heavily obscured for 1 minute, although a significant current can disperse the ink.
+            After releasing the ink, the octopus can use the Dash action as a bonus action.
+
+  - name: Giant Owl
+    size: Large
+    kind: beast
+    alignment: neutral
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "5 ft., fly 60 ft."
+    abilities: { str: 13, dex: 15, con: 12, int: 8, wis: 13, cha: 10 }
+    skills: "Perception +5, Stealth +4"
+    senses: "darkvision 120 ft., passive Perception 15"
+    languages: "Giant Owl, understands Common, Elvish, and Sylvan but can't speak them"
+    traits:
+      - name: Flyby
+        text: |
+            The owl doesn't provoke opportunity attacks when it flies out of an enemy's reach.
+      - name: Keen Hearing and Sight
+        text: |
+            The owl has advantage on Wisdom (Perception) checks that rely on hearing or sight.
+    actions:
+      - name: Talons
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 8 (2d6 + 1) slashing damage.
+            Giant owls often befriend fey and other sylvan creatures and are guardians of their woodland realms.
+
+  - name: Giant Poisonous Snake
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 14
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 30 ft."
+    abilities: { str: 10, dex: 18, con: 13, int: 2, wis: 10, cha: 3 }
+    skills: Perception +2
+    senses: "blindsight 10 ft., passive Perception 12"
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 6 (1d4 + 4) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Giant Rat
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 7, dex: 15, con: 11, int: 2, wis: 10, cha: 4 }
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The rat has advantage on Wisdom (Perception) checks that rely on smell.
+      - name: Pack Tactics
+        text: |
+            The rat has advantage on an attack roll against a creature if at least one of the rat's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+            Variant: Diseased Giant Rats Some giant rats carry vile diseases that they spread with their bites.
+            A diseased giant rat has a challenge rating of 1/8 (25 XP) and the following action instead of its normal bite attack.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) piercing damage.
+            If the target is a creature, it must succeed on a DC 10 Constitution saving throw or contract a disease.
+            Until the disease is cured, the target can't regain hit points except by magical means, and the target's hit point maximum decreases by 3 (1d6) every 24 hours.
+            If the target's hit point maximum drops to 0 as a result of this disease, the target dies.
+
+  - name: Giant Scorpion
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 15 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 15, dex: 13, con: 15, int: 1, wis: 9, cha: 3 }
+    senses: "blindsight 60 ft., passive Perception 9"
+    languages: "---"
+    actions:
+      - name: Multiattack
+        text: |
+            The scorpion makes three attacks: two with its claws and one with its sting.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8 + 2) bludgeoning damage, and the target is grappled (escape DC 12).
+            The scorpion has two claws, each of which can grapple only one target.
+      - name: Sting
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d10 + 2) piercing damage, and the target must make a DC 12 Constitution saving throw, taking 22 (4d10) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Giant Sea Horse
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 13 (natural armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "0 ft., swim 40 ft."
+    abilities: { str: 12, dex: 15, con: 11, int: 2, wis: 12, cha: 5 }
+    senses: passive Perception 11
+    languages: "---"
+    traits:
+      - name: Charge
+        text: |
+            If the sea horse moves at least 20 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 7 (2d6) bludgeoning damage.
+            It the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.
+      - name: Water Breathing
+        text: |
+            The sea horse can breathe only underwater.
+    actions:
+      - name: Ram
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) bludgeoning damage.
+            Like their smaller kin, giant sea horses are shy, colorful fish with elongated bodies and curled tails.
+            Aquatic elves train them as mounts.
+
+  - name: Giant Shark
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 13 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "0 ft., swim 50 ft."
+    abilities: { str: 23, dex: 11, con: 21, int: 1, wis: 10, cha: 5 }
+    skills: Perception +3
+    senses: "blindsight 60 ft., passive Perception 13"
+    languages: "---"
+    traits:
+      - name: Blood Frenzy
+        text: |
+            The shark has advantage on melee attack rolls against any creature that doesn't have all its hit points.
+      - name: Water Breathing
+        text: |
+            The shark can breathe only underwater.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 22 (3d10 + 6) piercing damage.
+            A giant shark is 30 feet long and normally found in deep oceans.
+            Utterly fearless, it preys on anything that crosses its path, including whales and ships.
+
+  - name: Giant Spider
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 14 (natural armor)
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., climb 30 ft."
+    abilities: { str: 14, dex: 16, con: 12, int: 2, wis: 11, cha: 4 }
+    skills: Stealth +7
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 10"
+    languages: "---"
+    traits:
+      - name: Spider Climb
+        text: |
+            The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+      - name: Web Sense
+        text: |
+            While in contact with a web, the spider knows the exact location of any other creature in contact with the same web.
+      - name: Web Walker
+        text: |
+            The spider ignores movement restrictions caused by webbing.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 7 (1d8 + 3) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one.
+            If the poison damage reduces the target to 0 hit points, the target is stable but poisoned for 1 hour, even after regaining hit points, and is paralyzed while poisoned in this way.
+      - name: Web (Recharge 5--6)
+        text: |
+            _Ranged Weapon Attack:_ +5 to hit, range 30/60 ft., one creature. _Hit:_ The target is restrained by webbing.
+            As an action, the restrained target can make a DC 12 Strength check, bursting the webbing on a success.
+            The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).
+            To snare its prey, a giant spider spins elaborate webs or shoots sticky strands of webbing from its abdomen.
+            Giant spiders are most commonly found underground, making their lairs on ceilings or in dark, web-filled crevices.
+            Such lairs are often festooned with web cocoons holding past victims.
+
+  - name: Giant Toad
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 11
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., swim 40 ft."
+    abilities: { str: 15, dex: 13, con: 13, int: 2, wis: 10, cha: 3 }
+    senses: "darkvision 30 ft., passive Perception 10"
+    languages: "---"
+    traits:
+      - name: Amphibious
+        text: |
+            The toad can breathe air and water.
+      - name: Standing Leap
+        text: |
+            The toad's long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (1d10 + 2) piercing damage plus 5 (1d10) poison damage, and the target is grappled (escape DC 13).
+            Until this grapple ends, the target is restrained, and the toad can't bite another target.
+      - name: Swallow
+        text: |
+            The toad makes one bite attack against a Medium or smaller target it is grappling.
+            If the attack hits, the target is swallowed, and the grapple ends.
+            The swallowed target is blinded and restrained, it has total cover against attacks and other effects outside the toad, and it takes 10 (3d6) acid damage at the start of each of the toad's turns.
+            The toad can have only one target swallowed at a time.
+            If the toad dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone.
+
+  - name: Giant Vulture
+    size: Large
+    kind: beast
+    alignment: neutral evil
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 10
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 60 ft."
+    abilities: { str: 15, dex: 10, con: 15, int: 6, wis: 12, cha: 7 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: understands Common but can't speak
+    traits:
+      - name: Keen Sight and Smell
+        text: |
+            The vulture has advantage on Wisdom (Perception) checks that rely on sight or smell.
+      - name: Pack Tactics
+        text: |
+            The vulture has advantage on an attack roll against a creature if at least one of the vulture's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Multiattack
+        text: |
+            The vulture makes two attacks: one with its beak and one with its talons.
+      - name: Beak
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4 + 2) piercing damage.
+      - name: Talons
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 9 (2d6 + 2) slashing damage.
+            A giant vulture has advanced intelligence and a malevolent bent.
+            Unlike its smaller kin, it will attack a wounded creature to hasten its end.
+            Giant vultures have been known to haunt a thirsty, starving creature for days to enjoy its suffering.
+
+  - name: Giant Wasp
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 12
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 50 ft."
+    abilities: { str: 10, dex: 14, con: 10, int: 1, wis: 10, cha: 3 }
+    senses: passive Perception 10
+    languages: "---"
+    actions:
+      - name: Sting
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d6 + 2) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one.
+            If the poison damage reduces the target to 0 hit points, the target is stable but poisoned for 1 hour, even after regaining hit points, and is paralyzed while poisoned in this way.
+
+  - name: Giant Weasel
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 11, dex: 16, con: 10, int: 4, wis: 12, cha: 5 }
+    skills: "Perception +3, Stealth +5"
+    senses: "darkvision 60 ft., passive Perception 13"
+    languages: "---"
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The weasel has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4 + 3) piercing damage.
+
+  - name: Giant Wolf Spider
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "40 ft., climb 40 ft."
+    abilities: { str: 12, dex: 16, con: 13, int: 3, wis: 12, cha: 4 }
+    skills: "Perception +3, Stealth +7"
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 13"
+    languages: "---"
+    traits:
+      - name: Spider Climb
+        text: |
+            The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+      - name: Web Sense
+        text: |
+            While in contact with a web, the spider knows the exact location of any other creature in contact with the same web.
+      - name: Web Walker
+        text: |
+            The spider ignores movement restrictions caused by webbing.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d6 + 1) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 7 (2d6) poison damage on a failed save, or half as much damage on a successful one.
+            If the poison damage reduces the target to 0 hit points, the target is stable but poisoned for 1 hour, even after regaining hit points, and is paralyzed while poisoned in this way.
+            Smaller than a giant spider, a giant wolf spider hunts prey across open ground or hides in a burrow or crevice, or in a hidden cavity beneath debris.
+
+  - name: Goat
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 12, dex: 10, con: 11, int: 2, wis: 10, cha: 5 }
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Charge
+        text: |
+            If the goat moves at least 20 feet straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 2 (1d4) bludgeoning damage.
+            If the target is a creature, it must succeed on a DC 10 Strength saving throw or be knocked prone.
+      - name: Sure-Footed
+        text: |
+            The goat has advantage on Strength and Dexterity saving throws made against effects that would knock it prone.
+    actions:
+      - name: Ram
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 3 (1d4 + 1) bludgeoning damage.
+
+  - name: Hawk
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 60 ft."
+    abilities: { str: 5, dex: 16, con: 8, int: 2, wis: 14, cha: 6 }
+    skills: Perception +4
+    senses: passive Perception 14
+    languages: "---"
+    traits:
+      - name: Keen Sight
+        text: |
+            The hawk has advantage on Wisdom (Perception) checks that rely on sight.
+    actions:
+      - name: Talons
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 1 slashing damage.
+
+  - name: Hunter Shark
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "0 ft., swim 40 ft."
+    abilities: { str: 18, dex: 13, con: 15, int: 1, wis: 10, cha: 4 }
+    skills: Perception +2
+    senses: "blindsight 30 ft., passive Perception 12"
+    languages: "---"
+    traits:
+      - name: Blood Frenzy
+        text: |
+            The shark has advantage on melee attack rolls against any creature that doesn't have all its hit points.
+      - name: Water Breathing
+        text: |
+            The shark can breathe only underwater.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) piercing damage.
+            Smaller than a giant shark but larger and fiercer than a reef shark, a hunter shark haunts deep waters.
+            It usually hunts alone, but multiple hunter sharks might feed in the same area.
+            A fully grown hunter shark is 15 to 20 feet long.
+
+  - name: Hyena
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 11, dex: 13, con: 12, int: 2, wis: 12, cha: 5 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Pack Tactics
+        text: |
+            The hyena has advantage on an attack roll against a creature if at least one of the hyena's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 3 (1d6) piercing damage.
+
+  - name: Jackal
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 8, dex: 15, con: 11, int: 3, wis: 12, cha: 6 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The jackal has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+      - name: Pack Tactics
+        text: |
+            The jackal has advantage on an attack roll against a creature if at least one of the jackal's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +1 to hit, reach 5 ft., one target. _Hit:_ 1 (1d4 -- 1) piercing damage.
+
+  - name: Killer Whale
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: "0 ft., swim 60 ft."
+    abilities: { str: 19, dex: 10, con: 13, int: 3, wis: 12, cha: 7 }
+    skills: Perception +3
+    senses: "blindsight 120 ft., passive Perception 13"
+    languages: "---"
+    traits:
+      - name: Echolocation
+        text: |
+            The whale can't use its blindsight while deafened.
+      - name: Hold Breath
+        text: |
+            The whale can hold its breath for 30 minutes.
+      - name: Keen Hearing
+        text: |
+            The whale has advantage on Wisdom (Perception) checks that rely on hearing.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 21 (5d6 + 4) piercing damage.
+
+  - name: Lion
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 17, dex: 15, con: 13, int: 3, wis: 12, cha: 8 }
+    skills: "Perception +3, Stealth +6"
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The lion has advantage on Wisdom (Perception) checks that rely on smell.
+      - name: Pack Tactics
+        text: |
+            The lion has advantage on an attack roll against a creature if at least one of the lion's allies is within 5 feet of the creature and the ally isn't incapacitated.
+      - name: Pounce
+        text: |
+            If the lion moves at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 13 Strength saving throw or be knocked prone.
+            If the target is prone, the lion can make one bite attack against it as a bonus action.
+      - name: Running Leap
+        text: |
+            With a 10-foot running start, the lion can long jump up to 25 feet.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8 + 3) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) slashing damage.
+
+  - name: Lizard
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "20 ft., climb 20 ft."
+    abilities: { str: 2, dex: 11, con: 10, int: 1, wis: 8, cha: 3 }
+    senses: "darkvision 30 ft., passive Perception 9"
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +0 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage.
+
+  - name: Mammoth
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 6  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 13 (natural armor)
+    hp: 12d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 24, dex: 9, con: 21, int: 3, wis: 11, cha: 6 }
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Trampling Charge
+        text: |
+            If the mammoth moves at least 20 feet straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a DC 18 Strength saving throw or be knocked prone.
+            If the target is prone, the mammoth can make one stomp attack against it as a bonus action.
+    actions:
+      - name: Gore
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 25 (4d8 + 7) piercing damage.
+      - name: Stomp
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one prone creature. _Hit:_ 29 (4d10 + 7) bludgeoning damage.
+            A mammoth is an elephantine creature with thick fur and long tusks.
+            Stockier and fiercer than normal elephants, mammoths inhabit a wide range of climes, from subarctic to subtropical.
+
+  - name: Mastiff
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 13, dex: 14, con: 12, int: 3, wis: 12, cha: 7 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The mastiff has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) piercing damage.
+            If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.
+            Mastiffs are impressive hounds prized by humanoids for their loyalty and keen senses.
+            Mastiffs can be trained as guard dogs, hunting dogs, and war dogs.
+            Halflings and other Small humanoids ride them as mounts.
+
+  - name: Mule
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 14, dex: 10, con: 13, int: 2, wis: 10, cha: 5 }
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Beast of Burden
+        text: |
+            The mule is considered to be a Large animal for the purpose of determining its carrying capacity.
+      - name: Sure-Footed
+        text: |
+            The mule has advantage on Strength and Dexterity saving throws made against effects that would knock it prone.
+    actions:
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) bludgeoning damage.
+
+  - name: Octopus
+    size: Small
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "5 ft., swim 30 ft."
+    abilities: { str: 4, dex: 15, con: 11, int: 3, wis: 10, cha: 4 }
+    skills: "Perception +2, Stealth +4"
+    senses: "darkvision 30 ft., passive Perception 12"
+    languages: "---"
+    traits:
+      - name: Hold Breath
+        text: |
+            While out of water, the octopus can hold its breath for 30 minutes.
+      - name: Underwater Camouflage
+        text: |
+            The octopus has advantage on Dexterity (Stealth) checks made while underwater.
+      - name: Water Breathing
+        text: |
+            The octopus can breathe only underwater.
+    actions:
+      - name: Tentacles
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 1 bludgeoning damage, and the target is grappled (escape DC 10).
+            Until this grapple ends, the octopus can't use its tentacles on another target.
+      - name: Ink Cloud (Recharges after a Short or Long Rest)
+        text: |
+            A 5- foot-radius cloud of ink extends all around the octopus if it is underwater.
+            The area is heavily obscured for 1 minute, although a significant current can disperse the ink.
+            After releasing the ink, the octopus can use the Dash action as a bonus action.
+
+  - name: Owl
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "5 ft., fly 60 ft."
+    abilities: { str: 3, dex: 13, con: 8, int: 2, wis: 12, cha: 7 }
+    skills: "Perception +3, Stealth +3"
+    senses: "darkvision 120 ft., passive Perception 13"
+    languages: "---"
+    traits:
+      - name: Flyby
+        text: |
+            The owl doesn't provoke opportunity attacks when it flies out of an enemy's reach.
+      - name: Keen Hearing and Sight
+        text: |
+            The owl has advantage on Wisdom (Perception) checks that rely on hearing or sight.
+    actions:
+      - name: Talons
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 1 slashing damage.
+
+  - name: Panther
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "50 ft., climb 40 ft."
+    abilities: { str: 14, dex: 15, con: 10, int: 3, wis: 14, cha: 7 }
+    skills: "Perception +4, Stealth +6"
+    senses: passive Perception 14
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The panther has advantage on Wisdom (Perception) checks that rely on smell.
+      - name: Pounce
+        text: |
+            If the panther moves at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 12 Strength saving throw or be knocked prone.
+            If the target is prone, the panther can make one bite attack against it as a bonus action.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4 + 2) slashing damage.
+
+  - name: Plesiosaurus
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 13 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., swim 40 ft."
+    abilities: { str: 18, dex: 15, con: 16, int: 2, wis: 12, cha: 5 }
+    skills: "Perception +3, Stealth +4"
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Hold Breath
+        text: |
+            The plesiosaurus can hold its breath for 1 hour.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 14 (3d6 + 4) piercing damage.
+
+  - name: Poisonous Snake
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 30 ft."
+    abilities: { str: 2, dex: 16, con: 11, int: 1, wis: 10, cha: 3 }
+    senses: "blindsight 10 ft., passive Perception 10"
+    languages: "---"
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage, and the target must make a DC 10 Constitution saving throw, taking 5 (2d4) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Polar Bear
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., swim 30 ft."
+    abilities: { str: 20, dex: 10, con: 16, int: 2, wis: 13, cha: 7 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The bear has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Multiattack
+        text: |
+            The bear makes two attacks: one with its bite and one with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 9 (1d8 + 5) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6 + 5) slashing damage.
+
+  - name: Pony
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 15, dex: 10, con: 13, int: 2, wis: 11, cha: 7 }
+    senses: passive Perception 10
+    languages: "---"
+    actions:
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4 + 2) bludgeoning damage.
+
+  - name: Quipper
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "0 ft., swim 40 ft."
+    abilities: { str: 2, dex: 16, con: 9, int: 1, wis: 7, cha: 2 }
+    senses: "darkvision 60 ft., passive Perception 8"
+    languages: "---"
+    traits:
+      - name: Blood Frenzy
+        text: |
+            The quipper has advantage on melee attack rolls against any creature that doesn't have all its hit points.
+      - name: Water Breathing
+        text: |
+            The quipper can breathe only underwater.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage.
+            A quipper is a carnivorous fish with sharp teeth.
+            Quippers can adapt to any aquatic environment, including cold subterranean lakes.
+            They frequently gather in swarms; the statistics for a swarm of quippers appear later in this appendix.
+
+  - name: Rat
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 20 ft.
+    abilities: { str: 2, dex: 11, con: 9, int: 2, wis: 10, cha: 4 }
+    senses: "darkvision 30 ft., passive Perception 10"
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The rat has advantage on Wisdom (Perception) checks that rely on smell.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +0 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage.
+
+  - name: Raven
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 50 ft."
+    abilities: { str: 2, dex: 14, con: 8, int: 2, wis: 12, cha: 6 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Mimicry
+        text: |
+            The raven can mimic simple sounds it has heard, such as a person whispering, a baby crying, or an animal chittering.
+            A creature that hears the sounds can tell they are imitations with a successful DC 10 Wisdom (Insight) check.
+    actions:
+      - name: Beak
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage.
+
+  - name: Reef Shark
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: -2
+    ac: 12 (natural armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "0 ft., swim 40 ft."
+    abilities: { str: 14, dex: 13, con: 13, int: 1, wis: 10, cha: 4 }
+    skills: Perception +2
+    senses: "blindsight 30 ft., passive Perception 12"
+    languages: "---"
+    traits:
+      - name: Pack Tactics
+        text: |
+            The shark has advantage on an attack roll against a creature if at least one of the shark's allies is within 5 feet of the creature and the ally isn't incapacitated.
+      - name: Water Breathing
+        text: |
+            The shark can breathe only underwater.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8 + 2) piercing damage.
+            Smaller than giant sharks and hunter sharks, reef sharks inhabit shallow waters and coral reefs, gathering in small packs to hunt.
+            A full-grown specimen measures 6 to 10 feet long.
+
+  - name: Rhinoceros
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 11 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 21, dex: 8, con: 15, int: 2, wis: 12, cha: 6 }
+    senses: passive Perception 11
+    languages: "---"
+    traits:
+      - name: Charge
+        text: |
+            If the rhinoceros moves at least 20 feet straight toward a target and then hits it with a gore attack on the same turn, the target takes an extra 9 (2d8) bludgeoning damage.
+            If the target is a creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.
+    actions:
+      - name: Gore
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 14 (2d8 + 5) bludgeoning damage.
+
+  - name: Riding Horse
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 60 ft.
+    abilities: { str: 16, dex: 10, con: 12, int: 2, wis: 11, cha: 7 }
+    senses: passive Perception 10
+    languages: "---"
+    actions:
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (2d4 + 3) bludgeoning damage.
+
+  - name: Saber-Toothed Tiger
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 18, dex: 14, con: 15, int: 3, wis: 12, cha: 8 }
+    skills: "Perception +3, Stealth +6"
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The tiger has advantage on Wisdom (Perception) checks that rely on smell.
+      - name: Pounce
+        text: |
+            If the tiger moves at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 14 Strength saving throw or be knocked prone.
+            If the target is prone, the tiger can make one bite attack against it as a bonus action.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 10 (1d10 + 5) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6 + 5) slashing damage.
+
+  - name: Scorpion
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11 (natural armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 10 ft.
+    abilities: { str: 2, dex: 11, con: 8, int: 1, wis: 8, cha: 2 }
+    senses: "blindsight 10 ft., passive Perception 9"
+    languages: "---"
+    actions:
+      - name: Sting
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one creature. _Hit:_ 1 piercing damage, and the target must make a DC 9 Constitution saving throw, taking 4 (1d8) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Sea Horse
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 11
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "0 ft., swim 20 ft."
+    abilities: { str: 1, dex: 12, con: 8, int: 1, wis: 10, cha: 2 }
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Water Breathing
+        text: |
+            The sea horse can breathe only underwater.
+
+  - name: Spider
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 12
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 50 ft. STR DEX CON INT WIS CHA 6 (-2) 14 (+2) 8 (-1) 3 (-4) 12 (+1) 6 (-2)"
+    abilities: { str: 2, dex: 14, con: 8, int: 1, wis: 10, cha: 2 }
+    skills: Perception +5
+    damage-resistances: "bludgeoning, piercing, slashing"
+    condition-immunities: "charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned"
+    senses: passive Perception 15
+    languages: "---"
+    traits:
+      - name: Spider Climb
+        text: |
+            The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+      - name: Web Sense
+        text: |
+            While in contact with a web, the spider knows the exact location of any other creature in contact with the same web.
+      - name: Web Walker
+        text: |
+            The spider ignores movement restrictions caused by webbing.
+    actions:
+      - name: Beaks
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target in the swarm's space. _Hit:_ 7 (2d6) piercing damage, or 3 (1d6) piercing damage if the swarm has half of its hit points or fewer.
+            Variant: Insect Swarms Different kinds of insects can gather in swarms, and each swarm has the special characteristics described below.
+      - name: Swarm of Beetles
+        text: |
+            A swarm of beetles gains a burrowing speed of 5 feet.
+      - name: Swarm of Centipedes
+        text: |
+            A creature reduced to 0 hit points by a swarm of centipedes is stable but poisoned for 1 hour, even after regaining hit points, and paralyzed while poisoned in this way.
+      - name: Swarm of Spiders
+        text: |
+            A swarm of spiders has the following additional traits.
+      - name: Spider Climb
+        text: |
+            The swarm can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+      - name: Web Sense
+        text: |
+            While in contact with a web, the swarm knows the exact location of any other creature in contact with the same web.
+      - name: Web Walker
+        text: |
+            The swarm ignores movement restrictions caused by webbing.
+      - name: Swarm of Wasps
+        text: |
+            A swarm of wasps has a walking speed of 5 feet, a flying speed of 30 feet, and no climbing speed.
+
+  - name: Stirge
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/8  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 14 (natural armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 40 ft."
+    abilities: { str: 4, dex: 16, con: 11, int: 2, wis: 8, cha: 6 }
+    senses: "darkvision 60 ft., passive Perception 9"
+    languages: "---"
+    actions:
+      - name: Blood Drain
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 5 (1d4 + 3) piercing damage, and the stirge attaches to the target.
+            While attached, the stirge doesn't attack.
+            Instead, at the start of each of the stirge's turns, the target loses 5 (1d4 + 3) hit points due to blood loss.
+            The stirge can detach itself by spending 5 feet of its movement.
+            It does so after it drains 10 hit points of blood from the target or the target dies.
+            A creature, including the target, can use its action to detach the stirge.
+
+  - name: Tiger
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 12
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 17, dex: 15, con: 14, int: 3, wis: 12, cha: 8 }
+    skills: "Perception +3, Stealth +6"
+    senses: "darkvision 60 ft., passive Perception 13"
+    languages: "---"
+    traits:
+      - name: Keen Smell
+        text: |
+            The tiger has advantage on Wisdom (Perception) checks that rely on smell.
+      - name: Pounce
+        text: |
+            If the tiger moves at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 13 Strength saving throw or be knocked prone.
+            If the target is prone, the tiger can make one bite attack against it as a bonus action.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 8 (1d10 + 3) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8 + 3) slashing damage.
+
+  - name: Triceratops
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 13 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 22, dex: 9, con: 17, int: 2, wis: 11, cha: 5 }
+    senses: passive Perception 10
+    languages: "---"
+    traits:
+      - name: Trampling Charge
+        text: |
+            If the triceratops moves at least 20 feet straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a DC 13 Strength saving throw or be knocked prone.
+            If the target is prone, the triceratops can make one stomp attack against it as a bonus action.
+    actions:
+      - name: Gore
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 24 (4d8 + 6) piercing damage.
+      - name: Stomp
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 5 ft., one prone creature. _Hit:_ 22 (3d10 + 6) bludgeoning damage.
+
+  - name: Tyrannosaurus Rex
+    size: Huge
+    kind: beast
+    alignment: unaligned
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 13 (natural armor)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 25, dex: 10, con: 19, int: 2, wis: 12, cha: 9 }
+    skills: Perception +4
+    senses: passive Perception 14
+    languages: "---"
+    actions:
+      - name: Multiattack
+        text: |
+            The tyrannosaurus makes two attacks: one with its bite and one with its tail.
+            It can't make both attacks against the same target.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 33 (4d12 + 7) piercing damage.
+            If the target is a Medium or smaller creature, it is grappled (escape DC 17).
+            Until this grapple ends, the target is restrained, and the tyrannosaurus can't bite another target.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 20 (3d8 + 7) bludgeoning damage.
+
+  - name: Vulture
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 10
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 50 ft."
+    abilities: { str: 7, dex: 10, con: 13, int: 2, wis: 12, cha: 4 }
+    skills: Perception +3
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Sight and Smell
+        text: |
+            The vulture has advantage on Wisdom (Perception) checks that rely on sight or smell.
+      - name: Pack Tactics
+        text: |
+            The vulture has advantage on an attack roll against a creature if at least one of the vulture's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Beak
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 2 (1d4) piercing damage.
+
+  - name: Warhorse
+    size: Large
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 3
+    ac: 11
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 60 ft.
+    abilities: { str: 18, dex: 12, con: 13, int: 2, wis: 12, cha: 7 }
+    senses: passive Perception 11
+    languages: "---"
+    traits:
+      - name: Trampling Charge
+        text: |
+            If the horse moves at least 20 feet straight toward a creature and then hits it with a hooves attack on the same turn, that target must succeed on a DC 14 Strength saving throw or be knocked prone.
+            If the target is prone, the horse can make another attack with its hooves against it as a bonus action.
+    actions:
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) bludgeoning damage.
+
+  - name: Weasel
+    size: Tiny
+    kind: beast
+    alignment: unaligned
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 3, dex: 16, con: 8, int: 2, wis: 12, cha: 3 }
+    skills: "Perception +3, Stealth +5"
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The weasel has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 1 piercing damage.
+
+  - name: Wolf
+    size: Medium
+    kind: beast
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: -3
+    ac: 13 (natural armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 12, dex: 15, con: 12, int: 3, wis: 12, cha: 6 }
+    skills: "Perception +3, Stealth +4"
+    senses: passive Perception 13
+    languages: "---"
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The wolf has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+      - name: Pack Tactics
+        text: |
+            The wolf has advantage on attack rolls against a creature if at least one of the wolf's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4 + 2) piercing damage.
+            If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.

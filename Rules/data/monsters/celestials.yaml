@@ -1,0 +1,291 @@
+# Celestials.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Couatl
+    size: Medium
+    kind: celestial
+    alignment: lawful good
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 19 (natural armor)
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 90 ft."
+    abilities: { str: 16, dex: 20, con: 17, int: 18, wis: 20, cha: 18 }
+    saves: "Con +5, Wis +7, Cha +6"
+    damage-resistances: radiant
+    damage-immunities: "psychic; bludgeoning, piercing, and slashing from nonmagical attacks"
+    senses: "truesight 120 ft., passive Perception 15"
+    languages: "all, telepathy 120 ft."
+    traits:
+      - name: Innate Spellcasting
+        text: |
+            The couatl's spellcasting ability is Charisma (spell save DC 14).
+            It can innately cast the following spells, requiring only verbal components: At will: detect evil and good, detect magic, detect thoughts 3/day each: bless, create food and water, cure wounds, lesser restoration, protection from poison, sanctuary, shield 1/day each: dream, greater restoration, scrying Magic Weapons.
+            The couatl's weapon attacks are magical.
+      - name: Shielded Mind
+        text: |
+            The couatl is immune to scrying and to any effect that would sense its emotions, read its thoughts, or detect its location.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one creature. _Hit:_ 8 (1d6 + 5) piercing damage, and the target must succeed on a DC 13 Constitution saving throw or be poisoned for 24 hours.
+            Until this poison ends, the target is unconscious.
+            Another creature can use an action to shake the target awake.
+      - name: Constrict
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 10 ft., one Medium or smaller creature. _Hit:_ 10 (2d6 + 3) bludgeoning damage, and the target is grappled (escape DC 15).
+            Until this grapple ends, the target is restrained, and the couatl can't constrict another target.
+      - name: Change Shape
+        text: |
+            The couatl magically polymorphs into a humanoid or beast that has a challenge rating equal to or less than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the couatl's choice).
+            In a new form, the couatl retains its game statistics and ability to speak, but its AC, movement modes, Strength, Dexterity, and other actions are replaced by those of the new form, and it gains any statistics and capabilities (except class features, legendary actions, and lair actions) that the new form has but that it lacks.
+            If the new form has a bite attack, the couatl can use its bite in that form.
+
+  - name: Deva
+    size: Medium
+    kind: celestial
+    alignment: lawful good
+    srd-cr: 10  # not printed; kept so hp can be recomputed
+    morale: 9
+    ac: 17 (natural armor)
+    hp: 20d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 90 ft."
+    abilities: { str: 18, dex: 18, con: 18, int: 17, wis: 20, cha: 20 }
+    saves: "Wis +9, Cha +9"
+    skills: "Insight +9, Perception +9"
+    damage-resistances: "radiant; bludgeoning, piercing, and slashing from nonmagical attacks"
+    condition-immunities: "charmed, exhaustion, frightened"
+    senses: "darkvision 120 ft., passive Perception 19"
+    languages: "all, telepathy 120 ft."
+    traits:
+      - name: Angelic Weapons
+        text: |
+            The deva's weapon attacks are magical.
+            When the deva hits with any weapon, the weapon deals an extra 4d8 radiant damage (included in the attack).
+      - name: Innate Spellcasting
+        text: |
+            The deva's spellcasting ability is Charisma (spell save DC 17).
+            The deva can innately cast the following spells, requiring only verbal components: At will: detect evil and good 1/day each: commune, raise dead Magic Resistance.
+            The deva has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The deva makes two melee attacks.
+      - name: Mace
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 7 (1d6 + 4) bludgeoning damage plus 18 (4d8) radiant damage.
+      - name: Healing Touch (3/Day)
+        text: |
+            The deva touches another creature.
+            The target magically regains 20 (4d8 + 2) hit points and is freed from any curse, disease, poison, blindness, or deafness.
+      - name: Change Shape
+        text: |
+            The deva magically polymorphs into a humanoid or beast that has a challenge rating equal to or less than its own, or back into its true form.
+            It reverts to its true form if it dies.
+            Any equipment it is wearing or carrying is absorbed or borne by the new form (the deva's choice).
+            In a new form, the deva retains its game statistics and ability to speak, but its AC, movement modes, Strength, Dexterity, and special senses are replaced by those of the new form, and it gains any statistics and capabilities (except class features, legendary actions, and lair actions) that the new form has but that it lacks.
+
+  - name: Pegasus
+    size: Large
+    kind: celestial
+    alignment: chaotic good
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 12
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "60 ft., fly 90 ft."
+    abilities: { str: 18, dex: 15, con: 16, int: 10, wis: 15, cha: 13 }
+    saves: "Dex +4, Wis +4, Cha +3"
+    skills: Perception +6
+    senses: passive Perception 16
+    languages: "understands Celestial, Common, Elvish, and Sylvan but can't speak"
+    actions:
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) bludgeoning damage.
+
+  - name: Planetar
+    size: Large
+    kind: celestial
+    alignment: lawful good
+    srd-cr: 16  # not printed; kept so hp can be recomputed
+    morale: 9
+    ac: 19 (natural armor)
+    hp: 32d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 120 ft."
+    abilities: { str: 24, dex: 20, con: 24, int: 19, wis: 22, cha: 25 }
+    saves: "Con +12, Wis +11, Cha +12"
+    skills: Perception +11
+    damage-resistances: "radiant; bludgeoning, piercing, and slashing from nonmagical attacks"
+    condition-immunities: "charmed, exhaustion, frightened"
+    senses: "truesight 120 ft., passive Perception 21"
+    languages: "all, telepathy 120 ft."
+    traits:
+      - name: Angelic Weapons
+        text: |
+            The planetar's weapon attacks are magical.
+            When the planetar hits with any weapon, the weapon deals an extra 5d8 radiant damage (included in the attack).
+      - name: Divine Awareness
+        text: |
+            The planetar knows if it hears a lie.
+      - name: Innate Spellcasting
+        text: |
+            The planetar's spellcasting ability is Charisma (spell save DC 20).
+            The planetar can innately cast the following spells, requiring no material components: At will: detect evil and good, invisibility (self only) 3/day each: blade barrier, dispel evil and good, flame strike, raise dead 1/day each: commune, control weather, insect plague Magic Resistance.
+            The planetar has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The planetar makes two melee attacks.
+      - name: Greatsword
+        text: |
+            _Melee Weapon Attack:_ +12 to hit, reach 5 ft., one target. _Hit:_ 21 (4d6 + 7) slashing damage plus 22 (5d8) radiant damage.
+      - name: Healing Touch (4/Day)
+        text: |
+            The planetar touches another creature.
+            The target magically regains 30 (6d8 + 3) hit points and is freed from any curse, disease, poison, blindness, or deafness.
+
+  - name: Solar
+    size: Large
+    kind: celestial
+    alignment: lawful good
+    srd-cr: 21  # not printed; kept so hp can be recomputed
+    morale: 9
+    ac: 21 (natural armor)
+    hp: 42d8  # 2 x CR, per README task 3.3
+    speed: "50 ft., fly 150 ft."
+    abilities: { str: 26, dex: 22, con: 26, int: 25, wis: 25, cha: 30 }
+    saves: "Int +14, Wis +14, Cha +17"
+    skills: Perception +14
+    damage-resistances: "radiant; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: "necrotic, poison"
+    condition-immunities: "charmed, exhaustion, frightened, poisoned"
+    senses: "truesight 120 ft., passive Perception 24"
+    languages: "all, telepathy 120 ft."
+    traits:
+      - name: Angelic Weapons
+        text: |
+            The solar's weapon attacks are magical.
+            When the solar hits with any weapon, the weapon deals an extra 6d8 radiant damage (included in the attack).
+      - name: Divine Awareness
+        text: |
+            The solar knows if it hears a lie.
+      - name: Innate Spellcasting
+        text: |
+            The solar's spellcasting ability is Charisma (spell save DC 25).
+            It can innately cast the following spells, requiring no material components: At will: detect evil and good, invisibility (self only) 3/day each: blade barrier, dispel evil and good, resurrection 1/day each: commune, control weather Magic Resistance.
+            The solar has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The solar makes two greatsword attacks.
+      - name: Greatsword
+        text: |
+            _Melee Weapon Attack:_ +15 to hit, reach 5 ft., one target. _Hit:_ 22 (4d6 + 8) slashing damage plus 27 (6d8) radiant damage.
+      - name: Slaying Longbow
+        text: |
+            _Ranged Weapon Attack:_ +13 to hit, range 150/600 ft., one target. _Hit:_ 15 (2d8 + 6) piercing damage plus 27 (6d8) radiant damage.
+            If the target is a creature that has 100 hit points or fewer, it must succeed on a DC 15 Constitution saving throw or die.
+      - name: Flying Sword
+        text: |
+            The solar releases its greatsword to hover magically in an unoccupied space within 5 feet of it.
+            If the solar can see the sword, the solar can mentally command it as a bonus action to fly up to 50 feet and either make one attack against a target or return to the solar's hands.
+            If the hovering sword is targeted by any effect, the solar is considered to be holding it.
+            The hovering sword falls if the solar dies.
+      - name: Healing Touch (4/Day)
+        text: |
+            The solar touches another creature.
+            The target magically regains 40 (8d8 + 4) hit points and is freed from any curse, disease, poison, blindness, or deafness.
+    legendary-actions:
+      - name: ""
+        text: |
+            The solar can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The solar regains spent legendary actions at the start of its turn.
+      - name: Teleport
+        text: |
+            The solar magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see.
+      - name: Searing Burst (Costs 2 Actions)
+        text: |
+            The solar emits magical, divine energy.
+            Each creature of its choice in a 10-foot radius must make a DC 23 Dexterity saving throw, taking 14 (4d6) fire damage plus 14 (4d6) radiant damage on a failed save, or half as much damage on a successful one.
+      - name: Blinding Gaze (Costs 3 Actions)
+        text: |
+            The solar targets one creature it can see within 30 feet of it.
+            If the target can see it, the target must succeed on a DC 15 Constitution saving throw or be blinded until magic such as the lesser restoration spell removes the blindness.
+
+  - name: Unicorn
+    size: Large
+    kind: celestial
+    alignment: lawful good
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 12
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 18, dex: 14, con: 15, int: 11, wis: 17, cha: 16 }
+    damage-immunities: poison
+    condition-immunities: "charmed, paralyzed, poisoned"
+    senses: "darkvision 60 ft., passive Perception 13"
+    languages: "Celestial, Elvish, Sylvan, telepathy 60 ft."
+    traits:
+      - name: Charge
+        text: |
+            If the unicorn moves at least 20 feet straight toward a target and then hits it with a horn attack on the same turn, the target takes an extra 9 (2d8) piercing damage.
+            If the target is a creature, it must succeed on a DC 15 Strength saving throw or be knocked prone.
+      - name: Innate Spellcasting
+        text: |
+            The unicorn's innate spellcasting ability is Charisma (spell save DC 14).
+            The unicorn can innately cast the following spells, requiring no components: At will: detect evil and good, druidcraft, pass without trace 1/day each: calm emotions, dispel evil and good, entangle Magic Resistance.
+            The unicorn has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The unicorn's weapon attacks are magical.
+    actions:
+      - name: Multiattack
+        text: |
+            The unicorn makes two attacks: one with its hooves and one with its horn.
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) bludgeoning damage.
+      - name: Horn
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 8 (1d8 + 4) piercing damage.
+      - name: Healing Touch (3/Day)
+        text: |
+            The unicorn touches another creature with its horn.
+            The target magically regains 11 (2d8 + 2) hit points.
+            In addition, the touch removes all diseases and neutralizes all poisons afflicting the target.
+      - name: Teleport (1/Day)
+        text: |
+            The unicorn magically teleports itself and up to three willing creatures it can see within 5 feet of it, along with any equipment they are wearing or carrying, to a location the unicorn is familiar with, up to 1 mile away.
+    legendary-actions:
+      - name: ""
+        text: |
+            The unicorn can take 3 legendary actions, choosing from the options below.
+            Only one legendary action option can be used at a time and only at the end of another creature's turn.
+            The unicorn regains spent legendary actions at the start of its turn.
+      - name: Hooves
+        text: |
+            The unicorn makes one attack with its hooves.
+      - name: Shimmering Shield (Costs 2 Actions)
+        text: |
+            The unicorn creates a shimmering, magical field around itself or another creature it can see within 60 feet of it.
+            The target gains a +2 bonus to AC until the end of the unicorn's next turn.
+      - name: Heal Self (Costs 3 Actions)
+        text: |
+            The unicorn magically regains 11 (2d8 + 2) hit points.

@@ -1,0 +1,937 @@
+# Fiends.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Balor
+    size: Huge
+    kind: fiend (demon)
+    alignment: chaotic evil
+    srd-cr: 19  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 19 (natural armor)
+    hp: 38d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 80 ft."
+    abilities: { str: 26, dex: 15, con: 22, int: 20, wis: 16, cha: 22 }
+    saves: "Str +14, Con +12, Wis +9, Cha +12"
+    damage-resistances: "cold, lightning; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "truesight 120 ft., passive Perception 13"
+    languages: "Abyssal, telepathy 120 ft."
+    traits:
+      - name: Death Throes
+        text: |
+            When the balor dies, it explodes, and each creature within 30 feet of it must make a DC 20 Dexterity saving throw, taking 70 (20d6) fire damage on a failed save, or half as much damage on a successful one.
+            The explosion ignites flammable objects in that area that aren't being worn or carried, and it destroys the balor's weapons.
+      - name: Fire Aura
+        text: |
+            At the start of each of the balor's turns, each creature within 5 feet of it takes 10 (3d6) fire damage, and flammable objects in the aura that aren't being worn or carried ignite.
+            A creature that touches the balor or hits it with a melee attack while within 5 feet of it takes 10 (3d6) fire damage.
+      - name: Magic Resistance
+        text: |
+            The balor has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The balor's weapon attacks are magical.
+    actions:
+      - name: Multiattack
+        text: |
+            The balor makes two attacks: one with its longsword and one with its whip.
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 21 (3d8 + 8) slashing damage plus 13 (3d8) lightning damage.
+            If the balor scores a critical hit, it rolls damage dice three times, instead of twice.
+      - name: Whip
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 30 ft., one target. _Hit:_ 15 (2d6 + 8) slashing damage plus 10 (3d6) fire damage, and the target must succeed on a DC 20 Strength saving throw or be pulled up to 25 feet toward the balor.
+      - name: Teleport
+        text: |
+            The balor magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see.
+
+  - name: Barbed Devil
+    size: Medium
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 15 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 16, dex: 17, con: 18, int: 12, wis: 14, cha: 14 }
+    saves: "Str +6, Con +7, Wis +5, Cha +5"
+    skills: "Deception +5, Insight +5, Perception +8"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 18"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Barbed Hide
+        text: |
+            At the start of each of its turns, the barbed devil deals 5 (1d10) piercing damage to any creature grappling it.
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the devil's darkvision.
+      - name: Magic Resistance
+        text: |
+            The devil has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The devil makes three melee attacks: one with its tail and two with its claws.
+            Alternatively, it can use Hurl Flame twice.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) piercing damage.
+      - name: Hurl Flame
+        text: |
+            _Ranged Spell Attack:_ +5 to hit, range 150 ft., one target. _Hit:_ 10 (3d6) fire damage.
+            If the target is a flammable object that isn't being worn or carried, it also catches fire.
+
+  - name: Bearded Devil
+    size: Medium
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 13 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 16, dex: 15, con: 15, int: 9, wis: 11, cha: 11 }
+    saves: "Str +5, Con +4, Wis +2"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 10"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the devil's darkvision.
+      - name: Magic Resistance
+        text: |
+            The devil has advantage on saving throws against spells and other magical effects.
+      - name: Steadfast
+        text: |
+            The devil can't be frightened while it can see an allied creature within 30 feet of it.
+    actions:
+      - name: Multiattack
+        text: |
+            The devil makes two attacks: one with its beard and one with its glaive.
+      - name: Beard
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one creature. _Hit:_ 6 (1d8 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute.
+            While poisoned in this way, the target can't regain hit points.
+            The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      - name: Glaive
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 10 ft., one target. _Hit:_ 8 (1d10 + 3) slashing damage.
+            If the target is a creature other than an undead or a construct, it must succeed on a DC 12 Constitution saving throw or lose 5 (1d10) hit points at the start of each of its turns due to an infernal wound.
+            Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 5 (1d10).
+            Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check.
+            The wound also closes if the target receives magical healing.
+
+  - name: Bone Devil
+    size: Large
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 19 (natural armor)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 40 ft."
+    abilities: { str: 18, dex: 16, con: 18, int: 13, wis: 14, cha: 16 }
+    saves: "Int +5, Wis +6, Cha +7"
+    skills: "Deception +7, Insight +6"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 12"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the devil's darkvision.
+      - name: Magic Resistance
+        text: |
+            The devil has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The devil makes three attacks: two with its claws and one with its sting.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 8 (1d8 + 4) slashing damage.
+      - name: Sting
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 13 (2d8 + 4) piercing damage plus 17 (5d6) poison damage, and the target must succeed on a DC 14 Constitution saving throw or become poisoned for 1 minute.
+            The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+  - name: Chain Devil
+    size: Medium
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 16 (natural armor)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 18, dex: 15, con: 18, int: 11, wis: 12, cha: 14 }
+    saves: "Con +7, Wis +4, Cha +5"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 11"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the devil's darkvision.
+      - name: Magic Resistance
+        text: |
+            The devil has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The devil makes two attacks with its chains.
+      - name: Chain
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+            The target is grappled (escape DC 14) if the devil isn't already grappling a creature.
+            Until this grapple ends, the target is restrained and takes 7 (2d6) piercing damage at the start of each of its turns.
+      - name: Animate Chains (Recharges after a Short or Long Rest)
+        text: |
+            Up to four chains the devil can see within 60 feet of it magically sprout razor-edged barbs and animate under the devil's control, provided that the chains aren't being worn or carried.
+            Each animated chain is an object with AC 20, 20 hit points, resistance to piercing damage, and immunity to psychic and thunder damage.
+            When the devil uses Multiattack on its turn, it can use each animated chain to make one additional chain attack.
+            An animated chain can grapple one creature of its own but can't make attacks while grappling.
+            An animated chain reverts to its inanimate state if reduced to 0 hit points or if the devil is incapacitated or dies.
+    reactions:
+      - name: Unnerving Mask
+        text: |
+            When a creature the devil can see starts its turn within 30 feet of the devil, the devil can create the illusion that it looks like one of the creature's departed loved ones or bitter enemies.
+            If the creature can see the devil, it must succeed on a DC 14 Wisdom saving throw or be frightened until the end of its turn.
+
+  - name: Dretch
+    size: Small
+    kind: fiend (demon)
+    alignment: chaotic evil
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 11 (natural armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 20 ft.
+    abilities: { str: 11, dex: 11, con: 12, int: 5, wis: 8, cha: 3 }
+    damage-resistances: "cold, fire, lightning"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "darkvision 60 ft., passive Perception 9"
+    languages: "Abyssal, telepathy 60 ft. (works only with creatures that understand Abyssal)"
+    actions:
+      - name: Multiattack
+        text: |
+            The dretch makes two attacks: one with its bite and one with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 3 (1d6) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 5 (2d4) slashing damage.
+      - name: Fetid Cloud (1/Day)
+        text: |
+            A 10-foot radius of disgusting green gas extends out from the dretch.
+            The gas spreads around corners, and its area is lightly obscured.
+            It lasts for 1 minute or until a strong wind disperses it.
+            Any creature that starts its turn in that area must succeed on a DC 11 Constitution saving throw or be poisoned until the start of its next turn.
+            While poisoned in this way, the target can take either an action or a bonus action on its turn, not both, and can't take reactions.
+
+  - name: Erinyes
+    size: Medium
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 12  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 18 (plate)
+    hp: 24d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft."
+    abilities: { str: 18, dex: 16, con: 18, int: 14, wis: 14, cha: 18 }
+    saves: "Dex +7, Con +8, Wis +6, Cha +8"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "truesight 120 ft., passive Perception 12"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Hellish Weapons
+        text: |
+            The erinyes's weapon attacks are magical and deal an extra 13 (3d8) poison damage on a hit (included in the attacks).
+      - name: Magic Resistance
+        text: |
+            The erinyes has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The erinyes makes three attacks.
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 13 (3d8) poison damage.
+      - name: Longbow
+        text: |
+            _Ranged Weapon Attack:_ +7 to hit, range 150/600 ft., one target. _Hit:_ 7 (1d8 + 3) piercing damage plus 13 (3d8) poison damage, and the target must succeed on a DC 14 Constitution saving throw or be poisoned.
+            The poison lasts until it is removed by the lesser restoration spell or similar magic.
+    reactions:
+      - name: Parry
+        text: |
+            The erinyes adds 4 to its AC against one melee attack that would hit it.
+            To do so, the erinyes must see the attacker and be wielding a melee weapon.
+
+  - name: Glabrezu
+    size: Large
+    kind: fiend (demon)
+    alignment: chaotic evil
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 17 (natural armor)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 20, dex: 15, con: 21, int: 19, wis: 17, cha: 16 }
+    saves: "Str +9, Con +9, Wis +7, Cha +7"
+    damage-resistances: "cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "truesight 120 ft., passive Perception 13"
+    languages: "Abyssal, telepathy 120 ft."
+    traits:
+      - name: Innate Spellcasting
+        text: |
+            The glabrezu's spellcasting ability is Intelligence (spell save DC 16).
+            The glabrezu can innately cast the following spells, requiring no material components: At will: darkness, detect magic, dispel magic 1/day each: confusion, fly, power word stun Magic Resistance.
+            The glabrezu has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The glabrezu makes four attacks: two with its pincers and two with its fists.
+            Alternatively, it makes two attacks with its pincers and casts one spell.
+      - name: Pincer
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 10 ft., one target. _Hit:_ 16 (2d10 + 5) bludgeoning damage.
+            If the target is a Medium or smaller creature, it is grappled (escape DC 15).
+            The glabrezu has two pincers, each of which can grapple only one target.
+      - name: Fist
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4 + 2) bludgeoning damage.
+
+  - name: Hell Hound
+    size: Medium
+    kind: fiend
+    alignment: lawful evil
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 15 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 17, dex: 12, con: 14, int: 6, wis: 13, cha: 6 }
+    skills: Perception +5
+    damage-immunities: fire
+    senses: "darkvision 60 ft., passive Perception 15"
+    languages: understands Infernal but can't speak it
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The hound has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+      - name: Pack Tactics
+        text: |
+            The hound has advantage on an attack roll against a creature if at least one of the hound's allies is within 5 feet of the creature and the ally isn't incapacitated.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8 + 3) piercing damage plus 7 (2d6) fire damage.
+      - name: Fire Breath (Recharge 5--6)
+        text: |
+            The hound exhales fire in a 15-foot cone.
+            Each creature in that area must make a DC 12 Dexterity saving throw, taking 21 (6d6) fire damage on a failed save, or half as much damage on a successful one.
+
+  - name: Hezrou
+    size: Large
+    kind: fiend (demon)
+    alignment: chaotic evil
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 16 (natural armor)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 19, dex: 17, con: 20, int: 5, wis: 12, cha: 13 }
+    saves: "Str +7, Con +8, Wis +4"
+    damage-resistances: "cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 11"
+    languages: "Abyssal, telepathy 120 ft."
+    traits:
+      - name: Magic Resistance
+        text: |
+            The hezrou has advantage on saving throws against spells and other magical effects.
+      - name: Stench
+        text: |
+            Any creature that starts its turn within 10 feet of the hezrou must succeed on a DC 14 Constitution saving throw or be poisoned until the start of its next turn.
+            On a successful saving throw, the creature is immune to the hezrou's stench for 24 hours.
+    actions:
+      - name: Multiattack
+        text: |
+            The hezrou makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 15 (2d10 + 4) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) slashing damage.
+
+  - name: Horned Devil
+    size: Large
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 11  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 18 (natural armor)
+    hp: 22d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., fly 60 ft."
+    abilities: { str: 22, dex: 17, con: 21, int: 12, wis: 16, cha: 17 }
+    saves: "Str +10, Dex +7, Wis +7, Cha +7"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 13"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the devil's darkvision.
+      - name: Magic Resistance
+        text: |
+            The devil has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The devil makes three melee attacks: two with its fork and one with its tail.
+            It can use Hurl Flame in place of any melee attack.
+      - name: Fork
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 15 (2d8 + 6) piercing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 10 (1d8 + 6) piercing damage.
+            If the target is a creature other than an undead or a construct, it must succeed on a DC 17 Constitution saving throw or lose 10 (3d6) hit points at the start of each of its turns due to an infernal wound.
+            Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 10 (3d6).
+            Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check.
+            The wound also closes if the target receives magical healing.
+      - name: Hurl Flame
+        text: |
+            _Ranged Spell Attack:_ +7 to hit, range 150 ft., one target. _Hit:_ 14 (4d6) fire damage.
+            If the target is a flammable object that isn't being worn or carried, it also catches fire.
+
+  - name: Ice Devil
+    size: Large
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 14  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 18 (natural armor)
+    hp: 28d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 21, dex: 14, con: 18, int: 18, wis: 15, cha: 18 }
+    saves: "Dex +7, Con +9, Wis +7, Cha +9"
+    damage-resistances: "bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "cold, fire, poison"
+    condition-immunities: poisoned
+    senses: "blindsight 60 ft., darkvision 120 ft., passive Perception 12"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the devil's darkvision.
+      - name: Magic Resistance
+        text: |
+            The devil has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The devil makes three attacks: one with its bite, one with its claws, and one with its tail.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6 + 5) piercing damage plus 10 (3d6) cold damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 10 (2d4 + 5) slashing damage plus 10 (3d6) cold damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 12 (2d6 + 5) bludgeoning damage plus 10 (3d6) cold damage.
+      - name: Wall of Ice (Recharge 6)
+        text: |
+            The devil magically forms an opaque wall of ice on a solid surface it can see within 60 feet of it.
+            The wall is 1 foot thick and up to 30 feet long and 10 feet high, or it's a hemispherical dome up to 20 feet in diameter.
+            When the wall appears, each creature in its space is pushed out of it by the shortest route.
+            The creature chooses which side of the wall to end up on, unless the creature is incapacitated.
+            The creature then makes a DC 17 Dexterity saving throw, taking 35 (10d6) cold damage on a failed save, or half as much damage on a successful one.
+            The wall lasts for 1 minute or until the devil is incapacitated or dies.
+            The wall can be damaged and breached; each 10-foot section has AC 5, 30 hit points, vulnerability to fire damage, and immunity to acid, cold, necrotic, poison, and psychic damage.
+            If a section is destroyed, it leaves behind a sheet of frigid air in the space the wall occupied.
+            Whenever a creature finishes moving through the frigid air on a turn, willingly or otherwise, the creature must make a DC 17 Constitution saving throw, taking 17 (5d6) cold damage on a failed save, or half as much damage on a successful one.
+            The frigid air dissipates when the rest of the wall vanishes.
+
+  - name: Imp
+    size: Tiny
+    kind: "fiend (devil, shapechanger)"
+    alignment: lawful evil
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 13
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., fly 40 ft."
+    abilities: { str: 6, dex: 17, con: 13, int: 11, wis: 12, cha: 14 }
+    skills: "Deception +4, Insight +3, Persuasion +4, Stealth +5"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 11"
+    languages: "Infernal, Common"
+    traits:
+      - name: Shapechanger
+        text: |
+            The imp can use its action to polymorph into a beast form that resembles a rat (speed 20 ft.), a raven (20 ft., fly 60 ft.), or a spider (20 ft., climb 20 ft.), or back into its true form.
+            Its statistics are the same in each form, except for the speed changes noted.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the imp's darkvision.
+      - name: Magic Resistance
+        text: |
+            The imp has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Sting (Bite in Beast Form)
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4 + 3) piercing damage, and the target must make on a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one.
+      - name: Invisibility
+        text: |
+            The imp magically turns invisible until it attacks or until its concentration ends (as if concentrating on a spell).
+            Any equipment the imp wears or carries is invisible with it.
+
+  - name: Lemure
+    size: Medium
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: 10
+    ac: 7
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: 15 ft.
+    abilities: { str: 10, dex: 5, con: 11, int: 1, wis: 11, cha: 3 }
+    damage-resistances: cold
+    damage-immunities: "fire, poison"
+    condition-immunities: "charmed, frightened, poisoned"
+    senses: "darkvision 120 ft., passive Perception 10"
+    languages: understands Infernal but can't speak
+    traits:
+      - name: Devil's Sight
+        text: |
+            Magical darkness doesn't impede the lemure's darkvision.
+      - name: Hellish Rejuvenation
+        text: |
+            A lemure that dies in the Nine Hells comes back to life with all its hit points in 1d10 days unless it is killed by a good-aligned creature with a bless spell cast on that creature or its remains are sprinkled with holy water.
+    actions:
+      - name: Fist
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 2 (1d4) bludgeoning damage.
+
+  - name: Marilith
+    size: Large
+    kind: fiend (demon)
+    alignment: chaotic evil
+    srd-cr: 16  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 18 (natural armor)
+    hp: 32d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 18, dex: 20, con: 20, int: 18, wis: 16, cha: 20 }
+    saves: "Str +9, Con +10, Wis +8, Cha +10"
+    damage-resistances: "cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "truesight 120 ft., passive Perception 13"
+    languages: "Abyssal, telepathy 120 ft."
+    traits:
+      - name: Magic Resistance
+        text: |
+            The marilith has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The marilith's weapon attacks are magical.
+      - name: Reactive
+        text: |
+            The marilith can take one reaction on every turn in a combat.
+    actions:
+      - name: Multiattack
+        text: |
+            The marilith makes seven attacks: six with its longswords and one with its tail.
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) slashing damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 10 ft., one creature. _Hit:_ 15 (2d10 + 4) bludgeoning damage.
+            If the target is Medium or smaller, it is grappled (escape DC 19).
+            Until this grapple ends, the target is restrained, the marilith can automatically hit the target with its tail, and the marilith can't make tail attacks against other targets.
+      - name: Teleport
+        text: |
+            The marilith magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see.
+    reactions:
+      - name: Parry
+        text: |
+            The marilith adds 5 to its AC against one melee attack that would hit it.
+            To do so, the marilith must see the attacker and be wielding a melee weapon.
+
+  - name: Nalfeshnee
+    size: Large
+    kind: fiend (demon)
+    alignment: chaotic evil
+    srd-cr: 13  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 18 (natural armor)
+    hp: 26d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., fly 30 ft."
+    abilities: { str: 21, dex: 10, con: 22, int: 19, wis: 12, cha: 15 }
+    saves: "Con +11, Int +9, Wis +6, Cha +7"
+    damage-resistances: "cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "truesight 120 ft., passive Perception 11"
+    languages: "Abyssal, telepathy 120 ft."
+    traits:
+      - name: Magic Resistance
+        text: |
+            The nalfeshnee has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The nalfeshnee uses Horror Nimbus if it can.
+            It then makes three attacks: one with its bite and two with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 32 (5d10 + 5) piercing damage.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 10 ft., one target. _Hit:_ 15 (3d6 + 5) slashing damage.
+      - name: Horror Nimbus (Recharge 5--6)
+        text: |
+            The nalfeshnee magically emits scintillating, multicolored light.
+            Each creature within 15 feet of the nalfeshnee that can see the light must succeed on a DC 15 Wisdom saving throw or be frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the nalfeshnee's Horror Nimbus for the next 24 hours.
+      - name: Teleport
+        text: |
+            The nalfeshnee magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see.
+
+  - name: Night Hag
+    size: Medium
+    kind: fiend
+    alignment: neutral evil
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 17 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 18, dex: 15, con: 16, int: 16, wis: 14, cha: 16 }
+    skills: "Deception +7, Insight +6, Perception +6, Stealth +6"
+    damage-resistances: "cold, fire; bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons"
+    condition-immunities: charmed
+    senses: "darkvision 120 ft., passive Perception 16"
+    languages: "Abyssal, Common, Infernal, Primordial"
+    traits:
+      - name: Innate Spellcasting
+        text: |
+            The hag's innate spellcasting ability is Charisma (spell save DC 14, +6 to hit with spell attacks).
+            She can innately cast the following spells, requiring no material components: At will: detect magic, magic missile 2/day each: plane shift (self only), ray of enfeeblement, sleep Magic Resistance.
+            The hag has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Claws (Hag Form Only)
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) slashing damage.
+      - name: Change Shape
+        text: |
+            The hag magically polymorphs into a Small or Medium female humanoid, or back into her true form.
+            Her statistics are the same in each form.
+            Any equipment she is wearing or carrying isn't transformed.
+            She reverts to her true form if she dies.
+      - name: Etherealness
+        text: |
+            The hag magically enters the Ethereal Plane from the Material Plane, or vice versa.
+            To do so, the hag must have a heartstone in her possession.
+      - name: Nightmare Haunting (1/Day)
+        text: |
+            While on the Ethereal Plane, the hag magically touches a sleeping humanoid on the Material Plane.
+            A protection from evil and good spell cast on the target prevents this contact, as does a magic circle.
+            As long as the contact persists, the target has dreadful visions.
+            If these visions last for at least 1 hour, the target gains no benefit from its rest, and its hit point maximum is reduced by 5 (1d10).
+            If this effect reduces the target's hit point maximum to 0, the target dies, and if the target was evil, its soul is trapped in the hag's soul bag.
+            The reduction to the target's hit point maximum lasts until removed by the greater restoration spell or similar magic.
+
+  - name: Nightmare
+    size: Large
+    kind: fiend
+    alignment: neutral evil
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 13 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: "60 ft., fly 90 ft."
+    abilities: { str: 18, dex: 15, con: 16, int: 10, wis: 13, cha: 15 }
+    damage-immunities: fire
+    senses: passive Perception 11
+    languages: "understands Abyssal, Common, and Infernal but can't speak"
+    traits:
+      - name: Confer Fire Resistance
+        text: |
+            The nightmare can grant resistance to fire damage to anyone riding it.
+      - name: Illumination
+        text: |
+            The nightmare sheds bright light in a 10- foot radius and dim light for an additional 10 feet.
+    actions:
+      - name: Hooves
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) bludgeoning damage plus 7 (2d6) fire damage.
+      - name: Ethereal Stride
+        text: |
+            The nightmare and up to three willing creatures within 5 feet of it magically enter the Ethereal Plane from the Material Plane, or vice versa.
+
+  - name: Pit Fiend
+    size: Large
+    kind: fiend (devil)
+    alignment: lawful evil
+    srd-cr: 20  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 19 (natural armor)
+    hp: 40d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft."
+    abilities: { str: 26, dex: 14, con: 24, int: 22, wis: 18, cha: 24 }
+    saves: "Dex +8, Con +13, Wis +10"
+    damage-resistances: "cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered"
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "truesight 120 ft., passive Perception 14"
+    languages: "Infernal, telepathy 120 ft."
+    traits:
+      - name: Fear Aura
+        text: |
+            Any creature hostile to the pit fiend that starts its turn within 20 feet of the pit fiend must make a DC 21 Wisdom saving throw, unless the pit fiend is incapacitated.
+            On a failed save, the creature is frightened until the start of its next turn.
+            If a creature's saving throw is successful, the creature is immune to the pit fiend's Fear Aura for the next 24 hours.
+      - name: Magic Resistance
+        text: |
+            The pit fiend has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The pit fiend's weapon attacks are magical.
+      - name: Innate Spellcasting
+        text: |
+            The pit fiend's spellcasting ability is Charisma (spell save DC 21).
+            The pit fiend can innately cast the following spells, requiring no material components: At will: detect magic, fireball 3/day each: hold monster, wall of fire
+    actions:
+      - name: Multiattack
+        text: |
+            The pit fiend makes four attacks: one with its bite, one with its claw, one with its mace, and one with its tail.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 5 ft., one target. _Hit:_ 22 (4d6 + 8) piercing damage.
+            The target must succeed on a DC 21 Constitution saving throw or become poisoned.
+            While poisoned in this way, the target can't regain hit points, and it takes 21 (6d6) poison damage at the start of each of its turns.
+            The poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 17 (2d8 + 8) slashing damage.
+      - name: Mace
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 15 (2d6 + 8) bludgeoning damage plus 21 (6d6) fire damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +14 to hit, reach 10 ft., one target. _Hit:_ 24 (3d10 + 8) bludgeoning damage.
+
+  - name: Quasit
+    size: Tiny
+    kind: "fiend (demon, shapechanger)"
+    alignment: chaotic evil
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 13
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 5, dex: 17, con: 10, int: 7, wis: 10, cha: 10 }
+    skills: Stealth +5
+    damage-resistances: "cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 10"
+    languages: "Abyssal, Common"
+    traits:
+      - name: Shapechanger
+        text: |
+            The quasit can use its action to polymorph into a beast form that resembles a bat (speed 10 ft. fly 40 ft.), a centipede (40 ft., climb 40 ft.), or a toad (40 ft., swim 40 ft.), or back into its true form.
+            Its statistics are the same in each form, except for the speed changes noted.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+      - name: Magic Resistance
+        text: |
+            The quasit has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Claws (Bite in Beast Form)
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d4 + 3) piercing damage, and the target must succeed on a DC 10 Constitution saving throw or take 5 (2d4) poison damage and become poisoned for 1 minute.
+            The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      - name: Scare (1/Day)
+        text: |
+            One creature of the quasit's choice within 20 feet of it must succeed on a DC 10 Wisdom saving throw or be frightened for 1 minute.
+            The target can repeat the saving throw at the end of each of its turns, with disadvantage if the quasit is within line of sight, ending the effect on itself on a success.
+      - name: Invisibility
+        text: |
+            The quasit magically turns invisible until it attacks or uses Scare, or until its concentration ends (as if concentrating on a spell).
+            Any equipment the quasit wears or carries is invisible with it.
+
+  - name: Rakshasa
+    size: Medium
+    kind: fiend
+    alignment: lawful evil
+    srd-cr: 13  # not printed; kept so hp can be recomputed
+    morale: 8
+    ac: 16 (natural armor)
+    hp: 26d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 14, dex: 17, con: 18, int: 13, wis: 16, cha: 20 }
+    skills: "Deception +10, Insight +8"
+    damage-vulnerabilities: piercing from magic weapons wielded by good creatures
+    damage-immunities: "bludgeoning, piercing, and slashing from nonmagical attacks"
+    senses: "darkvision 60 ft., passive Perception 13"
+    languages: "Common, Infernal"
+    traits:
+      - name: Limited Magic Immunity
+        text: |
+            The rakshasa can't be affected or detected by spells of 6th level or lower unless it wishes to be.
+            It has advantage on saving throws against all other spells and magical effects.
+      - name: Innate Spellcasting
+        text: |
+            The rakshasa's innate spellcasting ability is Charisma (spell save DC 18, +10 to hit with spell attacks).
+            The rakshasa can innately cast the following spells, requiring no material components: At will: detect thoughts, disguise self, mage hand, minor illusion 3/day each: charm person, detect magic, invisibility, major image, suggestion 1/day each: dominate person, fly, plane shift, true seeing
+    actions:
+      - name: Multiattack
+        text: |
+            The rakshasa makes two claw attacks.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 9 (2d6 + 2) slashing damage, and the target is cursed if it is a creature.
+            The magical curse takes effect whenever the target takes a short or long rest, filling the target's thoughts with horrible images and dreams.
+            The cursed target gains no benefit from finishing a short or long rest.
+            The curse lasts until it is lifted by a remove curse spell or similar magic.
+
+  - name: Succubus/Incubus
+    size: Medium
+    kind: fiend (shapechanger)
+    alignment: neutral evil
+    srd-cr: 4  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 15 (natural armor)
+    hp: 8d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft."
+    abilities: { str: 8, dex: 17, con: 13, int: 15, wis: 12, cha: 20 }
+    skills: "Deception +9, Insight +5, Perception +5, Persuasion +9, Stealth +7"
+    damage-resistances: "cold, fire, lightning, poison; bludgeoning, piercing, and slashing from nonmagical attacks"
+    senses: "darkvision 60 ft., passive Perception 15"
+    languages: "Abyssal, Common, Infernal, telepathy 60 ft."
+    traits:
+      - name: Telepathic Bond
+        text: |
+            The fiend ignores the range restriction on its telepathy when communicating with a creature it has charmed.
+            The two don't even need to be on the same plane of existence.
+      - name: Shapechanger
+        text: |
+            The fiend can use its action to polymorph into a Small or Medium humanoid, or back into its true form.
+            Without wings, the fiend loses its flying speed.
+            Other than its size and speed, its statistics are the same in each form.
+            Any equipment it is wearing or carrying isn't transformed.
+            It reverts to its true form if it dies.
+    actions:
+      - name: Claw (Fiend Form Only)
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) slashing damage.
+      - name: Charm
+        text: |
+            One humanoid the fiend can see within 30 feet of it must succeed on a DC 15 Wisdom saving throw or be magically charmed for 1 day.
+            The charmed target obeys the fiend's verbal or telepathic commands.
+            If the target suffers any harm or receives a suicidal command, it can repeat the saving throw, ending the effect on a success.
+            If the target successfully saves against the effect, or if the effect on it ends, the target is immune to this fiend's Charm for the next 24 hours.
+            The fiend can have only one target charmed at a time.
+            If it charms another, the effect on the previous target ends.
+      - name: Draining Kiss
+        text: |
+            The fiend kisses a creature charmed by it or a willing creature.
+            The target must make a DC 15 Constitution saving throw against this magic, taking 32 (5d10 + 5) psychic damage on a failed save, or half as much damage on a successful one.
+            The target's hit point maximum is reduced by an amount equal to the damage taken.
+            This reduction lasts until the target finishes a long rest.
+            The target dies if this effect reduces its hit point maximum to 0.
+      - name: Etherealness
+        text: |
+            The fiend magically enters the Ethereal Plane from the Material Plane, or vice versa.
+
+  - name: Vrock
+    size: Large
+    kind: fiend (demon)
+    alignment: chaotic evil
+    srd-cr: 6  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 15 (natural armor)
+    hp: 12d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 60 ft."
+    abilities: { str: 17, dex: 15, con: 18, int: 8, wis: 13, cha: 8 }
+    saves: "Dex +5, Wis +4, Cha +2"
+    damage-resistances: "cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "darkvision 120 ft., passive Perception 11"
+    languages: "Abyssal, telepathy 120 ft."
+    traits:
+      - name: Magic Resistance
+        text: |
+            The vrock has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Multiattack
+        text: |
+            The vrock makes two attacks: one with its beak and one with its talons.
+      - name: Beak
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) piercing damage.
+      - name: Talons
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 14 (2d10 + 3) slashing damage.
+      - name: Spores (Recharge 6)
+        text: |
+            A 15-foot-radius cloud of toxic spores extends out from the vrock.
+            The spores spread around corners.
+            Each creature in that area must succeed on a DC 14 Constitution saving throw or become poisoned.
+            While poisoned in this way, a target takes 5 (1d10) poison damage at the start of each of its turns.
+            A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+            Emptying a vial of holy water on the target also ends the effect on it.
+      - name: Stunning Screech (1/Day)
+        text: |
+            The vrock emits a horrific screech.
+            Each creature within 20 feet of it that can hear it and that isn't a demon must succeed on a DC 14 Constitution saving throw or be stunned until the end of the vrock's next turn.

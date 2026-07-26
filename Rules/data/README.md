@@ -82,23 +82,47 @@ the Roll20 sheet needs arithmetic on them — it is not needed for the PDF.
 
 ## `monsters/*.yaml`
 
-Grouped by creature type. Top-level key is `monsters:`.
+One file per creature type — `beasts.yaml`, `undead.yaml`, … — entries
+alphabetical. Top-level key is `monsters:`.
+
+Migrated from the SRD by `Rules/tools/srd_monsters.py`.
 
 | Field | Required | Notes |
 | --- | --- | --- |
 | `name` | yes | |
 | `size`, `kind`, `alignment` | | The italic line under the name |
+| `morale` | | MFA's own field, not in the SRD. An integer from -10 (flees unless cornered) through 0 (average) to +10 (fanatical), or the string `never` for a creature that does not check morale because it does not know pain or death. |
 | `ac` | | Free text, e.g. `13 (hide armor)` |
-| `hp` | | `Xd8`, where X is twice the source challenge rating. CR 1/2 → `1d8`, CR 3 → `6d8`. |
+| `hp` | | `Xd8`, X being twice the SRD challenge rating. CR 0 and 1/8 are `1d4`, CR 1/4 is `1d6`. |
 | `speed` | | Free text |
 | `abilities` | | Raw scores only: `{ str: 16, dex: 12, ... }` |
 | `saves`, `skills`, `senses`, `languages` | | Free text |
-| `traits`, `actions`, `reactions` | | Lists of `{ name, text }` |
+| `damage-vulnerabilities`, `damage-resistances`, `damage-immunities`, `condition-immunities` | | Free text |
+| `traits`, `actions`, `reactions`, `legendary-actions` | | Lists of `{ name, text }`. A legendary-actions entry with an empty name is the preamble saying how many the creature gets. |
 | `srd-cr` | | The source challenge rating. Not printed; kept so hit points can be recomputed if the rule changes. |
 
 Two deliberate absences:
 
-- **No `challenge` field.** MFA drops the Challenge line entirely.
+- **No `challenge` field.** MFA drops the Challenge line.
 - **No stored modifiers.** `STR 16` prints as `16 (+2)` because the modifier
   is looked up from `ability-modifiers.yaml` at render time. Change the
   progression and every stat block in the book follows.
+
+### Morale seeds
+
+The values are a starting point for the review in README task 3.6, not
+final. `srd_monsters.py` derives them from the creature's type, how used to
+winning it is (challenge rating), and a list of individual overrides.
+
+Intelligence decides only whether a creature checks morale *at all*. It is
+deliberately not used to scale the score: a black bear is not clever and
+still runs from someone shouting at it, so cowardice and stupidity are not
+the same axis.
+
+## The migration ledger
+
+`srd-migrated.txt` lists every entry the migration tools have written. They
+skip anything on that list even if it is no longer in the data files, so a
+spell or monster you delete on purpose stays deleted instead of reappearing
+on the next run. To pull something back from the SRD, delete its line and
+re-run the tool.

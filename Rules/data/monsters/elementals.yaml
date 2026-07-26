@@ -1,0 +1,569 @@
+# Elementals.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Air Elemental
+    size: Large
+    kind: elemental
+    alignment: neutral
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 15
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "0 ft., fly 90 ft. (hover)"
+    abilities: { str: 14, dex: 20, con: 14, int: 6, wis: 10, cha: 6 }
+    damage-resistances: "lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: "exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious"
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: Auran
+    traits:
+      - name: Air Form
+        text: |
+            The elemental can enter a hostile creature's space and stop there.
+            It can move through a space as narrow as 1 inch wide without squeezing.
+    actions:
+      - name: Multiattack
+        text: |
+            The elemental makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 14 (2d8 + 5) bludgeoning damage.
+      - name: Whirlwind (Recharge 4--6)
+        text: |
+            Each creature in the elemental's space must make a DC 13 Strength saving throw.
+            On a failure, a target takes 15 (3d8 + 2) bludgeoning damage and is flung up 20 feet away from the elemental in a random direction and knocked prone.
+            If a thrown target strikes an object, such as a wall or floor, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown.
+            If the target is thrown at another creature, that creature must succeed on a DC 13 Dexterity saving throw or take the same damage and be knocked prone.
+            If the saving throw is successful, the target takes half the bludgeoning damage and isn't flung away or knocked prone.
+
+  - name: Azer
+    size: Medium
+    kind: elemental
+    alignment: lawful neutral
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: "17 (natural armor, shield)"
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 17, dex: 12, con: 15, int: 12, wis: 13, cha: 10 }
+    saves: Con +4
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: passive Perception 11
+    languages: Ignan
+    traits:
+      - name: Heated Body
+        text: |
+            A creature that touches the azer or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage.
+      - name: Heated Weapons
+        text: |
+            When the azer hits with a metal melee weapon, it deals an extra 3 (1d6) fire damage (included in the attack).
+      - name: Illumination
+        text: |
+            The azer sheds bright light in a 10-foot radius and dim light for an additional 10 feet.
+    actions:
+      - name: Warhammer
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (1d8 + 3) bludgeoning damage, or 8 (1d10 + 3) bludgeoning damage if used with two hands to make a melee attack, plus 3 (1d6) fire damage.
+
+  - name: Djinni
+    size: Large
+    kind: elemental
+    alignment: chaotic good
+    srd-cr: 11  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 17 (natural armor)
+    hp: 22d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 90 ft."
+    abilities: { str: 21, dex: 15, con: 22, int: 15, wis: 16, cha: 20 }
+    saves: "Dex +6, Wis +7, Cha +9"
+    damage-immunities: "lightning, thunder"
+    senses: "darkvision 120 ft., passive Perception 13"
+    languages: Auran
+    traits:
+      - name: Elemental Demise
+        text: |
+            If the djinni dies, its body disintegrates into a warm breeze, leaving behind only equipment the djinni was wearing or carrying.
+      - name: Innate Spellcasting
+        text: |
+            The djinni's innate spellcasting ability is Charisma (spell save DC 17, +9 to hit with spell attacks).
+            It can innately cast the following spells, requiring no material components: At will: detect evil and good, detect magic, thunderwave 3/day each: create food and water (can create wine instead of water), tongues, wind walk 1/day each: conjure elemental (air elemental only), creation, gaseous form, invisibility, major image, plane shift
+    actions:
+      - name: Multiattack
+        text: |
+            The djinni makes three scimitar attacks.
+      - name: Scimitar
+        text: |
+            _Melee Weapon Attack:_ +9 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6 + 5) slashing damage plus 3 (1d6) lightning or thunder damage (djinni's choice).
+      - name: Create Whirlwind
+        text: |
+            A 5-foot-radius, 30-foot-tall cylinder of swirling air magically forms on a point the djinni can see within 120 feet of it.
+            The whirlwind lasts as long as the djinni maintains concentration (as if concentrating on a spell).
+            Any creature but the djinni that enters the whirlwind must succeed on a DC 18 Strength saving throw or be restrained by it.
+            The djinni can move the whirlwind up to 60 feet as an action, and creatures restrained by the whirlwind move with it.
+            The whirlwind ends if the djinni loses sight of it.
+            A creature can use its action to free a creature restrained by the whirlwind, including itself, by succeeding on a DC 18 Strength check.
+            If the check succeeds, the creature is no longer restrained and moves to the nearest space outside the whirlwind.
+
+  - name: Dust Mephit
+    size: Small
+    kind: elemental
+    alignment: neutral evil
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 12
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 30 ft."
+    abilities: { str: 5, dex: 14, con: 10, int: 9, wis: 11, cha: 10 }
+    skills: "Perception +2, Stealth +4"
+    damage-vulnerabilities: fire
+    damage-immunities: poison
+    condition-immunities: poisoned
+    senses: "darkvision 60 ft., passive Perception 12"
+    languages: "Auran, Terran"
+    traits:
+      - name: Death Burst
+        text: |
+            When the mephit dies, it explodes in a burst of dust.
+            Each creature within 5 feet of it must then succeed on a DC 10 Constitution saving throw or be blinded for 1 minute.
+            A blinded creature can repeat the saving throw on each of its turns, ending the effect on itself on a success.
+      - name: Innate Spellcasting (1/Day)
+        text: |
+            The mephit can innately cast sleep, requiring no material components.
+            Its innate spellcasting ability is Charisma.
+    actions:
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 4 (1d4 + 2) slashing damage.
+      - name: Blinding Breath (Recharge 6)
+        text: |
+            The mephit exhales a 15- foot cone of blinding dust.
+            Each creature in that area must succeed on a DC 10 Dexterity saving throw or be blinded for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+  - name: Earth Elemental
+    size: Large
+    kind: elemental
+    alignment: neutral
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 17 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., burrow 30 ft."
+    abilities: { str: 20, dex: 8, con: 20, int: 5, wis: 10, cha: 5 }
+    damage-vulnerabilities: thunder
+    damage-resistances: "bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: "exhaustion, paralyzed, petrified, poisoned, unconscious"
+    senses: "darkvision 60 ft., tremorsense 60 ft., passive Perception 10"
+    languages: Terran
+    traits:
+      - name: Earth Glide
+        text: |
+            The elemental can burrow through nonmagical, unworked earth and stone.
+            While doing so, the elemental doesn't disturb the material it moves through.
+      - name: Siege Monster
+        text: |
+            The elemental deals double damage to objects and structures.
+    actions:
+      - name: Multiattack
+        text: |
+            The elemental makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 10 ft., one target. _Hit:_ 14 (2d8 + 5) bludgeoning damage.
+
+  - name: Efreeti
+    size: Large
+    kind: elemental
+    alignment: lawful evil
+    srd-cr: 11  # not printed; kept so hp can be recomputed
+    morale: 7
+    ac: 17 (natural armor)
+    hp: 22d8  # 2 x CR, per README task 3.3
+    speed: "40 ft., fly 60 ft."
+    abilities: { str: 22, dex: 12, con: 24, int: 16, wis: 15, cha: 16 }
+    saves: "Int +7, Wis +6, Cha +7"
+    damage-immunities: fire
+    senses: "darkvision 120 ft., passive Perception 12"
+    languages: Ignan
+    traits:
+      - name: Elemental Demise
+        text: |
+            If the efreeti dies, its body disintegrates in a flash of fire and puff of smoke, leaving behind only equipment the efreeti was wearing or carrying.
+      - name: Innate Spellcasting
+        text: |
+            The efreeti's innate spellcasting ability is Charisma (spell save DC 15, +7 to hit with spell attacks).
+            It can innately cast the following spells, requiring no material components: At will: detect magic 3/day: enlarge/reduce, tongues 1/day each: conjure elemental (fire elemental only), gaseous form, invisibility, major image, plane shift, wall of fire
+    actions:
+      - name: Multiattack
+        text: |
+            The efreeti makes two scimitar attacks or uses its Hurl Flame twice.
+      - name: Scimitar
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 13 (2d6 + 6) slashing damage plus 7 (2d6) fire damage.
+      - name: Hurl Flame
+        text: |
+            _Ranged Spell Attack:_ +7 to hit, range 120 ft., one target. _Hit:_ 17 (5d6) fire damage.
+
+  - name: Fire Elemental
+    size: Large
+    kind: elemental
+    alignment: neutral
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 13
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 50 ft.
+    abilities: { str: 10, dex: 17, con: 16, int: 6, wis: 10, cha: 7 }
+    damage-resistances: "bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: "fire, poison"
+    condition-immunities: "exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious"
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: Ignan
+    traits:
+      - name: Fire Form
+        text: |
+            The elemental can move through a space as narrow as 1 inch wide without squeezing.
+            A creature that touches the elemental or hits it with a melee attack while within 5 feet of it takes 5 (1d10) fire damage.
+            In addition, the elemental can enter a hostile creature's space and stop there.
+            The first time it enters a creature's space on a turn, that creature takes 5 (1d10) fire damage and catches fire; until someone takes an action to douse the fire, the creature takes 5 (1d10) fire damage at the start of each of its turns.
+      - name: Illumination
+        text: |
+            The elemental sheds bright light in a 30- foot radius and dim light in an additional 30 feet.
+      - name: Water Susceptibility
+        text: |
+            For every 5 feet the elemental moves in water, or for every gallon of water splashed on it, it takes 1 cold damage.
+    actions:
+      - name: Multiattack
+        text: |
+            The elemental makes two touch attacks.
+      - name: Touch
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) fire damage.
+            If the target is a creature or a flammable object, it ignites.
+            Until a creature takes an action to douse the fire, the target takes 5 (1d10) fire damage at the start of each of its turns.
+
+  - name: Gargoyle
+    size: Medium
+    kind: elemental
+    alignment: chaotic evil
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 15 (natural armor)
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 60 ft."
+    abilities: { str: 15, dex: 11, con: 16, int: 6, wis: 11, cha: 7 }
+    damage-resistances: "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+    damage-immunities: poison
+    condition-immunities: "exhaustion, petrified, poisoned"
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: Terran
+    traits:
+      - name: False Appearance
+        text: |
+            While the gargoyle remains motionless, it is indistinguishable from an inanimate statue.
+    actions:
+      - name: Multiattack
+        text: |
+            The gargoyle makes two attacks: one with its bite and one with its claws.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) piercing damage.
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) slashing damage.
+
+  - name: Ice Mephit
+    size: Small
+    kind: elemental
+    alignment: neutral evil
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 11
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 30 ft."
+    abilities: { str: 7, dex: 13, con: 10, int: 9, wis: 11, cha: 12 }
+    skills: "Perception +2, Stealth +3"
+    damage-vulnerabilities: "bludgeoning, fire"
+    damage-immunities: "cold, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 60 ft., passive Perception 12"
+    languages: "Aquan, Auran"
+    traits:
+      - name: Death Burst
+        text: |
+            When the mephit dies, it explodes in a burst of jagged ice.
+            Each creature within 5 feet of it must make a DC 10 Dexterity saving throw, taking 4 (1d8) slashing damage on a failed save, or half as much damage on a successful one.
+      - name: False Appearance
+        text: |
+            While the mephit remains motionless, it is indistinguishable from an ordinary shard of ice.
+      - name: Innate Spellcasting (1/Day)
+        text: |
+            The mephit can innately cast fog cloud, requiring no material components.
+            Its innate spellcasting ability is Charisma.
+    actions:
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 3 (1d4 + 1) slashing damage plus 2 (1d4) cold damage.
+      - name: Frost Breath (Recharge 6)
+        text: |
+            The mephit exhales a 15- foot cone of cold air.
+            Each creature in that area must succeed on a DC 10 Dexterity saving throw, taking 5 (2d4) cold damage on a failed save, or half as much damage on a successful one.
+
+  - name: Invisible Stalker
+    size: Medium
+    kind: elemental
+    alignment: neutral
+    srd-cr: 6  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 14
+    hp: 12d8  # 2 x CR, per README task 3.3
+    speed: "50 ft., fly 50 ft. (hover)"
+    abilities: { str: 16, dex: 19, con: 14, int: 10, wis: 15, cha: 11 }
+    skills: "Perception +8, Stealth +10"
+    damage-resistances: "bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: "exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious"
+    senses: "darkvision 60 ft., passive Perception 18"
+    languages: "Auran, understands Common but doesn't speak it"
+    traits:
+      - name: Invisibility
+        text: |
+            The stalker is invisible.
+      - name: Faultless Tracker
+        text: |
+            The stalker is given a quarry by its summoner.
+            The stalker knows the direction and distance to its quarry as long as the two of them are on the same plane of existence.
+            The stalker also knows the location of its summoner.
+    actions:
+      - name: Multiattack
+        text: |
+            The stalker makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) bludgeoning damage.
+
+  - name: Magma Mephit
+    size: Small
+    kind: elemental
+    alignment: neutral evil
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 11
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 30 ft."
+    abilities: { str: 8, dex: 12, con: 12, int: 7, wis: 10, cha: 10 }
+    skills: Stealth +3
+    damage-vulnerabilities: cold
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: "Ignan, Terran"
+    traits:
+      - name: Death Burst
+        text: |
+            When the mephit dies, it explodes in a burst of lava.
+            Each creature within 5 feet of it must make a DC 11 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one.
+      - name: False Appearance
+        text: |
+            While the mephit remains motionless, it is indistinguishable from an ordinary mound of magma.
+      - name: Innate Spellcasting (1/Day)
+        text: |
+            The mephit can innately cast heat metal (spell save DC 10), requiring no material components.
+            Its innate spellcasting ability is Charisma.
+    actions:
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 3 (1d4 + 1) slashing damage plus 2 (1d4) fire damage.
+      - name: Fire Breath (Recharge 6)
+        text: |
+            The mephit exhales a 15-foot cone of fire.
+            Each creature in that area must make a DC 11 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one.
+
+  - name: Magmin
+    size: Small
+    kind: elemental
+    alignment: chaotic neutral
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 5
+    ac: 14 (natural armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 7, dex: 15, con: 12, int: 8, wis: 11, cha: 10 }
+    damage-resistances: "bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: fire
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: Ignan
+    traits:
+      - name: Death Burst
+        text: |
+            When the magmin dies, it explodes in a burst of fire and magma.
+            Each creature within 10 feet of it must make a DC 11 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one.
+            Flammable objects that aren't being worn or carried in that area are ignited.
+      - name: Ignited Illumination
+        text: |
+            As a bonus action, the magmin can set itself ablaze or extinguish its flames.
+            While ablaze, the magmin sheds bright light in a 10-foot radius and dim light for an additional 10 feet.
+    actions:
+      - name: Touch
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 7 (2d6) fire damage.
+            If the target is a creature or a flammable object, it ignites.
+            Until a creature takes an action to douse the fire, the target takes 3 (1d6) fire damage at the end of each of its turns.
+
+  - name: Salamander
+    size: Large
+    kind: elemental
+    alignment: neutral evil
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 15 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 18, dex: 14, con: 15, int: 11, wis: 10, cha: 12 }
+    damage-vulnerabilities: cold
+    damage-resistances: "bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: fire
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: Ignan
+    traits:
+      - name: Heated Body
+        text: |
+            A creature that touches the salamander or hits it with a melee attack while within 5 feet of it takes 7 (2d6) fire damage.
+      - name: Heated Weapons
+        text: |
+            Any metal melee weapon the salamander wields deals an extra 3 (1d6) fire damage on a hit (included in the attack).
+    actions:
+      - name: Multiattack
+        text: |
+            The salamander makes two attacks: one with its spear and one with its tail.
+      - name: Spear
+        text: |
+            _Melee or Ranged Weapon Attack:_ +7 to hit, reach 5 ft. or range 20 ft./60 ft., one target. _Hit:_ 11 (2d6 + 4) piercing damage, or 13 (2d8 + 4) piercing damage if used with two hands to make a melee attack, plus 3 (1d6) fire damage.
+      - name: Tail
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 10 ft., one target. _Hit:_ 11 (2d6 + 4) bludgeoning damage plus 7 (2d6) fire damage, and the target is grappled (escape DC 14).
+            Until this grapple ends, the target is restrained, the salamander can automatically hit the target with its tail, and the salamander can't make tail attacks against other targets.
+
+  - name: Steam Mephit
+    size: Small
+    kind: elemental
+    alignment: neutral evil
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 4
+    ac: 10
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "30 ft., fly 30 ft."
+    abilities: { str: 5, dex: 11, con: 10, int: 11, wis: 10, cha: 12 }
+    damage-immunities: "fire, poison"
+    condition-immunities: poisoned
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: "Aquan, Ignan"
+    traits:
+      - name: Death Burst
+        text: |
+            When the mephit dies, it explodes in a cloud of steam.
+            Each creature within 5 feet of the mephit must succeed on a DC 10 Dexterity saving throw or take 4 (1d8) fire damage.
+      - name: Innate Spellcasting (1/Day)
+        text: |
+            The mephit can innately cast blur, requiring no material components.
+            Its innate spellcasting ability is Charisma.
+    actions:
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one creature. _Hit:_ 2 (1d4) slashing damage plus 2 (1d4) fire damage.
+      - name: Steam Breath (Recharge 6)
+        text: |
+            The mephit exhales a 15- foot cone of scalding steam.
+            Each creature in that area must succeed on a DC 10 Dexterity saving throw, taking 4 (1d8) fire damage on a failed save, or half as much damage on a successful one.
+
+  - name: Water Elemental
+    size: Large
+    kind: elemental
+    alignment: neutral
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 14 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 90 ft."
+    abilities: { str: 18, dex: 14, con: 18, int: 5, wis: 10, cha: 8 }
+    damage-resistances: "acid; bludgeoning, piercing, and slashing from nonmagical attacks"
+    damage-immunities: poison
+    condition-immunities: "exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious"
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: Aquan
+    traits:
+      - name: Water Form
+        text: |
+            The elemental can enter a hostile creature's space and stop there.
+            It can move through a space as narrow as 1 inch wide without squeezing.
+      - name: Freeze
+        text: |
+            If the elemental takes cold damage, it partially freezes; its speed is reduced by 20 feet until the end of its next turn.
+    actions:
+      - name: Multiattack
+        text: |
+            The elemental makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) bludgeoning damage.
+      - name: Whelm (Recharge 4--6)
+        text: |
+            Each creature in the elemental's space must make a DC 15 Strength saving throw.
+            On a failure, a target takes 13 (2d8 + 4) bludgeoning damage.
+            If it is Large or smaller, it is also grappled (escape DC 14).
+            Until this grapple ends, the target is restrained and unable to breathe unless it can breathe water.
+            If the saving throw is successful, the target is pushed out of the elemental's space.
+            The elemental can grapple one Large creature or up to two Medium or smaller creatures at one time.
+            At the start of each of the elemental's turns, each target grappled by it takes 13 (2d8 + 4) bludgeoning damage.
+            A creature within 5 feet of the elemental can pull a creature or object out of it by taking an action to make a DC 14 Strength and succeeding.
+            Elf,
+
+  - name: Xorn
+    size: Medium
+    kind: elemental
+    alignment: neutral
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: 6
+    ac: 19 (natural armor)
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: "20 ft., burrow 20 ft."
+    abilities: { str: 17, dex: 10, con: 22, int: 11, wis: 10, cha: 11 }
+    skills: "Perception +6, Stealth +3"
+    damage-resistances: piercing and slashing from nonmagical attacks that aren't adamantine
+    senses: "darkvision 60 ft., tremorsense 60 ft., passive Perception 16"
+    languages: Terran
+    traits:
+      - name: Earth Glide
+        text: |
+            The xorn can burrow through nonmagical, unworked earth and stone.
+            While doing so, the xorn doesn't disturb the material it moves through.
+      - name: Stone Camouflage
+        text: |
+            The xorn has advantage on Dexterity (Stealth) checks made to hide in rocky terrain.
+      - name: Treasure Sense
+        text: |
+            The xorn can pinpoint, by scent, the location of precious metals and stones, such as coins and gems, within 60 feet of it.
+    actions:
+      - name: Multiattack
+        text: |
+            The xorn makes three claw attacks and one bite attack.
+      - name: Claw
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) slashing damage.
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (3d6 + 3) piercing damage.

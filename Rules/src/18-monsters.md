@@ -389,89 +389,92 @@ Monsters we want but need to be re-named and/or re-styled:
 
 ## Monster Descriptions
 
-Stat blocks come from the YAML files in `Rules/data/monsters/`.
-Add a creature there rather than writing the block out by hand: modifiers are looked up from the table above, so a change to the progression updates every monster at once.
+Stat blocks come from the YAML files in `Rules/data/monsters/`, one per creature type.
+Add or edit a creature there rather than writing the block out by hand: ability modifiers are looked up from the table above, so a change to the progression updates every monster at once.
+
+*Morale* is MFA's own field and is not in the SRD.
+A creature marked with a dash never checks morale at all.
+
+### Aberrations
+
+```{=typst}
+#render-monsters("/data/monsters/aberrations.yaml")
+```
+
+### Beasts
+
+```{=typst}
+#render-monsters("/data/monsters/beasts.yaml")
+```
+
+### Celestials
+
+```{=typst}
+#render-monsters("/data/monsters/celestials.yaml")
+```
+
+### Constructs
+
+```{=typst}
+#render-monsters("/data/monsters/constructs.yaml")
+```
+
+### Dragons
+
+```{=typst}
+#render-monsters("/data/monsters/dragons.yaml")
+```
+
+### Elementals
+
+```{=typst}
+#render-monsters("/data/monsters/elementals.yaml")
+```
+
+### Fey
+
+```{=typst}
+#render-monsters("/data/monsters/fey.yaml")
+```
+
+### Fiends
+
+```{=typst}
+#render-monsters("/data/monsters/fiends.yaml")
+```
+
+### Giants
+
+```{=typst}
+#render-monsters("/data/monsters/giants.yaml")
+```
+
+### Humanoids
 
 ```{=typst}
 #render-monsters("/data/monsters/humanoids.yaml")
 ```
 
-Devils
+### Monstrosities
 
-Fiends are either fallen from the Heavens or birthed in the Chaotic Abyss.
-Carved out of the Abyss (aka Void) are the Nine Hells ruled by a class of fiend known as Devils.
-Devils are super lawful and very evil.
-The Hells were created by a group of fiends who reasoned that a well ordered, disciplined, society could outperform a chaotic society.
-These fiends organized and created the hells along with a strict set of laws governing the hells.
-These fiends are now known as Devils.
+```{=typst}
+#render-monsters("/data/monsters/monstrosities.yaml")
+```
 
-Dragons
+### Oozes
 
-Dragons are massive terrible beasts that all right-thinking people are afraid of.
-They are well known for destroying entire villages, decimating large swaths of land, and demanding sacrifices from nearby towns.
-Their love of gold, gems, jewelry, and magic is the stuff of legend.
-Fortunately, dragons are rare.
+```{=typst}
+#render-monsters("/data/monsters/oozes.yaml")
+```
 
-Dragons are often solitary beasts only pairing up for mating.
-They pair bond for life but usually live separately.
-In some rare cases, a mated pair chooses to live together.
-Wyrmlings, or baby dragons live with one parent, leaving after a few years while still quite young.
+### Plants
 
-Dragons get larger with age, only becoming fully grown late in life.
-Dragons have been known to live over a thousand years.
+```{=typst}
+#render-monsters("/data/monsters/plants.yaml")
+```
 
-Most dragons speak one or more languages including draconic and will endeavor to learn the languages of the creatures who live near them.
-Some speaking dragons are also literate and spell-using.
+### Undead
 
-All dragons emanate a fear aura.
-Just the sight or sound of a dragon is enough to bring foreboding.
-Within 240' creatures must make a Wisdom save or become *frightened*.
-Within 60' creatures must make another Wisdom save, becoming *terrified* or *paralyzed* with fear.
-DCs vary with dragon type.
-
-Dragon breath all dragons have dangerous breath weapons.
-The exact nature of the breath weapon depends on dragon type.
-The dragon breath weapon recharges within 6 rounds.
-On each round after a dragon uses its breath until it is recharged, it will recharge its breath on a result of 6+ on a 1d6 adding +1 for each round until it recharges.
-
-Eye Monster
-
-A giant eye, 3' across, with armored eyelids and the lower lid having a toothy maw.
-The upper lid has several tentacles spouting out, each with its own eye.
-This abomination floats in the air with a movement speed of 20' in any direction.
-A 120' cone of anti-magic spreads in the direction the eye is looking, while each of the eye stalks has a magic power.
-
-The eye monster is the result of unusual perturbations of magic and only occurs underground or in buildings with limited sunlight.
-The creature is highly intelligent, insane, paranoid, and thoroughly malevolent.
-
-The eye monster has 4d4 eye stalks.
-Each eyestalk has one magic power chosen by the judge or rolled from the following table:
-
-+-----+------------------------------+-----+---------------------------------------+
-| D20 | Spell-like power             | D20 | Spell-like power                      |
-+=====+==============================+=====+=======================================+
-| 1   | Cone of cold                 | 12  | Disintegration                        |
-+-----+------------------------------+-----+---------------------------------------+
-| 2   | Fireball                     | 13  | Slow                                  |
-+-----+------------------------------+-----+---------------------------------------+
-| 3   | Lightning                    | 14  | Death ray                             |
-+-----+------------------------------+-----+---------------------------------------+
-| 4   | Acid                         | 15  | Magic Missile (5^th^ level)           |
-+-----+------------------------------+-----+---------------------------------------+
-| 5   | Fear                         | 16  | True Seeing                           |
-+-----+------------------------------+-----+---------------------------------------+
-| 6   | Charm                        | 17  | Cloudkill                             |
-+-----+------------------------------+-----+---------------------------------------+
-| 7-9 | Telekinesis (300 lb.)        | 18  | Wall of Fire                          |
-+-----+------------------------------+-----+---------------------------------------+
-| 10  | Petrification                | 19  | Wall of Stone                         |
-+-----+------------------------------+-----+---------------------------------------+
-| 11  | Sleep                        | 20  | Cause wounds (60' range, 5^th^ level) |
-+-----+------------------------------+-----+---------------------------------------+
-|     | Ray of Enfeeblement          |     | Web                                   |
-+-----+------------------------------+-----+---------------------------------------+
-
-No two eyestalks on an eye will have the same power.
-The Eye can only use 3 eye-stalk eyes each round and cannot use an eye power within its anti-magic cone.
-
-
+```{=typst}
+#render-monsters("/data/monsters/undead.yaml")
+```

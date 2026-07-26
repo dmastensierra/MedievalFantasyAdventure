@@ -1,0 +1,239 @@
+# Fey.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Blink Dog
+    size: Medium
+    kind: fey
+    alignment: lawful good
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 13
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 12, dex: 17, con: 12, int: 10, wis: 13, cha: 11 }
+    skills: "Perception +3, Stealth +5"
+    senses: passive Perception 13
+    languages: "Blink Dog, understands Sylvan but can't speak it"
+    traits:
+      - name: Keen Hearing and Smell
+        text: |
+            The dog has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 4 (1d6 + 1) piercing damage.
+      - name: Teleport (Recharge 4--6)
+        text: |
+            The dog magically teleports, along with any equipment it is wearing or carrying, up to 40 feet to an unoccupied space it can see.
+            Before or after teleporting, the dog can make one bite attack.
+            A blink dog takes its name from its ability to blink in and out of existence, a talent it uses to aid its attacks and to avoid harm.
+
+  - name: Dryad
+    size: Medium
+    kind: fey
+    alignment: neutral
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 11 (16 with barkskin)
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 10, dex: 12, con: 11, int: 14, wis: 15, cha: 18 }
+    skills: "Perception +4, Stealth +5"
+    senses: "darkvision 60 ft., passive Perception 14"
+    languages: "Elvish, Sylvan"
+    traits:
+      - name: Innate Spellcasting
+        text: |
+            The dryad's innate spellcasting ability is Charisma (spell save DC 14).
+            The dryad can innately cast the following spells, requiring no material components: At will: druidcraft 3/day each: entangle, goodberry 1/day each: barkskin, pass without trace, shillelagh Magic Resistance.
+            The dryad has advantage on saving throws against spells and other magical effects.
+      - name: Speak with Beasts and Plants
+        text: |
+            The dryad can communicate with beasts and plants as if they shared a language.
+      - name: Tree Stride
+        text: |
+            Once on her turn, the dryad can use 10 feet of her movement to step magically into one living tree within her reach and emerge from a second living tree within 60 feet of the first tree, appearing in an unoccupied space within 5 feet of the second tree.
+            Both trees must be Large or bigger.
+    actions:
+      - name: Club
+        text: |
+            _Melee Weapon Attack:_ +2 to hit (+6 to hit with shillelagh), reach 5 ft., one target. _Hit:_ 2 (1d4) bludgeoning damage, or 8 (1d8 + 4) bludgeoning damage with shillelagh.
+      - name: Fey Charm
+        text: |
+            The dryad targets one humanoid or beast that she can see within 30 feet of her.
+            If the target can see the dryad, it must succeed on a DC 14 Wisdom saving throw or be magically charmed.
+            The charmed creature regards the dryad as a trusted friend to be heeded and protected.
+            Although the target isn't under the dryad's control, it takes the dryad's requests or actions in the most favorable way it can.
+            Each time the dryad or its allies do anything harmful to the target, it can repeat the saving throw, ending the effect on itself on a success.
+            Otherwise, the effect lasts 24 hours or until the dryad dies, is on a different plane of existence from the target, or ends the effect as a bonus action.
+            If a target's saving throw is successful, the target is immune to the dryad's Fey Charm for the next 24 hours.
+            The dryad can have no more than one humanoid and up to three beasts charmed at a time.
+
+  - name: Green Hag
+    size: Medium
+    kind: fey
+    alignment: neutral evil
+    srd-cr: 3  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 17 (natural armor)
+    hp: 6d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 18, dex: 12, con: 16, int: 13, wis: 14, cha: 14 }
+    skills: "Arcana +3, Deception +4, Perception +4, Stealth +3"
+    senses: "darkvision 60 ft., passive Perception 14"
+    languages: "Common, Draconic, Sylvan"
+    traits:
+      - name: Amphibious
+        text: |
+            The hag can breathe air and water.
+      - name: Innate Spellcasting
+        text: |
+            The hag's innate spellcasting ability is Charisma (spell save DC 12).
+            She can innately cast the following spells, requiring no material components: At will: dancing lights, minor illusion, vicious mockery Mimicry.
+            The hag can mimic animal sounds and humanoid voices.
+            A creature that hears the sounds can tell they are imitations with a successful DC 14 Wisdom (Insight) check.
+    actions:
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +6 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) slashing damage.
+      - name: Illusory Appearance
+        text: |
+            The hag covers herself and anything she is wearing or carrying with a magical illusion that makes her look like another creature of her general size and humanoid shape.
+            The illusion ends if the hag takes a bonus action to end it or if she dies.
+            The changes wrought by this effect fail to hold up to physical inspection.
+            For example, the hag could appear to have smooth skin, but someone touching her would feel her rough flesh.
+            Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 20 Intelligence (Investigation) check to discern that the hag is disguised.
+      - name: Invisible Passage
+        text: |
+            The hag magically turns invisible until she attacks or casts a spell, or until her concentration ends (as if concentrating on a spell).
+            While invisible, she leaves no physical evidence of her passage, so she can be tracked only by magic.
+            Any equipment she wears or carries is invisible with her.
+
+  - name: Satyr
+    size: Medium
+    kind: fey
+    alignment: chaotic neutral
+    srd-cr: 1/2  # not printed; kept so hp can be recomputed
+    morale: 1
+    ac: 14 (leather armor)
+    hp: 1d8  # 2 x CR, per README task 3.3
+    speed: 40 ft.
+    abilities: { str: 12, dex: 16, con: 11, int: 12, wis: 10, cha: 14 }
+    skills: "Perception +2, Performance +6, Stealth +5"
+    senses: passive Perception 12
+    languages: "Common, Elvish, Sylvan"
+    traits:
+      - name: Magic Resistance
+        text: |
+            The satyr has advantage on saving throws against spells and other magical effects.
+    actions:
+      - name: Ram
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 6 (2d4 + 1) bludgeoning damage.
+      - name: Shortsword
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.
+      - name: Shortbow
+        text: |
+            _Ranged Weapon Attack:_ +5 to hit, range 80/320 ft., one target. _Hit:_ 6 (1d6 + 3) piercing damage.
+
+  - name: Sea Hag
+    size: Medium
+    kind: fey
+    alignment: chaotic evil
+    srd-cr: 8  # not printed; kept so hp can be recomputed
+    morale: 2
+    ac: 14 (natural armor)
+    hp: 16d8  # 2 x CR, per README task 3.3
+    speed: "30 ft., swim 40 ft."
+    abilities: { str: 16, dex: 13, con: 16, int: 12, wis: 12, cha: 13 }
+    senses: "darkvision 60 ft., passive Perception 11"
+    languages: "Aquan, Common, Giant"
+    traits:
+      - name: Amphibious
+        text: |
+            The hag can breathe air and water.
+      - name: Horrific Appearance
+        text: |
+            Any humanoid that starts its turn within 30 feet of the hag and can see the hag's true form must make a DC 11 Wisdom saving throw.
+            On a failed save, the creature is frightened for 1 minute.
+            A creature can repeat the saving throw at the end of each of its turns, with disadvantage if the hag is within line of sight, ending the effect on itself on a success.
+            If a creature's saving throw is successful or the effect ends for it, the creature is immune to the hag's Horrific Appearance for the next 24 hours.
+            Unless the target is surprised or the revelation of the hag's true form is sudden, the target can avert its eyes and avoid making the initial saving throw.
+            Until the start of its next turn, a creature that averts its eyes has disadvantage on attack rolls against the hag.
+    actions:
+      - name: Claws
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 10 (2d6 + 3) slashing damage.
+      - name: Death Glare
+        text: |
+            The hag targets one frightened creature she can see within 30 feet of her.
+            If the target can see the hag, it must succeed on a DC 11 Wisdom saving throw against this magic or drop to 0 hit points.
+      - name: Illusory Appearance
+        text: |
+            The hag covers herself and anything she is wearing or carrying with a magical illusion that makes her look like an ugly creature of her general size and humanoid shape.
+            The effect ends if the hag takes a bonus action to end it or if she dies.
+            The changes wrought by this effect fail to hold up to physical inspection.
+            For example, the hag could appear to have no claws, but someone touching her hand might feel the claws.
+            Otherwise, a creature must take an action to visually inspect the illusion and succeed on a DC 16 Intelligence (Investigation) check to discern that the hag is disguised.
+            Half-Dragon Template A beast, humanoid, giant, or monstrosity can become a half-dragon.
+            It keeps its statistics, except as follows.
+      - name: Challenge
+        text: |
+            To avoid recalculating the creature's challenge rating, apply the template only to a creature that meets the optional prerequisite in the Breath Weapon table below.
+            Otherwise, recalculate the rating after you apply the template.
+      - name: Senses
+        text: |
+            The half-dragon gains blindsight with a radius of 10 feet and darkvision with a radius of 60 feet.
+      - name: Resistances
+        text: |
+            The half-dragon gains resistance to a type of damage based on its color.
+            Color Black or copper Blue or bronze Damage Resistance Acid Lightning Brass, gold, or red Fire Green Poison Silver or white Cold Languages.
+            The half-dragon speaks Draconic in addition to any other languages it knows.
+            New Action: Breath Weapon.
+            The half-dragon has the breath weapon of its dragon half.
+            The half- dragon's size determines how this action functions.
+            Size Large or smaller Huge Gargantuan Breath Weapon As a wyrmling As a young dragon As an adult dragon Optional Prerequisite Challenge 2 or higher Challenge 7 or higher Challenge 8 or higher
+
+  - name: Sprite
+    size: Tiny
+    kind: fey
+    alignment: neutral good
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: 0
+    ac: 15 (leather armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "10 ft., fly 40 ft."
+    abilities: { str: 3, dex: 18, con: 10, int: 14, wis: 13, cha: 11 }
+    skills: "Perception +3, Stealth +8"
+    senses: passive Perception 13
+    languages: "Common, Elvish, Sylvan"
+    actions:
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +2 to hit, reach 5 ft., one target. _Hit:_ 1 slashing damage.
+      - name: Shortbow
+        text: |
+            _Ranged Weapon Attack:_ +6 to hit, range 40/160 ft., one target. _Hit:_ 1 piercing damage, and the target must succeed on a DC 10 Constitution saving throw or become poisoned for 1 minute.
+            If its saving throw result is 5 or lower, the poisoned target falls unconscious for the same duration, or until it takes damage or another creature takes an action to shake it awake.
+      - name: Heart Sight
+        text: |
+            The sprite touches a creature and magically knows the creature's current emotional state.
+            If the target fails a DC 10 Charisma saving throw, the sprite also knows the creature's alignment.
+            Celestials, fiends, and undead automatically fail the saving throw.
+      - name: Invisibility
+        text: |
+            The sprite magically turns invisible until it attacks or casts a spell, or until its concentration ends (as if concentrating on a spell).
+            Any equipment the sprite wears or carries is invisible with it.

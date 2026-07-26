@@ -1,0 +1,348 @@
+# Constructs.
+#
+# Migrated from the SRD by Rules/tools/srd_monsters.py. Hand-edit freely:
+# the tool never touches an entry that already exists, and never re-adds one
+# listed in Rules/data/srd-migrated.txt.
+#
+# MFA transforms, per README task 3:
+#   - hit points are Xd8, X being twice the SRD challenge rating (3.3)
+#   - there is no Challenge line; `srd-cr` is kept but not printed (3.4)
+#   - ability modifiers are looked up from ability-modifiers.yaml at render
+#     time rather than stored, so they follow MFA's progression (3.2)
+#   - `morale` is a seed value awaiting review (3.5, 3.6). `never` means the
+#     creature does not check morale at all.
+
+monsters:
+  - name: Animated Armor
+    size: Medium
+    kind: construct
+    alignment: unaligned
+    srd-cr: 1  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 18 (natural armor)
+    hp: 2d8  # 2 x CR, per README task 3.3
+    speed: 25 ft.
+    abilities: { str: 14, dex: 11, con: 13, int: 1, wis: 3, cha: 1 }
+    damage-immunities: "poison, psychic"
+    condition-immunities: "blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 6"
+    languages: "---"
+    traits:
+      - name: Antimagic Susceptibility
+        text: |
+            The armor is incapacitated while in the area of an antimagic field.
+            If targeted by dispel magic, the armor must succeed on a Constitution saving throw against the caster's spell save DC or fall unconscious for 1 minute.
+      - name: False Appearance
+        text: |
+            While the armor remains motionless, it is indistinguishable from a normal suit of armor.
+    actions:
+      - name: Multiattack
+        text: |
+            The armor makes two melee attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 5 (1d6 + 2) bludgeoning damage.
+
+  - name: Clay Golem
+    size: Large
+    kind: construct
+    alignment: unaligned
+    srd-cr: 9  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 14 (natural armor)
+    hp: 18d8  # 2 x CR, per README task 3.3
+    speed: 20 ft.
+    abilities: { str: 20, dex: 9, con: 18, int: 3, wis: 8, cha: 1 }
+    damage-immunities: "acid, poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+    condition-immunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned"
+    senses: "darkvision 60 ft., passive Perception 9"
+    languages: understands the languages of its creator but can't speak
+    traits:
+      - name: Acid Absorption
+        text: |
+            Whenever the golem is subjected to acid damage, it takes no damage and instead regains a number of hit points equal to the acid damage dealt.
+      - name: Berserk
+        text: |
+            Whenever the golem starts its turn with 60 hit points or fewer, roll a d6.
+            On a 6, the golem goes berserk.
+            On each of its turns while berserk, the golem attacks the nearest creature it can see.
+            If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself.
+            Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points.
+      - name: Immutable Form
+        text: |
+            The golem is immune to any spell or effect that would alter its form.
+      - name: Magic Resistance
+        text: |
+            The golem has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The golem's weapon attacks are magical.
+    actions:
+      - name: Multiattack
+        text: |
+            The golem makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +8 to hit, reach 5 ft., one target. _Hit:_ 16 (2d10 + 5) bludgeoning damage.
+            If the target is a creature, it must succeed on a DC 15 Constitution saving throw or have its hit point maximum reduced by an amount equal to the damage taken.
+            The target dies if this attack reduces its hit point maximum to 0. The reduction lasts until removed by the greater restoration spell or other magic.
+      - name: Haste (Recharge 5--6)
+        text: |
+            Until the end of its next turn, the golem magically gains a +2 bonus to its AC, has advantage on Dexterity saving throws, and can use its slam attack as a bonus action.
+
+  - name: Flesh Golem
+    size: Medium
+    kind: construct
+    alignment: neutral
+    srd-cr: 5  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 9
+    hp: 10d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 19, dex: 9, con: 18, int: 6, wis: 10, cha: 5 }
+    damage-immunities: "lightning, poison; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+    condition-immunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned"
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: understands the languages of its creator but can't speak
+    traits:
+      - name: Berserk
+        text: |
+            Whenever the golem starts its turn with 40 hit points or fewer, roll a d6.
+            On a 6, the golem goes berserk.
+            On each of its turns while berserk, the golem attacks the nearest creature it can see.
+            If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself.
+            Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points.
+            The golem's creator, if within 60 feet of the berserk golem, can try to calm it by speaking firmly and persuasively.
+            The golem must be able to hear its creator, who must take an action to make a DC 15 Charisma (Persuasion) check.
+            If the check succeeds, the golem ceases being berserk.
+            If it takes damage while still at 40 hit points or fewer, the golem might go berserk again.
+      - name: Aversion of Fire
+        text: |
+            If the golem takes fire damage, it has disadvantage on attack rolls and ability checks until the end of its next turn.
+      - name: Immutable Form
+        text: |
+            The golem is immune to any spell or effect that would alter its form.
+      - name: Lightning Absorption
+        text: |
+            Whenever the golem is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt.
+      - name: Magic Resistance
+        text: |
+            The golem has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The golem's weapon attacks are magical.
+    actions:
+      - name: Multiattack
+        text: |
+            The golem makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 13 (2d8 + 4) bludgeoning damage.
+
+  - name: Flying Sword
+    size: Small
+    kind: construct
+    alignment: unaligned
+    srd-cr: 1/4  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 17 (natural armor)
+    hp: 1d6  # 2 x CR, per README task 3.3
+    speed: "0 ft., fly 50 ft. (hover)"
+    abilities: { str: 12, dex: 15, con: 11, int: 1, wis: 5, cha: 1 }
+    saves: Dex +4
+    damage-immunities: "poison, psychic"
+    condition-immunities: "blinded, charmed, deafened, frightened, paralyzed, petrified, poisoned"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 7"
+    languages: "---"
+    traits:
+      - name: Antimagic Susceptibility
+        text: |
+            The sword is incapacitated while in the area of an antimagic field.
+            If targeted by dispel magic, the sword must succeed on a Constitution saving throw against the caster's spell save DC or fall unconscious for 1 minute.
+      - name: False Appearance
+        text: |
+            While the sword remains motionless and isn't flying, it is indistinguishable from a normal sword.
+    actions:
+      - name: Longsword
+        text: |
+            _Melee Weapon Attack:_ +3 to hit, reach 5 ft., one target. _Hit:_ 5 (1d8 + 1) slashing damage.
+
+  - name: Homunculus
+    size: Tiny
+    kind: construct
+    alignment: neutral
+    srd-cr: 0  # not printed; kept so hp can be recomputed
+    morale: -1
+    ac: 13 (natural armor)
+    hp: 1d4  # 2 x CR, per README task 3.3
+    speed: "20 ft., fly 40 ft."
+    abilities: { str: 4, dex: 15, con: 11, int: 10, wis: 10, cha: 7 }
+    damage-immunities: poison
+    condition-immunities: "charmed, poisoned"
+    senses: "darkvision 60 ft., passive Perception 10"
+    languages: understands the languages of its creator but can't speak
+    traits:
+      - name: Telepathic Bond
+        text: |
+            While the homunculus is on the same plane of existence as its master, it can magically convey what it senses to its master, and the two can communicate telepathically.
+    actions:
+      - name: Bite
+        text: |
+            _Melee Weapon Attack:_ +4 to hit, reach 5 ft., one creature. _Hit:_ 1 piercing damage, and the target must succeed on a DC 10 Constitution saving throw or be poisoned for 1 minute.
+            If the saving throw fails by 5 or more, the target is instead poisoned for 5 (1d10) minutes and unconscious while poisoned in this way.
+
+  - name: Iron Golem
+    size: Large
+    kind: construct
+    alignment: unaligned
+    srd-cr: 16  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 20 (natural armor)
+    hp: 32d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 24, dex: 9, con: 20, int: 3, wis: 11, cha: 1 }
+    damage-immunities: "fire, poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+    condition-immunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned"
+    senses: "darkvision 120 ft., passive Perception 10"
+    languages: understands the languages of its creator but can't speak
+    traits:
+      - name: Fire Absorption
+        text: |
+            Whenever the golem is subjected to fire damage, it takes no damage and instead regains a number of hit points equal to the fire damage dealt.
+      - name: Immutable Form
+        text: |
+            The golem is immune to any spell or effect that would alter its form.
+      - name: Magic Resistance
+        text: |
+            The golem has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The golem's weapon attacks are magical.
+    actions:
+      - name: Multiattack
+        text: |
+            The golem makes two melee attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 5 ft., one target. _Hit:_ 20 (3d8 + 7) bludgeoning damage.
+      - name: Sword
+        text: |
+            _Melee Weapon Attack:_ +13 to hit, reach 10 ft., one target. _Hit:_ 23 (3d10 + 7) slashing damage.
+      - name: Poison Breath (Recharge 6)
+        text: |
+            The golem exhales poisonous gas in a 15-foot cone.
+            Each creature in that area must make a DC 19 Constitution saving throw, taking 45 (10d8) poison damage on a failed save, or half as much damage on a successful one.
+
+  - name: Rug of Smothering
+    size: Large
+    kind: construct
+    alignment: unaligned
+    srd-cr: 2  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 12
+    hp: 4d8  # 2 x CR, per README task 3.3
+    speed: 10 ft.
+    abilities: { str: 17, dex: 14, con: 10, int: 1, wis: 3, cha: 1 }
+    damage-immunities: "poison, psychic"
+    condition-immunities: "blinded, charmed, deafened, frightened, paralyzed, petrified, poisoned"
+    senses: "blindsight 60 ft. (blind beyond this radius), passive Perception 6"
+    languages: "---"
+    traits:
+      - name: Antimagic Susceptibility
+        text: |
+            The rug is incapacitated while in the area of an antimagic field.
+            If targeted by dispel magic, the rug must succeed on a Constitution saving throw against the caster's spell save DC or fall unconscious for 1 minute.
+      - name: Damage Transfer
+        text: |
+            While it is grappling a creature, the rug takes only half the damage dealt to it, and the creature grappled by the rug takes the other half.
+      - name: False Appearance
+        text: |
+            While the rug remains motionless, it is indistinguishable from a normal rug.
+    actions:
+      - name: Smother
+        text: |
+            _Melee Weapon Attack:_ +5 to hit, reach 5 ft., one Medium or smaller creature. _Hit:_ The creature is grappled (escape DC 13).
+            Until this grapple ends, the target is restrained, blinded, and at risk of suffocating, and the rug can't smother another target.
+            In addition, at the start of each of the target's turns, the target takes 10 (2d6 + 3) bludgeoning damage.
+
+  - name: Shield Guardian
+    size: Large
+    kind: construct
+    alignment: unaligned
+    srd-cr: 7  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 17 (natural armor)
+    hp: 14d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 18, dex: 8, con: 18, int: 7, wis: 10, cha: 3 }
+    damage-immunities: poison
+    condition-immunities: "charmed, exhaustion, frightened, paralyzed, poisoned"
+    senses: "blindsight 10 ft., darkvision 60 ft., passive Perception 10"
+    languages: understands commands given in any language but can't speak
+    traits:
+      - name: Bound
+        text: |
+            The shield guardian is magically bound to an amulet.
+            As long as the guardian and its amulet are on the same plane of existence, the amulet's wearer can telepathically call the guardian to travel to it, and the guardian knows the distance and direction to the amulet.
+            If the guardian is within 60 feet of the amulet's wearer, half of any damage the wearer takes (rounded up) is transferred to the guardian.
+      - name: Regeneration
+        text: |
+            The shield guardian regains 10 hit points at the start of its turn if it has at least 1 hit point.
+      - name: Spell Storing
+        text: |
+            A spellcaster who wears the shield guardian's amulet can cause the guardian to store one spell of 4th level or lower.
+            To do so, the wearer must cast the spell on the guardian.
+            The spell has no effect but is stored within the guardian.
+            When commanded to do so by the wearer or when a situation arises that was predefined by the spellcaster, the guardian casts the stored spell with any parameters set by the original caster, requiring no components.
+            When the spell is cast or a new spell is stored, any previously stored spell is lost.
+    actions:
+      - name: Multiattack
+        text: |
+            The guardian makes two fist attacks.
+      - name: Fist
+        text: |
+            _Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 11 (2d6 + 4) bludgeoning damage.
+    reactions:
+      - name: Shield
+        text: |
+            When a creature makes an attack against the wearer of the guardian's amulet, the guardian grants a +2 bonus to the wearer's AC if the guardian is within 5 feet of the wearer.
+
+  - name: Stone Golem
+    size: Large
+    kind: construct
+    alignment: unaligned
+    srd-cr: 10  # not printed; kept so hp can be recomputed
+    morale: never
+    ac: 17 (natural armor)
+    hp: 20d8  # 2 x CR, per README task 3.3
+    speed: 30 ft.
+    abilities: { str: 22, dex: 9, con: 20, int: 3, wis: 11, cha: 1 }
+    damage-immunities: "poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+    condition-immunities: "charmed, exhaustion, frightened, paralyzed, petrified, poisoned"
+    senses: "darkvision 120 ft., passive Perception 10"
+    languages: understands the languages of its creator but can't speak
+    traits:
+      - name: Immutable Form
+        text: |
+            The golem is immune to any spell or effect that would alter its form.
+      - name: Magic Resistance
+        text: |
+            The golem has advantage on saving throws against spells and other magical effects.
+      - name: Magic Weapons
+        text: |
+            The golem's weapon attacks are magical.
+    actions:
+      - name: Multiattack
+        text: |
+            The golem makes two slam attacks.
+      - name: Slam
+        text: |
+            _Melee Weapon Attack:_ +10 to hit, reach 5 ft., one target. _Hit:_ 19 (3d8 + 6) bludgeoning damage.
+      - name: Slow (Recharge 5--6)
+        text: |
+            The golem targets one or more creatures it can see within 10 feet of it.
+            Each target must make a DC 17 Wisdom saving throw against this magic.
+            On a failed save, a target can't use reactions, its speed is halved, and it can't make more than one attack on its turn.
+            In addition, the target can take either an action or a bonus action on its turn, not both.
+            These effects last for 1 minute.
+            A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.

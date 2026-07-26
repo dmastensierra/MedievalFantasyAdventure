@@ -15,12 +15,16 @@ template/*.typ  layout ---------------------------------------------'
 ```powershell
 python tools/srd_index.py             # index every spell in the SRD PDF
 python tools/srd_index.py --reactions # the ones that need rewriting by hand
-python tools/srd_migrate.py           # show what a migration would add
+python tools/srd_migrate.py           # show what a spell migration would add
 python tools/srd_migrate.py --write   # add missing spells to data/spells/
+python tools/srd_monsters.py          # same, for monsters
+python tools/srd_monsters.py --write
 ```
 
-`srd_migrate.py` only ever *adds* spells it cannot find by name, so it is
-safe to re-run and never overwrites hand-written wording.
+Both tools only ever *add* entries, so they are safe to re-run and never
+overwrite hand-written wording. They also skip anything listed in
+`data/srd-migrated.txt`, which is what makes a deliberate deletion stick
+rather than reappearing on the next run.
 
 ```powershell
 ./build.ps1              # build/MFA.pdf
@@ -97,7 +101,7 @@ A chapter pulls in data with a raw Typst block:
 
 ````markdown
 ```{=typst}
-#render-spells("/data/spells/tier-1-divine.yaml")
+#render-spells("/data/spells/cantrips.yaml")
 ```
 ````
 
