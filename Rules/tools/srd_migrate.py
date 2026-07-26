@@ -31,105 +31,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import srd  # noqa: E402
-from semantic_linebreaks import split_sentences  # noqa: E402
+from yamlgen import block, quote, read_entries, read_ledger, update_ledger  # noqa: E402
 
 DATA = srd.RULES / "data" / "spells"
-
-# Characters Typst reads as markup. Spell text is eval'd as markup so that
-# *bold* and _italic_ work, which means these have to be escaped.
-TYPST_SPECIAL = str.maketrans({c: "\\" + c for c in "#$@\\`<>"})
-
-ENTRY_START = re.compile(r"^  - name: (.+?)\s*$")
-
-# A short Title Case phrase ending in a period, standing as its own
-# sentence: the SRD sets these bold and the PDF text drops the emphasis.
-RUN_IN_LABEL = re.compile(r"[A-Z][A-Za-z'-]*(?: [A-Za-z'-]+){0,3}\.")
 
 
 def tier_file(level: int) -> Path:
     return DATA / ("cantrips.yaml" if level == 0 else f"tier-{level}.yaml")
-
-
-def read_entries(path: Path) -> tuple[str, dict[str, str]]:
-    """Split an existing file into its header comment and per-spell blocks,
-    keeping the text of each block exactly as written."""
-    if not path.exists():
-        return "", {}
-    lines = path.read_text(encoding="utf-8").splitlines()
-    try:
-        first = next(i for i, l in enumerate(lines) if ENTRY_START.match(l))
-    except StopIteration:
-        return "\n".join(lines).rstrip() + "\n", {}
-
-    # Drop the "spells:" key from the header — it is re-emitted below.
-    head = lines[:first]
-    while head and head[-1].strip() in ("", "spells:"):
-        head.pop()
-    header = "\n".join(head).rstrip()
-    entries: dict[str, str] = {}
-    name, buffer = None, []
-    for line in lines[first:]:
-        m = ENTRY_START.match(line)
-        if m:
-            if name:
-                entries[name] = "\n".join(buffer).rstrip()
-            name, buffer = m.group(1), [line]
-        else:
-            buffer.append(line)
-    if name:
-        entries[name] = "\n".join(buffer).rstrip()
-    return header, entries
-
-
-def quote(value: str) -> str:
-    """Quote a YAML scalar only where it needs it."""
-    if value == "" or value.lower() in {
-        "y", "n", "yes", "no", "true", "false", "on", "off", "null", "none", "~",
-    }:
-        return f'"{value}"'
-    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .+/()'-]*", value) and ":" not in value:
-        return value
-    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-
-def markup(text: str) -> str:
-    return text.translate(TYPST_SPECIAL)
-
-
-def block(paragraphs: list[str], indent: str = "      ") -> list[str]:
-    """Render paragraphs as a YAML literal block.
-
-    Sentences go on their own lines: Typst treats a single newline as a
-    space, so the rendered paragraph is unaffected, but editing one sentence
-    then shows up as a one-line diff. Bullets stay on one line each, since a
-    wrapped continuation line would end the list item.
-    """
-    out: list[str] = []
-    previous_was_list = False
-    for n, para in enumerate(paragraphs):
-        is_list = "•" in para
-        # A blank line between two bullet paragraphs would end the list and
-        # start a new one, so consecutive lists run together.
-        if n and not (is_list and previous_was_list):
-            out.append("")
-        previous_was_list = is_list
-        if is_list:
-            lead, *items = para.split("•")
-            if lead.strip():
-                out.extend(indent + s for s in split_sentences(markup(lead.strip())))
-                out.append("")
-            out.extend(f"{indent}- {markup(i.strip())}" for i in items if i.strip())
-        else:
-            sentences = split_sentences(markup(para))
-            # The SRD opens many paragraphs with a bold run-in label —
-            # "Aquatic Adaptation.", "False Aura." — which the PDF text loses
-            # entirely. Restore the emphasis and keep the label attached to
-            # the sentence that follows it.
-            if len(sentences) > 1 and RUN_IN_LABEL.fullmatch(sentences[0]):
-                label = sentences.pop(0)
-                sentences[0] = f"*{label}* {sentences[0]}"
-            out.extend(indent + s for s in sentences)
-    return out
 
 
 def render(spell: dict, lists: list[str]) -> str:
@@ -199,6 +107,10 @@ def main(argv: list[str]) -> int:
             print("   ", u, file=sys.stderr)
         return 1
 
+    # Anything the tool has written before is skipped even if it is no
+    # longer in the data files: a deleted spell was a decision.
+    migrated = read_ledger("spell")
+
     added: dict[int, list[str]] = {}
     kept = 0
     orphans: list[str] = []
@@ -213,7 +125,7 @@ def main(argv: list[str]) -> int:
         for spell in (s for s in spells if s["level"] == level):
             if "reaction" in spell["casting_time"]:
                 reactions.append(spell["name"])
-            if spell["name"] in existing:
+            if spell["name"] in existing or spell["name"] in migrated:
                 continue
             lists = sorted(k for k in resolved if spell["name"] in resolved[k])
             if not lists:
@@ -228,6 +140,9 @@ def main(argv: list[str]) -> int:
         if write:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
+
+    if write:
+        update_ledger("spell", {s["name"] for s in spells})
 
     total = sum(len(v) for v in added.values())
     print(f"{'wrote' if write else 'would add'} {total} spells; kept {kept} existing")

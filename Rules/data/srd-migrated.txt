@@ -1,0 +1,638 @@
+# Every SRD entry the migration tools have written, as "kind: name".
+#
+# Written by Rules/tools/srd_migrate.py and srd_monsters.py. They skip
+# anything listed here even if it is no longer in the data files, so an
+# entry you delete on purpose stays deleted.
+#
+# To pull something back from the SRD, delete its line and re-run the tool.
+
+monster: Aboleth
+monster: Acolyte
+monster: Adult Black Dragon
+monster: Adult Blue Dragon
+monster: Adult Brass Dragon
+monster: Adult Bronze Dragon
+monster: Adult Copper Dragon
+monster: Adult Gold Dragon
+monster: Adult Green Dragon
+monster: Adult Red Dragon
+monster: Adult Silver Dragon
+monster: Adult White Dragon
+monster: Air Elemental
+monster: Ancient Black Dragon
+monster: Ancient Blue Dragon
+monster: Ancient Brass Dragon
+monster: Ancient Bronze Dragon
+monster: Ancient Copper Dragon
+monster: Ancient Gold Dragon
+monster: Ancient Green Dragon
+monster: Ancient Red Dragon
+monster: Ancient Silver Dragon
+monster: Ancient White Dragon
+monster: Androsphinx
+monster: Animated Armor
+monster: Ankheg
+monster: Ape
+monster: Archmage
+monster: Assassin
+monster: Awakened Shrub
+monster: Awakened Tree
+monster: Axe Beak
+monster: Azer
+monster: Baboon
+monster: Badger
+monster: Balor
+monster: Bandit
+monster: Bandit Captain
+monster: Barbed Devil
+monster: Basilisk
+monster: Bat
+monster: Bearded Devil
+monster: Behir
+monster: Berserker
+monster: Black Bear
+monster: Black Dragon Wyrmling
+monster: Black Pudding
+monster: Blink Dog
+monster: Blood Hawk
+monster: Blue Dragon Wyrmling
+monster: Boar
+monster: Bone Devil
+monster: Brass Dragon Wyrmling
+monster: Bronze Dragon Wyrmling
+monster: Brown Bear
+monster: Bugbear
+monster: Bulette
+monster: Camel
+monster: Cat
+monster: Centaur
+monster: Chain Devil
+monster: Chimera
+monster: Chuul
+monster: Clay Golem
+monster: Cloaker
+monster: Cloud Giant
+monster: Cockatrice
+monster: Commoner
+monster: Constrictor Snake
+monster: Copper Dragon Wyrmling
+monster: Couatl
+monster: Crab
+monster: Crocodile
+monster: Cult Fanatic
+monster: Cultist
+monster: Darkmantle
+monster: Death Dog
+monster: Deer
+monster: Deva
+monster: Dire Wolf
+monster: Djinni
+monster: Doppelganger
+monster: Draft Horse
+monster: Dragon Turtle
+monster: Dretch
+monster: Drider
+monster: Drow
+monster: Druid
+monster: Dryad
+monster: Duergar
+monster: Dust Mephit
+monster: Eagle
+monster: Earth Elemental
+monster: Efreeti
+monster: Elephant
+monster: Elk
+monster: Erinyes
+monster: Ettercap
+monster: Ettin
+monster: Fire Elemental
+monster: Fire Giant
+monster: Flesh Golem
+monster: Flying Snake
+monster: Flying Sword
+monster: Frog
+monster: Frost Giant
+monster: Gargoyle
+monster: Gelatinous Cube
+monster: Ghast
+monster: Ghost
+monster: Ghoul
+monster: Giant Ape
+monster: Giant Badger
+monster: Giant Bat
+monster: Giant Boar
+monster: Giant Centipede
+monster: Giant Constrictor Snake
+monster: Giant Crab
+monster: Giant Crocodile
+monster: Giant Eagle
+monster: Giant Elk
+monster: Giant Fire Beetle
+monster: Giant Frog
+monster: Giant Goat
+monster: Giant Hyena
+monster: Giant Lizard
+monster: Giant Octopus
+monster: Giant Owl
+monster: Giant Poisonous Snake
+monster: Giant Rat
+monster: Giant Scorpion
+monster: Giant Sea Horse
+monster: Giant Shark
+monster: Giant Spider
+monster: Giant Toad
+monster: Giant Vulture
+monster: Giant Wasp
+monster: Giant Weasel
+monster: Giant Wolf Spider
+monster: Gibbering Mouther
+monster: Glabrezu
+monster: Gladiator
+monster: Gnoll
+monster: Gnome, Deep (Svirfneblin)
+monster: Goat
+monster: Goblin
+monster: Gold Dragon Wyrmling
+monster: Gorgon
+monster: Gray Ooze
+monster: Green Dragon Wyrmling
+monster: Green Hag
+monster: Grick
+monster: Griffon
+monster: Grimlock
+monster: Guard
+monster: Guardian Naga
+monster: Gynosphinx
+monster: Half-Red Dragon Veteran
+monster: Harpy
+monster: Hawk
+monster: Hell Hound
+monster: Hezrou
+monster: Hill Giant
+monster: Hippogriff
+monster: Hobgoblin
+monster: Homunculus
+monster: Horned Devil
+monster: Hunter Shark
+monster: Hydra
+monster: Hyena
+monster: Ice Devil
+monster: Ice Mephit
+monster: Imp
+monster: Invisible Stalker
+monster: Iron Golem
+monster: Jackal
+monster: Killer Whale
+monster: Knight
+monster: Kobold
+monster: Kraken
+monster: Lamia
+monster: Lemure
+monster: Lich
+monster: Lion
+monster: Lizard
+monster: Lizardfolk
+monster: Mage
+monster: Magma Mephit
+monster: Magmin
+monster: Mammoth
+monster: Manticore
+monster: Marilith
+monster: Mastiff
+monster: Medusa
+monster: Merfolk
+monster: Merrow
+monster: Mimic
+monster: Minotaur
+monster: Minotaur Skeleton
+monster: Mule
+monster: Mummy
+monster: Mummy Lord
+monster: Nalfeshnee
+monster: Night Hag
+monster: Nightmare
+monster: Noble
+monster: Ochre Jelly
+monster: Octopus
+monster: Ogre
+monster: Ogre Zombie
+monster: Oni
+monster: Orc
+monster: Otyugh
+monster: Owl
+monster: Owlbear
+monster: Panther
+monster: Pegasus
+monster: Phase Spider
+monster: Pit Fiend
+monster: Planetar
+monster: Plesiosaurus
+monster: Poisonous Snake
+monster: Polar Bear
+monster: Pony
+monster: Priest
+monster: Pseudodragon
+monster: Purple Worm
+monster: Quasit
+monster: Quipper
+monster: Rakshasa
+monster: Rat
+monster: Raven
+monster: Red Dragon Wyrmling
+monster: Reef Shark
+monster: Remorhaz
+monster: Rhinoceros
+monster: Riding Horse
+monster: Roc
+monster: Roper
+monster: Rug of Smothering
+monster: Rust Monster
+monster: Saber-Toothed Tiger
+monster: Sahuagin
+monster: Salamander
+monster: Satyr
+monster: Scorpion
+monster: Scout
+monster: Sea Hag
+monster: Sea Horse
+monster: Shadow
+monster: Shambling Mound
+monster: Shield Guardian
+monster: Shrieker
+monster: Silver Dragon Wyrmling
+monster: Skeleton
+monster: Solar
+monster: Specter
+monster: Spider
+monster: Spirit Naga
+monster: Sprite
+monster: Spy
+monster: Steam Mephit
+monster: Stirge
+monster: Stone Giant
+monster: Stone Golem
+monster: Storm Giant
+monster: Succubus/Incubus
+monster: Tarrasque
+monster: Thug
+monster: Tiger
+monster: Treant
+monster: Tribal Warrior
+monster: Triceratops
+monster: Troll
+monster: Tyrannosaurus Rex
+monster: Unicorn
+monster: Vampire
+monster: Vampire Spawn
+monster: Veteran
+monster: Violet Fungus
+monster: Vrock
+monster: Vulture
+monster: Warhorse
+monster: Warhorse Skeleton
+monster: Water Elemental
+monster: Weasel
+monster: Werebear
+monster: Wereboar
+monster: Wererat
+monster: Weretiger
+monster: Werewolf
+monster: White Dragon Wyrmling
+monster: Wight
+monster: Will-o'-Wisp
+monster: Winter Wolf
+monster: Wolf
+monster: Worg
+monster: Wraith
+monster: Wyvern
+monster: Xorn
+monster: Young Black Dragon
+monster: Young Blue Dragon
+monster: Young Brass Dragon
+monster: Young Bronze Dragon
+monster: Young Copper Dragon
+monster: Young Gold Dragon
+monster: Young Green Dragon
+monster: Young Red Dragon
+monster: Young Silver Dragon
+monster: Young White Dragon
+monster: Zombie
+spell: Acid Arrow
+spell: Acid Splash
+spell: Aid
+spell: Alarm
+spell: Alter Self
+spell: Animal Friendship
+spell: Animal Messenger
+spell: Animal Shapes
+spell: Animate Dead
+spell: Animate Objects
+spell: Antilife Shell
+spell: Antimagic Field
+spell: Antipathy/Sympathy
+spell: Arcane Eye
+spell: Arcane Hand
+spell: Arcane Lock
+spell: Arcane Sword
+spell: Arcanist's Magic Aura
+spell: Astral Projection
+spell: Augury
+spell: Awaken
+spell: Bane
+spell: Banishment
+spell: Barkskin
+spell: Beacon of Hope
+spell: Bestow Curse
+spell: Black Tentacles
+spell: Blade Barrier
+spell: Bless
+spell: Blight
+spell: Blindness/Deafness
+spell: Blink
+spell: Blur
+spell: Branding Smite
+spell: Burning Hands
+spell: Call Lightning
+spell: Calm Emotions
+spell: Chain Lightning
+spell: Charm Person
+spell: Chill Touch
+spell: Circle of Death
+spell: Clairvoyance
+spell: Clone
+spell: Cloudkill
+spell: Color Spray
+spell: Command
+spell: Commune
+spell: Commune with Nature
+spell: Comprehend Languages
+spell: Compulsion
+spell: Cone of Cold
+spell: Confusion
+spell: Conjure Animals
+spell: Conjure Celestial
+spell: Conjure Elemental
+spell: Conjure Fey
+spell: Conjure Minor Elementals
+spell: Conjure Woodland Beings
+spell: Contact Other Plane
+spell: Contagion
+spell: Contingency
+spell: Continual Flame
+spell: Control Water
+spell: Control Weather
+spell: Counterspell
+spell: Create Food and Water
+spell: Create Undead
+spell: Create or Destroy Water
+spell: Creation
+spell: Cure Wounds
+spell: Dancing Lights
+spell: Darkness
+spell: Darkvision
+spell: Daylight
+spell: Death Ward
+spell: Delayed Blast Fireball
+spell: Demiplane
+spell: Detect Evil and Good
+spell: Detect Magic
+spell: Detect Poison and Disease
+spell: Detect Thoughts
+spell: Dimension Door
+spell: Disguise Self
+spell: Disintegrate
+spell: Dispel Evil and Good
+spell: Dispel Magic
+spell: Divination
+spell: Divine Favor
+spell: Divine Word
+spell: Dominate Beast
+spell: Dominate Monster
+spell: Dominate Person
+spell: Dream
+spell: Druidcraft
+spell: Earthquake
+spell: Eldritch Blast
+spell: Enhance Ability
+spell: Enlarge/Reduce
+spell: Entangle
+spell: Enthrall
+spell: Etherealness
+spell: Expeditious Retreat
+spell: Eyebite
+spell: Fabricate
+spell: Faerie Fire
+spell: Faithful Hound
+spell: False Life
+spell: Fear
+spell: Feather Fall
+spell: Feeblemind
+spell: Find Familiar
+spell: Find Steed
+spell: Find Traps
+spell: Find the Path
+spell: Finger of Death
+spell: Fire Bolt
+spell: Fire Shield
+spell: Fire Storm
+spell: Fireball
+spell: Flame Blade
+spell: Flame Strike
+spell: Flaming Sphere
+spell: Flesh to Stone
+spell: Floating Disk
+spell: Fly
+spell: Fog Cloud
+spell: Forbiddance
+spell: Forcecage
+spell: Foresight
+spell: Freedom of Movement
+spell: Freezing Sphere
+spell: Gaseous Form
+spell: Gate
+spell: Geas
+spell: Gentle Repose
+spell: Giant Insect
+spell: Glibness
+spell: Globe of Invulnerability
+spell: Glyph of Warding
+spell: Goodberry
+spell: Grease
+spell: Greater Invisibility
+spell: Greater Restoration
+spell: Guardian of Faith
+spell: Guards and Wards
+spell: Guidance
+spell: Guiding Bolt
+spell: Gust of Wind
+spell: Hallow
+spell: Hallucinatory Terrain
+spell: Harm
+spell: Haste
+spell: Heal
+spell: Healing Word
+spell: Heat Metal
+spell: Hellish Rebuke
+spell: Heroes' Feast
+spell: Heroism
+spell: Hideous Laughter
+spell: Hold Monster
+spell: Hold Person
+spell: Holy Aura
+spell: Hunter's Mark
+spell: Hypnotic Pattern
+spell: Ice Storm
+spell: Identify
+spell: Illusory Script
+spell: Imprisonment
+spell: Incendiary Cloud
+spell: Inflict Wounds
+spell: Insect Plague
+spell: Instant Summons
+spell: Invisibility
+spell: Irresistible Dance
+spell: Jump
+spell: Knock
+spell: Legend Lore
+spell: Lesser Restoration
+spell: Levitate
+spell: Light
+spell: Lightning Bolt
+spell: Locate Animals or Plants
+spell: Locate Creature
+spell: Locate Object
+spell: Longstrider
+spell: Mage Armor
+spell: Mage Hand
+spell: Magic Circle
+spell: Magic Jar
+spell: Magic Missile
+spell: Magic Mouth
+spell: Magic Weapon
+spell: Magnificent Mansion
+spell: Major Image
+spell: Mass Cure Wounds
+spell: Mass Heal
+spell: Mass Healing Word
+spell: Mass Suggestion
+spell: Maze
+spell: Meld into Stone
+spell: Mending
+spell: Message
+spell: Meteor Swarm
+spell: Mind Blank
+spell: Minor Illusion
+spell: Mirage Arcane
+spell: Mirror Image
+spell: Mislead
+spell: Misty Step
+spell: Modify Memory
+spell: Moonbeam
+spell: Move Earth
+spell: Nondetection
+spell: Pass without Trace
+spell: Passwall
+spell: Phantasmal Killer
+spell: Phantom Steed
+spell: Planar Ally
+spell: Planar Binding
+spell: Plane Shift
+spell: Plant Growth
+spell: Poison Spray
+spell: Polymorph
+spell: Power Word Kill
+spell: Power Word Stun
+spell: Prayer of Healing
+spell: Prestidigitation
+spell: Prismatic Spray
+spell: Prismatic Wall
+spell: Private Sanctum
+spell: Produce Flame
+spell: Programmed Illusion
+spell: Project Image
+spell: Protection from Energy
+spell: Protection from Evil and Good
+spell: Protection from Poison
+spell: Purify Food and Drink
+spell: Raise Dead
+spell: Ray of Enfeeblement
+spell: Ray of Frost
+spell: Regenerate
+spell: Reincarnate
+spell: Remove Curse
+spell: Resilient Sphere
+spell: Resistance
+spell: Resurrection
+spell: Reverse Gravity
+spell: Revivify
+spell: Rope Trick
+spell: Sacred Flame
+spell: Sanctuary
+spell: Scorching Ray
+spell: Scrying
+spell: Secret Chest
+spell: See Invisibility
+spell: Seeming
+spell: Sending
+spell: Sequester
+spell: Shapechange
+spell: Shatter
+spell: Shield
+spell: Shield of Faith
+spell: Shillelagh
+spell: Shocking Grasp
+spell: Silence
+spell: Silent Image
+spell: Simulacrum
+spell: Sleep
+spell: Sleet Storm
+spell: Slow
+spell: Spare the Dying
+spell: Speak with Animals
+spell: Speak with Dead
+spell: Speak with Plants
+spell: Spider Climb
+spell: Spike Growth
+spell: Spirit Guardians
+spell: Spiritual Weapon
+spell: Stinking Cloud
+spell: Stone Shape
+spell: Stoneskin
+spell: Storm of Vengeance
+spell: Suggestion
+spell: Sunbeam
+spell: Sunburst
+spell: Symbol
+spell: Telekinesis
+spell: Telepathic Bond
+spell: Teleport
+spell: Teleportation Circle
+spell: Thaumaturgy
+spell: Thunderwave
+spell: Time Stop
+spell: Tiny Hut
+spell: Tongues
+spell: Transport via Plants
+spell: Tree Stride
+spell: True Polymorph
+spell: True Resurrection
+spell: True Seeing
+spell: True Strike
+spell: Unseen Servant
+spell: Vampiric Touch
+spell: Vicious Mockery
+spell: Wall of Fire
+spell: Wall of Force
+spell: Wall of Ice
+spell: Wall of Stone
+spell: Wall of Thorns
+spell: Warding Bond
+spell: Water Breathing
+spell: Water Walk
+spell: Web
+spell: Weird
+spell: Wind Walk
+spell: Wind Wall
+spell: Wish
+spell: Word of Recall
+spell: Zone of Truth
