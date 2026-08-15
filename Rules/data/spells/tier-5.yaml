@@ -333,6 +333,27 @@ spells:
       The creature has disadvantage on Constitution checks and Constitution saving throws.
       In addition, whenever the creature takes damage, it is stunned until the end of its next turn.
 
+  - name: Create or Destroy Water
+    tier: 5
+    school: transmutation
+    lists: [Divine, Primal]
+    casting-time: 3
+    range: 30 feet
+    components:
+      letters: [V, S, M]
+      material: a drop of water if creating water or a few grains of sand if destroying it
+    duration: Instantaneous
+    text: |
+      You either create or destroy water.
+
+      *Create Water.* You create up to 10 gallons of clean water within range in an open container.
+      Alternatively, the water falls as rain in a 30-foot cube within range, extinguishing exposed flames in the area.
+
+      *Destroy Water.* You destroy up to 10 gallons of water in an open container within range.
+      Alternatively, you destroy fog in a 30-foot cube within range.
+    higher-tiers: |
+      When you cast this spell at 6th tier or higher, you create or destroy 10 additional gallons of water, or the size of the cube increases by 5 feet, for each tier above 1st.
+
   - name: Creation
     tier: 5
     school: illusion
@@ -356,6 +377,8 @@ spells:
       Duration 1 day 12 hours 1 hour 10 minutes 1 minute
 
       Using any material created by this spell as another spell's material component causes that spell to fail.
+
+      You cannot create edible material with this spell.
     higher-tiers: |
       When you cast this spell at 6th tier or higher, the cube increases by 5 feet for each tier above 5th.
 

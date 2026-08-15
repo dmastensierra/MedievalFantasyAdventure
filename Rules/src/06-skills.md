@@ -2,6 +2,17 @@
 
 ## Proficiency and Expertise
 
+### General and Class Skills
+General skills are skills you get from your race and background.
+Class skills are the skills you acquire from training in your character class.
+Note that a given skill may be a general skill for one character and a class skill for another.
+A skill taken as a general skill does not qualify for gaining expertise, although certain races grant skills that become expertise for certain classes.
+General skills advance in proficiency with your total level.
+Class skills advance with your level in that class.
+If you are multi-classed and the skill is a class skill for each class, then add each class level together to determine the proficiency bonus.
+The expertise adjustment is determined by the level of the class you received the expertise in.
+For multi-classed characters, the adjustment is determined by the higher of total levels proficiency or the class level of expertise.
+
 +-------+-------------+-----------+
 | Level | Proficiency | Expertise |
 +:=====:+:===========:+:=========:+
@@ -30,16 +41,10 @@
 | 12    | +4          | +8        |
 +-------+-------------+-----------+
 
-The proficiency adjustment for most skills is determined by the total level of the character.
-The proficiency adjustment for most class features is determined by the level in the class that gets the feature.
-The expertise adjustment is determined by the level of the class you received the expertise in. For multi-classed characters the adjustment is determined by the higher of total levels proficiency or the class level of expertise.
-
 Below is the list and description of various skills characters might know.
 Some skills are core to an adventurer's craft, while others are *ancillary*.
-The ancillary skills tend to be craft and artisanal trade skills where an adventurer would expect to be able to do simple tasks but not perform the trade.
-For example, an adventurer with smithy skill could repair metal armor but would have difficulty making a full suit of plate armor, and even that would be ill-fitting and of mediocre quality.
-A character may not gain expertise in *ancillary* skills.
-On the other hand, the adventurer can become a master of core skills, such as lock picking or riding.
+
+The adventurer can become a master of core skills, such as lock picking or riding, but will never master any ancillary skills unless they retire from adventuring and focus on the ancillary skill.
 
 Many skills can be used in conjunction with each other, and a few must be used together.
 Some are listed below, such as the requirement that performing music for a crowd would require having the music skill then rolling a performance check.
@@ -53,9 +58,11 @@ If the ideal equipment is not available, the judge may allow a skill check but w
 For example, a thief may be able to pick a lock without thieves' tools using small bits of metal and taking more time.
 
 ### Core skills
+Core skills are those skills normally developed and mastered by adventurers over the course of their training and adventuring career.
+
 **Acrobatics (Dex)** -- Tumbling, swinging, contortion, rope walking, and other body motions requiring superior agility, balance, and flexibility.
 
-**Alchemy** **(Int)** - With alchemy skill, alchemist's supplies, and the right ingredients an adventurer can do many useful things, such as creating a puff of smoke, starting a fire, neutralize acid, identify a poison, and with some arcana skill identify a potion.
+**Alchemy (Int)** - With the alchemy skill, alchemist's supplies, and the right ingredients an adventurer can do many useful things, such as creating a puff of smoke, starting a fire, neutralize acid, identify a poison, and with some arcana skill identify a potion.
 
 **Animal Handling (Wis)** -- With the animal handling skill one can calm down a domesticated animal, keep a mount from getting spooked, or intuit an animal's intentions.
 
@@ -86,6 +93,7 @@ This skill represents the appropriate game for the culture of the area the chara
 
 **Climbing (Str)** -- Climbing up shear walls with only a few, small finger and toe holds.
 This is technical climbing.
+The judge may allow a character with the climbing skill to use climbing for easier climbing activities normally covered by the athletics skill.
 Rope handling skill, rope, and pitons used in conjunction with the climbing skill can mitigate damage from a fall.
 
 **Deception (Chr)** -- the ability to convincingly hide the truth, either verbally or through your actions.
@@ -117,9 +125,12 @@ You might deduce the location of a hidden object, discern from the appearance of
 Poring through ancient scrolls in search of a hidden fragment of knowledge might also call for an Intelligence (Investigation) check.
 
 **Lock Picking (Dex \| Int)** -- one of the thief's core skills, lock picking usually requires thieves' tools, and allows the proficient character to pick locks.
-Lock picking is usually a matter of dexterity, but the judge may decide that some locks require more intelligence, such as puzzle locks.
+Lock picking is usually a matter of dexterity, but the judge may decide that some locks require intelligence, such as puzzle locks.
 
 **Music (Dex \| Int)** -- Music skill gives the character the ability to play one or more musical instruments, sing, compose tunes, and learn songs from others easily.
+The player and judge should work together to determine which music instruments the character is proficient with.
+When gaining expertise in this skill, the character gains expertise with the previously chosen instruments and gains proficiency with all other music instruments.
+Dex is usually used for playing musical instruments, while Int is used for composing and learning songs.
 
 Note - this is not the ability to entertain a crowd, as that is a very different skill - Performance.
 As a guide for which check would be required, the individual members of an orchestra or the backing musicians of a band would check against Music, but the Orchestra conductor or the lead singer of a band would need the Music proficiency then make a Performance check.
@@ -170,12 +181,16 @@ For example, hiding in a crowd.
 
 **Survival (Wis)** - The judge might ask you to make a Wisdom (Survival) check to follow tracks, hunt wild game, guide your group through frozen wastelands, identify signs that owlbears live nearby, predict the weather, or avoid quicksand and other natural hazards.
 
-**Traps** -- This skill includes the ability to set traps, fashion snares, and disarm traps.
+**Traps (Dex \| Int)** -- This skill includes the ability to set traps, fashion snares, and disarm traps.
 Disarming traps may be helped by or even require a set of thieves' tools or similar.
 
 ### Ancillary Skills
+The ancillary skills tend to be craft and artisanal trade skills where an adventurer would expect to be able to do simple tasks but not perform the trade.
+For example, an adventurer with smithy skill could repair metal armor but would have difficulty making a full suit of plate armor, and even that would be ill-fitting and of mediocre quality.
+A character may not gain expertise in *ancillary* skills.
+
 **Brewing & Vinting (Int)** - A character with this skill will be able to assess the quality of the beer or wine.
-Given enough downtime and the proper gear, a character can make a passable beer or wine.
+Given enough downtime and the proper gear, a character can make a passable beer or wine with a successful check.
 
 **Carpentry** - The person proficient in carpentry can repair wooden items and can make simple wood structures.
 This skill also allows one to determine the quality of a wooden item.
@@ -308,26 +323,6 @@ Many times failure can be recovered from.
 You should describe not only what your character is doing, but also describe how the character is preparing for doing something else.
 In the above example, you could have also said "I move silently just out of the guards torchlight to get around him.
 If possible, I pick a route that stays close to brush, trees, or structures where I can hide if he comes closer to me."
-
-### Saving Throws
-
-In MFA, saving throws are often skill checks, as such you must describe what your character is doing to get a saving throw.
-The judge can then determine if it is a straight saving throw or if a skill might be more appropriate.
-Sometimes there are no actions that will help, but the body or mind may fight off the ill-effect anyway.
-Drinking poison or resisting mind-control magic are examples of things that get automatic saving throws.
-The general rule is that if there are actions that can help a character avoid the danger, then the character should describe those actions, and any applicable skills can be used for the saving throw.
-If there are no actions that the character can take, then a straight saving throw is indicated.
-
-Judge: "You enter a large chamber.
-Near the center, sitting on a pile of treasure, is a large dragon with red scales and orange belly.
-It rears up taking a huge breath."
-
-Paladin: "I crouch down behind my large shield, keeping the shield between me and the dragon's mouth."\
-Judge: "Roll a dexterity save, add your shield AC to the roll."
-
-Thief: "I watch it carefully, diving and tumbling away from its fire-breath."
-
-Judge: "Very good, roll Acrobatics for your save."
 
 ### Help Action
 

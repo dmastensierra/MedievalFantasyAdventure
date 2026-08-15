@@ -200,27 +200,6 @@ spells:
 
       This spell doesn't decode secret messages in a text or a glyph, such as an arcane sigil, that isn't part of a written language.
 
-  - name: Create or Destroy Water
-    tier: 1
-    school: transmutation
-    lists: [Divine, Primal]
-    casting-time: 3
-    range: 30 feet
-    components:
-      letters: [V, S, M]
-      material: a drop of water if creating water or a few grains of sand if destroying it
-    duration: Instantaneous
-    text: |
-      You either create or destroy water.
-
-      *Create Water.* You create up to 10 gallons of clean water within range in an open container.
-      Alternatively, the water falls as rain in a 30-foot cube within range, extinguishing exposed flames in the area.
-
-      *Destroy Water.* You destroy up to 10 gallons of water in an open container within range.
-      Alternatively, you destroy fog in a 30-foot cube within range.
-    higher-tiers: |
-      When you cast this spell at 2nd tier or higher, you create or destroy 10 additional gallons of water, or the size of the cube increases by 5 feet, for each tier above 1st.
-
   - name: Cure Wounds
     tier: 1
     school: evocation

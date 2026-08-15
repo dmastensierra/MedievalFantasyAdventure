@@ -1,5 +1,8 @@
 # Equipment
 
+## Coins
+
+
 ## Armor
 
 Armor is listed in `Rules/data/equipment.yaml`.

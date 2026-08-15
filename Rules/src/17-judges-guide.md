@@ -91,7 +91,101 @@ Examples include clerics and paladins donating to their order, the wizard buying
 In other words, the character "buys" experience points with their hard-earned treasure, but it must be in keeping with the PC's character and should be role-played.
 Likewise the character should not gain much more benefit than goodwill.
 
-## Higher Level Play
+## Gambling
+When a character wishes to gamble, the judge should assume the players have gathered to play this game; not poker, blackjack, or roulette.
+Here are rules that abstract away the gambling game, relying instead on the character's dice and card skills. Mathematically, these rules provide similar net averages over time compared to real world gambling, but they have swingier results.
+For role-playing games, this is not just tolerable, but preferable.
+
+The basic abstraction is to assume the character is playing multiple rounds or hands and conduct relevant skill checks every half hour to determine how much the character has won or lost.
+At the simplest, if the character is being honest and just playing dice or cards, the judge decides what the DC is to win, the stakes are determined, and the character rolls his dice or cards check.
+Subtract the DC from the check result, then multiply that by the stake.
+The character can then proceed to continue playing in half-hour sessions until tired, the place closes, or the character loses his fortune.
+
+### Informal, Professional, and Criminal Run Games
+
+Some times the characters may choose to gamble informally, perhaps dice with the sailors while on board a ship, a few hands of cards at the tavern, or be invited to a game night with the Duke's court.
+These are informal games.
+Other times they will go to a regular gambling hall or casino, these are professional-run games.
+Then there are gambling operations run by the Thieves' Guild or other crime operation.
+Which type of game matters for things like complications (see below) and determining how other players or the house behave while playing.
+
+### Banked and Non-banked Games
+In most professional and criminal run games, play is in *banked* games, these are games where the gambler's bets are made against the house.
+*Non-banked* games are games such as poker where every gambler is playing and betting against the other gamblers at the table.
+All informal games should be treated as non-banked games.
+
+In non-banked games, use contested checks with each gambler rolling a check.
+If a non-banked game is being played with mostly NPCs, then set the DC to 10 + the average skill of NPCs at the table, if unsure use 9+1d4.
+
+For banked games, the gambler rolls against a DC. In the typical gambling hall, the house is aiming to have a 5% edge averaged across all games and players. This is a perfect way to set the DC.
+But there is a catch, the house has to assume most players are proficient players.
+We recommend that the base DC to win against the house in professional-run games each half hour is **DC 14** or **DC 15**.
+
+The judge will need to make some decisions about how a criminal-run game is being handled.
+Criminal-run games may be trying to run an honest game in which case we can use the same DC as for professional run games.
+In other cases, the judge will determine if there are rules adjustments that up the DC by another one or two, or they are cheating to gain an increased DC.
+In the latter case the judge should roll sleight-of-hand (or other skill checks) and compare against the character's perception or insight.
+
+### The Procedure
+Determine stakes - some typical stakes are given in table X. For banked games the character can choose the stake within a range that the judge determines by the wealth of the establishment. Then the character announces the *stop-loss*, the amount he is willing to gamble.
+
+| Type of Game | Stake |
+| --- | --- |
+| Dockside dice | 1 sp |
+| Tavern Cards | 5 sp |
+| Typical Gambling Hall | 2 gp |
+| High table | 25 gp |
+| Duke's Game | 100 gp |
+
+For each half-hour of play, the character describes what he is doing in the game, the judge will determine if any preliminary checks are needed and the DC of those, then the judge will declare the DC of the game and the character rolls. The character may choose not to use all of his skill or intelligence on the roll but must declare that before rolling.
+
+The net gain or loss is determined by:
+$$ Net = (check total - DC) × Stake $$
+
+The character will only lose up to his stated *stop-loss* amount. In non-banked professional or criminal run games the rake, or amount the house takes for the service, is 5% (possibly more for criminal-run games) of the pot.
+
+#### Adjustments
+The pace of the game can adjust the amount lost or gained, by the following multiplier.
+
+| Pace | Multiplier |
+| --- | --- |
+| Slow social game | 0.5x |
+| Normal | 1x |
+| Fast - heads-up | 1.5x |
+
+Play style of the gambler can also adjust the net.
+
+| Style | Multiplier |
+| --- | --- |
+| Cautious, fold early | 0.5x |
+| Steady | 1x |
+| High roller | 2x* |
+
+*Rolling a crit fail while betting as a high roller costs the character's entire stop-loss.
+
+### Gambling Complications
+Some complications may occur during play.
+Some of these are purposefully introduced by the character, for example, see the Chaining Skills section in Using Skills.
+Some complications come from winning, or losing too much.
+Other complications are just random, such as being raided by the constabulary, or a drunk player disrupting the game.
+
+#### Player Introduced Complications
+Some characters do not intend to gamble when sitting down at a blackjack table. They intend to adjust the odds to their favor. The judge should let them! Let the character(s) describe how they intend to adjust the odds to their favor. The number of ways they might do that are numerous. But also the number of ways they might be caught are also numerous. Dealers should be assumed to be actively looking for cheating, so contested rolls will be the default.
+
+#### Complications From Player Winning
+Dealers, croupiers, and pit bosses are always watching for troublesome players, including those who win too much or are trying to cheat.
+An interesting role-playing twist is that a character doing a lot of winning, but who is also attracting more players and larger bets to the table may be tolerated or even encouraged by the house.
+What matters is if the house is on net making more money.
+On the other hand, a player just quietly racking up winnings without bringing more or larger bets from other customers will soon have the dealer making subtle hints that he is winning too much and then a pit boss coming over for a talk, and possibly an escort out.
+Either way, the dealer or croupier, pit boss, and any house security will be keeping a closer eye on the winner.
+There are a number of ways the house might "sweat the action".
+A pit boss standing directly behind the dealer watching the character like a hawk.
+The house may intentionally slow down the game at that table.
+In card games where skilled players can count cards, the house will use "early shuffling".
+The pit boss asks the character to flatten bets.
+In non-banked games, the game may end early and/or the character will not be invited to join any future game by those players.
+
+## High Level Play
 
 There are many paths an adventurer might take as he gets to higher levels.
 Some characters may wish to continue delving dungeons or exploring untamed wilderness.

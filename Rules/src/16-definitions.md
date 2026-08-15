@@ -16,7 +16,7 @@ A level 0 creature is very weak - roughly equal to commoner.
 
 **Spell Tier** -- the relative power of a spell and the difficulty in casting it.
 
-## Cosmology
+# Cosmology
 
 *All is Void*
 

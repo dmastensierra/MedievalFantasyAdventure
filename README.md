@@ -34,6 +34,12 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
     5. ~~Add a `Morale:` field to each monster.~~ — seeded; see Rules/data/README.md for how. Original brief: Feel free to choose values based on training and knowledge, a creature that is fearful and never fights unless cornered might be as low as -10, average morale is 0, and the most fanatical might be as high as +10. A well-trained, elite human soldier would be +4 or +5. We should have an indicator for those creatures that do not know pain or death and will therefore never check morale, such as skeletons and some constructs.
     6. Human review of all the monsters and modification of morale scores.
 4. Review rules for consistency
+5. Adjustment to 00-Frontmatter layout 
+    1. Single-column instead of double column.
+    2. Add author attribution and credits list
+    3. Add community commons license (i.e. granting license to use to others)
+    4. Adjust page location, make sure it appears on a left-hand page before the ToC.
+6. Adjust title page to not split words.
 
 ### Roll20 Character Sheet
 1. Human task - initial layout of sheet elements

@@ -1,1 +1,1 @@
-# Multiclassing
+# Multi-Classing

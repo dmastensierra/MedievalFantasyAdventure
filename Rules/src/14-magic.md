@@ -40,14 +40,14 @@ Certain spells have a special tag: ritual.
 Such a spell can be cast following the normal rules for spellcasting, or the spell can be cast as a ritual.
 The ritual version of a spell takes 10 minutes longer to cast than normal.
 A spell cast as a ritual gets advantage.
-Clerics and druids must have the spell prepared to cast it .
+Clerics and druids must have the spell prepared to cast it.
 Wizards may either prepare the spell or cast it from their spellbook.
 
 ## Casting a Spell at a Higher Tier
 
 Some spells, such as *magic missile* and *cure wounds*, have more powerful effects when cast at a higher tier, as detailed in a spell's description.
 When a spellcaster casts a spell at a tier greater than the spell's tier, the spell assumes the higher tier for that casting.
-For instance, if Umara casts *magic missile* at 2^nd^ tier, that *magic missile* is 2^nd^ tier.
+For instance, if Umara casts *magic missile* at 2^nd^ tier, that *magic missile* is 2^nd^ tier, requiring a spellcasting DC of 16 (2^nd^ tier) rather than 15 (1^st^ tier) and if successfully cast, Umara gets 4 missiles per the spell description for casting at higher level.
 
 ## Casting Higher Tier Spells 
 

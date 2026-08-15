@@ -179,7 +179,7 @@ spells:
     tier: 3
     school: abjuration
     lists: [Arcane]
-    casting-time: "1 reaction, which you take when you see a creature within 60 feet of you casting a spell"
+    casting-time: 1
     range: 60 feet
     components:
       letters: [S]
@@ -192,20 +192,6 @@ spells:
       On a success, the creature's spell fails and has no effect.
     higher-tiers: |
       When you cast this spell at 4th tier or higher, the interrupted spell has no effect if its level is less than or equal to the level of the tier you used.
-
-  - name: Create Food and Water
-    tier: 3
-    school: conjuration
-    lists: [Divine]
-    casting-time: 5
-    range: 30 feet
-    components:
-      letters: [V, S]
-    duration: Instantaneous
-    text: |
-      You create 45 pounds of food and 30 gallons of water on the ground or in containers within range, enough to sustain up to fifteen humanoids or five steeds for 24 hours.
-      The food is bland but nourishing, and spoils if uneaten after 24 hours.
-      The water is clean and doesn't go bad.
 
   - name: Daylight
     tier: 3

@@ -75,7 +75,7 @@ Instead, they meditate deeply, remaining semiconscious, for 6 hours a day.
 While meditating, you can dream after a fashion; such dreams are actually mental exercises that have become reflexive through years of practice.
 There is no mechanical difference between the elven trance and human's sleep.
 
-High Elf
+### High Elf
 
 High elves are highly civilized and intelligent with a knack for arcane magic.
 High elves tend to be either neutral good or lawful good.
@@ -99,7 +99,7 @@ Many bards learn their language so they can add Elvish ballads to their repertoi
 
 **Class Restrictions:** High elves may only be bards, clerics, fighters, rangers, thieves, and wizards.
 
-Sylvan Elf
+### Sylvan Elf
 
 Sylvan elves tend to be chaotic good, though chaotic neutral and neutral good are also common.
 
@@ -157,3 +157,6 @@ Humans have a base movement speed of 30'
 
 ***Languages.***
 You can speak, read, and write the primary language of your culture and one language of your choice.
+
+## Half-Elf
+We use Tolkien-like half-elves - choose to be elf or human.

@@ -2,7 +2,25 @@
 
 ## Saving Throws
 During your adventuring career there will be many dangers that weill require a saving throw.
-Saving throws 
+Saving throws are based on your ability scores receiving any bonus or penalty asscociated.
+Additionally, your class will give you proficiency on two saving throws, making you more likely to succeed on those.
+In MFA, saving throws are often skill checks, as such you must describe what your character is doing to get a saving throw.
+The judge can then determine if it is a straight saving throw or if a skill might be more appropriate.
+Sometimes there are no actions that will help, but the body or mind may fight off the ill-effect anyway.
+Drinking poison or resisting mind-control magic are examples of things that get automatic saving throws.
+The general rule is that if there are actions that can help a character avoid the danger, then the character should describe those actions, and any applicable skills can be used for the saving throw.
+If there are no actions that the character can take, then a straight saving throw is indicated.
+
+Judge: "You enter a large chamber.
+Near the center, sitting on a pile of treasure, is a large dragon with red scales and orange belly.
+It rears up taking a huge breath."
+
+Paladin: "I crouch down behind my large shield, keeping the shield between me and the dragon's mouth."\
+Judge: "Roll a dexterity save, add your shield AC to the roll."
+
+Thief: "I watch it carefully, diving and tumbling away from its fire-breath."
+
+Judge: "Very good, roll Acrobatics for your save."
 
 ## Experience and Leveling
 
