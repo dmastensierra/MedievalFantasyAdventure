@@ -1,12 +1,36 @@
 # Equipment
 
 ## Coins
+There are three types of coins in common circulation, copper, silver, and gold.
+Most every kingdom mints these three coins and merchants generally accept them.
 
+With one gold piece, a character can buy a bedroll, 50 feet of good rope, or a goat.
+A skilled (but not exceptional) artisan can earn one gold piece a day.
+The gold piece is the standard unit of measure for wealth, even if the coin itself is not commonly used.
+When merchants discuss deals that involve goods or services worth hundreds or thousands of gold pieces, the transactions don’t usually involve the exchange of individual coins. 
+Rather, the gold piece is a standard measure of value, and the actual exchange is in gold bars, letters of credit, or valuable goods.
+
+One gold piece is worth ten silver pieces, the most prevalent coin among commoners.
+A silver piece buys a laborer’s work for half a day, a flask of lamp oil, or a night’s rest in a poor inn.
+
+One silver piece is worth ten copper pieces, which are common among laborers and beggars.
+A single copper piece buys a candle, a torch, or a piece of chalk.
+
+Copper and silver pieces weigh a little less than a tenth of an ounce or 1 pound per 200 coins.
+
+Gold pieces weigh about 1/6th of an ounce or 1 pound per 100 coins.
+
+The exchange rate for these coins is:
+
+100 cp = 10 sp = 1 gp
+
+Some ancient civilizations made coins of electrum, while others made coins of platinum (actually gold with some platinum in it). 
+These coins are not typically spendable as coins, but must instead be sold to a collector, numismatist, or a refiner.
+The refiner will melt the coins down to separate out the gold and silver from electrum coins, while throwing away the platinum from platinum coins.
+A buyer trying to use electrum or platinum coins in trade will make the merchant think the buyer is trying to rip him off!
 
 ## Armor
 
-Armor is listed in `Rules/data/equipment.yaml`.
-Edit an entry there rather than here; the table below is generated from it.
 
 ```{=typst}
 #render-armor()

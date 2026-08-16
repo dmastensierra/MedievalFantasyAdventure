@@ -70,7 +70,7 @@ armor:
     weight: 40 lb.
   - name: Splint Armor
     category: Heavy Armor
-    cost: 300 gp
+    cost: 250 gp
     ac: 17 + Dex Mod (max +1)
     stealth: Disadvantage
     rest: "No"
