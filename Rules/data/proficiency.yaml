@@ -1,0 +1,31 @@
+# Proficiency and expertise bonuses by level.
+#
+# Levels 1-12 are the table in src/06-skills.md ("General and Class
+# Skills"); FoundrySystem/test checks that the two agree.
+#
+# The chapter stops at level 12 while the experience table runs to 20 and
+# beyond, so levels 13-20 continue the table's pattern: proficiency rises by
+# one every four levels and expertise by one every two. Software uses the last
+# row for any level past the end of the table.
+
+levels:
+  - { level: 1, proficiency: +2, expertise: +3 }
+  - { level: 2, proficiency: +2, expertise: +3 }
+  - { level: 3, proficiency: +2, expertise: +4 }
+  - { level: 4, proficiency: +2, expertise: +4 }
+  - { level: 5, proficiency: +3, expertise: +5 }
+  - { level: 6, proficiency: +3, expertise: +5 }
+  - { level: 7, proficiency: +3, expertise: +6 }
+  - { level: 8, proficiency: +3, expertise: +6 }
+  - { level: 9, proficiency: +4, expertise: +7 }
+  - { level: 10, proficiency: +4, expertise: +7 }
+  - { level: 11, proficiency: +4, expertise: +8 }
+  - { level: 12, proficiency: +4, expertise: +8 }
+  - { level: 13, proficiency: +5, expertise: +9, guess: extrapolated past the chapter's table }
+  - { level: 14, proficiency: +5, expertise: +9, guess: extrapolated past the chapter's table }
+  - { level: 15, proficiency: +5, expertise: +10, guess: extrapolated past the chapter's table }
+  - { level: 16, proficiency: +5, expertise: +10, guess: extrapolated past the chapter's table }
+  - { level: 17, proficiency: +6, expertise: +11, guess: extrapolated past the chapter's table }
+  - { level: 18, proficiency: +6, expertise: +11, guess: extrapolated past the chapter's table }
+  - { level: 19, proficiency: +6, expertise: +12, guess: extrapolated past the chapter's table }
+  - { level: 20, proficiency: +6, expertise: +12, guess: extrapolated past the chapter's table }

@@ -1,0 +1,25 @@
+# Carrying capacity and encumbrance.
+#
+# MFA has not settled its own rule yet, so this is the SRD 5.1 rule
+# ("Lifting and Carrying", and its "Variant: Encumbrance" for the levels),
+# until the rules say otherwise. Every number is pounds per point of Strength
+# score.
+#
+#   carrying-capacity   the most a character can carry
+#   push-drag-lift      the most a character can push, drag or lift. While
+#                       pushing or dragging more than carrying capacity,
+#                       speed drops to 5 feet.
+#   levels              carrying more than `above` x Strength reduces speed
+#                       by `speed` feet; `disadvantage` lists the abilities
+#                       whose checks, attack rolls and saves are made at
+#                       disadvantage
+#
+# Each size category above Medium doubles these weights; Tiny halves them.
+
+guess: the SRD 5.1 rule, until MFA has its own
+
+carrying-capacity: 15
+push-drag-lift: 30
+levels:
+  - { name: Encumbered, above: 5, speed: -10 }
+  - { name: Heavily Encumbered, above: 10, speed: -20, disadvantage: [str, dex, con] }

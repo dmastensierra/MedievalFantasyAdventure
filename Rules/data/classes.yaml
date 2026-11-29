@@ -1,0 +1,202 @@
+# MFA character classes: the numbers software needs from src/05-classes.md.
+#
+# The chapter stays the source for wording and features. This file holds what
+# the character sheet calculates with. FoundrySystem/test checks hit dice and
+# saving throws against the chapter, and every skill name against
+# skills.yaml.
+#
+#   name, optional   optional: true for classes the chapter marks (Optional)
+#   status           omitted when playable; `draft` or `not-implemented`
+#                    mirrors the chapter's "not yet implemented" notes
+#   prerequisites    minimum ability scores, e.g. { wis: 13 }
+#   hit-die          rolled per class level
+#   high-level-hp    { hp: 2, after-level: 9 }: fixed hit points per level
+#                    instead of a roll once past that level
+#   armor, weapons   free text, as printed
+#   saves            the two saving throws the class is proficient in
+#   skills           mandatory: [...], choose: N, from: [...]
+#   spellcasting     see below; omitted for classes that do not cast
+#   guess            present when a value is not in the chapter yet, and says
+#                    what was assumed. Remove it once the chapter settles it.
+#
+# spellcasting
+#   lists            the spell lists the class draws on
+#   prepares-from    `list` (any spell on its lists) or `spellbook`
+#   prepared         tier 1+ spells prepared at once: level * per-level + plus
+#   max-tier         highest tier cast without penalty: level * per-level,
+#                    rounded `up` or `down`
+#   cantrips         cantrips prepared at once; each row applies from its
+#                    level until the next row
+#
+# The spellcasting ability follows the spell list, from the ability
+# descriptions in src/02-character-creation.md: Intelligence for arcane
+# magic, Wisdom for divine and primal.
+
+spellcasting-abilities: { Arcane: int, Divine: wis, Primal: wis }
+
+classes:
+  - name: Assassin
+    optional: true
+    hit-die: d8
+    high-level-hp: { hp: 2, after-level: 9 }
+    armor: light
+    weapons: simple weapons, crossbows, longsword, rapier
+    saves: [dex, int]
+    skills:
+      mandatory: [Deception, Disguise, Poisoning, Stealth]
+      choose: 3
+      from: [Acrobatics, Climbing, Forgery, Investigation, Lock Picking, Medicine, Perception, Rope Handling, Sleight of Hand]
+
+  - name: Barbarian
+    hit-die: d12
+    high-level-hp: { hp: 4, after-level: 9 }
+    armor: light, medium, shields
+    weapons: all
+    saves: [str, con]
+    skills:
+      mandatory: []
+      choose: 4
+      from: [Animal Handling, Athletics, Intimidation, Medicine, Nature, Perception, Riding, Stealth, Survival]
+
+  - name: Bard
+    hit-die: d8
+    high-level-hp: { hp: 2, after-level: 9 }
+    armor: light, medium, shields
+    weapons: simple weapons, longsword, rapier
+    saves: [dex, cha]
+    skills:
+      mandatory: [Disguise, History, Music, Performance]
+      choose: 3
+      from: [Acrobatics, Arcana, Climbing, Deception, Perception, Persuasion, Rope Handling, Sleight of Hand, Stealth]
+    spellcasting:
+      # Magic Secrets: learns arcane and primal spells from scrolls and
+      # spellbooks, and keeps them in a spellbook of their own.
+      lists: [Arcane, Primal]
+      prepares-from: spellbook
+      guess: the chapter does not say how many spells a bard prepares, how many cantrips, or the highest tier; left unset
+
+  - name: Cleric
+    prerequisites: { wis: 13 }
+    hit-die: d8
+    high-level-hp: { hp: 2, after-level: 9 }
+    armor: all (may be limited by religious belief or order)
+    weapons: simple weapons and the preferred weapon(s) of the cleric's faith
+    saves: [wis, cha]
+    skills:
+      mandatory: [Insight, Religion]
+      choose: 2
+      from: [Herbalism, Medicine, Persuasion, Brewing & Vinting, Calligraphy]
+    spellcasting:
+      lists: [Divine]
+      prepares-from: list
+      prepared: { per-level: 1, plus: 1 }
+      max-tier: { per-level: 0.5, round: up }
+      cantrips:
+        - { from-level: 1, count: 3 }
+        - { from-level: 4, count: 4 }
+        - { from-level: 10, count: 5 }
+
+  - name: Druid
+    prerequisites: { wis: 13 }
+    hit-die: d8
+    high-level-hp: { hp: 2, after-level: 9 }
+    armor: light, medium, shields; cannot use metal armor
+    weapons: simple weapons
+    saves: [int, wis]
+    skills:
+      mandatory: [Insight, Nature]
+      choose: 2
+      from: [Animal Handling, Religion, Herbalism, Medicine, Persuasion, Survival]
+    spellcasting:
+      lists: [Primal]
+      prepares-from: list
+      prepared: { per-level: 1, plus: 1 }
+      max-tier: { per-level: 0.5, round: up }
+      cantrips:
+        - { from-level: 1, count: 3 }
+        - { from-level: 4, count: 4 }
+        - { from-level: 10, count: 5 }
+
+  - name: Fighter
+    hit-die: d10
+    high-level-hp: { hp: 3, after-level: 9 }
+    armor: all
+    weapons: all
+    saves: [str, con]
+    skills:
+      mandatory: [Athletics]
+      choose: 3
+      from: [Acrobatics, Intimidation, Driving, Medicine, Perception, Performance, Riding, Rope Handling, Sailing]
+
+  - name: Knight
+    status: draft
+    prerequisites: { str: 9, int: 11, wis: 11, cha: 13 }
+    hit-die: d10
+    high-level-hp: { hp: 3, after-level: 9 }
+    armor: heavy
+    weapons: all
+    saves: [str, con]
+    skills:
+      mandatory: [Chess, Music, Riding]
+      choose: 2
+      from: [Animal Handling, Athletics, History, Intimidation, Persuasion, Religion]
+    guess: the chapter gives the knight no hit points; uses the fighter's d10 and +3 after 9th
+
+  - name: Paladin
+    prerequisites: { str: 11, int: 11, wis: 13, cha: 16 }
+    hit-die: d10
+    high-level-hp: { hp: 3, after-level: 9 }
+    armor: all armor, shields
+    weapons: simple, martial
+    saves: [wis, cha]
+    skills:
+      mandatory: [Religion, Riding]
+      choose: 2
+      from: [Animal Handling, Athletics, Chess, Intimidation, Persuasion]
+
+  - name: Ranger
+    hit-die: d10
+    high-level-hp: { hp: 3, after-level: 9 }
+    armor: light, medium, shields
+    weapons: all
+    saves: [str, dex]
+    skills:
+      mandatory: [Nature, Perception, Stealth, Survival]
+      choose: 3
+      from: [Animal Handling, Athletics, Cartography, Climbing, Herbalism, Medicine, Riding, Rope Handling]
+
+  - name: Sorcerer
+    optional: true
+    status: not-implemented
+
+  - name: Thief
+    hit-die: d6
+    high-level-hp: { hp: 2, after-level: 9 }
+    armor: light
+    weapons: simple weapons, longsword, rapier
+    saves: [dex, int]
+    skills:
+      mandatory: [Lock Picking, Sleight of Hand, Stealth, Traps]
+      choose: 3
+      from: [Acrobatics, Cards, Climbing, Deception, Disguise, Forgery, Investigation, Perception, Rope Handling]
+
+  - name: Wizard
+    prerequisites: { int: 13 }
+    hit-die: d4
+    high-level-hp: { hp: 1, after-level: 11 }
+    armor: none
+    weapons: none
+    saves: [int, wis]
+    skills:
+      mandatory: [Arcana, Calligraphy]
+      choose: 1
+      from: [Alchemy, Cartography, Herbalism, History, Navigation, Tinkering]
+    spellcasting:
+      lists: [Arcane]
+      prepares-from: spellbook
+      prepared: { per-level: 1, plus: 1 }
+      max-tier: { per-level: 0.5, round: up }
+      cantrips:
+        - { from-level: 1, count: 3 }
+        - { from-level: 4, count: 4 }
+        - { from-level: 10, count: 5 }

@@ -1,0 +1,20 @@
+<section class="tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  <div class="mfa-placeholder">
+    <label class="mfa-field">
+      <input class="mfa-value" type="text" name="name" value="{{actor.name}}">
+      <span class="mfa-label">Character Name</span>
+    </label>
+
+    <p>The Core tab layout arrives in Phase 3. Until then this tab confirms the system is wired up:
+       the name above saves to the actor, and the list below comes from <code>Rules/data</code>.</p>
+
+    <h3>Rules data loaded</h3>
+    <ul>
+      <li>{{rulesSummary.coreSkills}} core and {{rulesSummary.ancillarySkills}} ancillary skills</li>
+      <li>Classes: {{rulesSummary.classes}}</li>
+      <li>Races: {{rulesSummary.races}}</li>
+      <li>Proficiency and expertise for levels 1&ndash;{{rulesSummary.levels}}</li>
+      <li>{{rulesSummary.items}} armor, weapon, gear and tool entries</li>
+    </ul>
+  </div>
+</section>

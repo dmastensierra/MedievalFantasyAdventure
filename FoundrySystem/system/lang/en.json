@@ -1,0 +1,26 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character"
+    }
+  },
+  "MFA": {
+    "Sheet": {
+      "Character": "MFA Character Sheet"
+    },
+    "Tab": {
+      "core": "Core",
+      "spells": "Spells",
+      "possessions": "Possessions",
+      "bio": "Bio"
+    },
+    "Ability": {
+      "str": {"long": "Strength", "abbr": "Str"},
+      "dex": {"long": "Dexterity", "abbr": "Dex"},
+      "con": {"long": "Constitution", "abbr": "Con"},
+      "int": {"long": "Intelligence", "abbr": "Int"},
+      "wis": {"long": "Wisdom", "abbr": "Wis"},
+      "cha": {"long": "Charisma", "abbr": "Chr"}
+    }
+  }
+}

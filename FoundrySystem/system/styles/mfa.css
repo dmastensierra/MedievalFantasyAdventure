@@ -1,0 +1,118 @@
+/*
+ * Medieval Fantasy Adventure sheet styles.
+ *
+ * Colors are tokens so light and dark themes only swap values. Foundry puts
+ * theme-light or theme-dark on <body> from each user's interface setting,
+ * and on an individual sheet when the user picks a theme for that sheet in
+ * Sheet Configuration; the sheet's own class wins.
+ *
+ * Text colors meet WCAG AA contrast (4.5:1) against the backgrounds they sit on.
+ */
+
+.mfa.sheet {
+  --mfa-bg: #fbfaf7;
+  --mfa-surface: #ffffff;
+  --mfa-text: #1c1c1e;
+  --mfa-muted: #55555a;
+  --mfa-border: #8a8a90;
+  --mfa-accent: #0b62c4;        /* tabs, focus: 5.9:1 with white */
+  --mfa-on-accent: #ffffff;
+  --mfa-selected: #b3261e;      /* chosen toggle (Public, Normal): 6.5:1 with white */
+  --mfa-on-selected: #ffffff;
+
+  --mfa-label-size: 12px;       /* Requirements, Appearance 3 */
+  --mfa-value-size: 16px;       /* Appearance 4; never below 12px (Appearance 6) */
+  --mfa-radius: 8px;
+}
+
+.theme-dark .mfa.sheet,
+.mfa.sheet.theme-dark {
+  --mfa-bg: #1e1f22;
+  --mfa-surface: #2a2c30;
+  --mfa-text: #ecebe8;
+  --mfa-muted: #b4b2ad;
+  --mfa-border: #6b6e74;
+  --mfa-accent: #5aa9ff;
+  --mfa-on-accent: #10151c;
+  --mfa-selected: #b3261e;
+  --mfa-on-selected: #ffffff;
+}
+
+/* After the dark rules: a sheet set to light stays light in a dark interface. */
+.mfa.sheet.theme-light {
+  --mfa-bg: #fbfaf7;
+  --mfa-surface: #ffffff;
+  --mfa-text: #1c1c1e;
+  --mfa-muted: #55555a;
+  --mfa-border: #8a8a90;
+  --mfa-accent: #0b62c4;
+  --mfa-on-accent: #ffffff;
+}
+
+.mfa.sheet .window-content {
+  background: var(--mfa-bg);
+  color: var(--mfa-text);
+  padding: 0;
+}
+
+/* Tabs across the top, as in the mockup. */
+.mfa.sheet nav.sheet-tabs {
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 4px 8px 0;
+  border-bottom: 4px solid var(--mfa-accent);
+}
+
+.mfa.sheet nav.sheet-tabs > a {
+  flex: 0 0 auto;
+  min-width: 100px;
+  padding: 4px 12px;
+  border: 1px solid var(--mfa-border);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: var(--mfa-surface);
+  color: var(--mfa-text);
+  font-size: var(--mfa-value-size);
+  text-align: center;
+}
+
+.mfa.sheet nav.sheet-tabs > a.active {
+  background: var(--mfa-accent);
+  border-color: var(--mfa-accent);
+  color: var(--mfa-on-accent);
+  text-shadow: none;
+}
+
+.mfa.sheet section.tab {
+  padding: 12px 16px;
+}
+
+/* A labelled value: the value above, its label beneath, as in the mockup. */
+.mfa.sheet .mfa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mfa.sheet .mfa-label {
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}
+
+.mfa.sheet .mfa-value {
+  font-size: var(--mfa-value-size);
+  color: var(--mfa-text);
+  background: var(--mfa-surface);
+  border: 1px solid var(--mfa-border);
+}
+
+.mfa.sheet .mfa-placeholder {
+  max-width: 640px;
+  font-size: var(--mfa-value-size);
+  line-height: 1.4;
+}
+
+.mfa.sheet .mfa-placeholder h3 {
+  margin-top: 1em;
+  border-bottom: 1px solid var(--mfa-border);
+}

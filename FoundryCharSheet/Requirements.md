@@ -135,7 +135,7 @@
 5. Spells prepared are selectable according to class:
    1. Clerics and Druids may select any spell from the list of spells in the rules
    2. Wizards select from spells in the spellbook(s) that are in the core inventory.
-6. Each spell entry in the spell list shall include a checkbox to indicate if it is prepared, the spell name, icons for Ritual and Concentration, letters indicating spell components (verbal, somatic, material), and icons for sending the spell description to Foundry, and displaying the spell description to the user.
+6. Each spell entry in the spell list shall include a count of how many times it is prepared (a caster may prepare the same spell more than once), the spell name, icons for Ritual and Concentration, letters indicating spell components (verbal, somatic, material), and icons for sending the spell description to Foundry, and displaying the spell description to the user.
 7. Spell descriptions should come from the YAML files in the rules.
 
 ### Possessions Page

@@ -1,0 +1,71 @@
+# MFA playable races: the numbers software needs from src/03-races.md.
+#
+# FoundrySystem/test checks speeds against the chapter, and class and skill
+# names against classes.yaml and skills.yaml.
+#
+#   name
+#   speed             base movement speed in feet (the sheet's combat speed)
+#   darkvision        range in feet; omitted for races without it
+#   ability-minimum   minimum starting scores, e.g. { con: 13 }
+#   ability-maximum   maximum scores at the start of play
+#   ability-increase  fixed increases, e.g. { con: 2, str: 1 }. Humans
+#                     instead spread `choose` points, at most `max-each` on
+#                     any one ability.
+#   skills            skills every member of the race is proficient in
+#   languages         free text
+#   classes           the classes the race may take; omitted when any
+#   traits            names of the other racial traits, for reference
+#
+# Half-elves are not listed: the chapter has the player choose to be an elf
+# or a human instead.
+
+races:
+  - name: Dwarf
+    speed: 25
+    darkvision: 60
+    ability-minimum: { con: 13 }
+    ability-increase: { con: 2, str: 1 }
+    skills: []
+    languages: Dwarven and one language of your choice
+    classes: [Bard, Cleric, Fighter, Paladin, Thief]
+    traits: [Dwarven Resilience, Stonecunning]
+
+  - name: High Elf
+    speed: 30
+    darkvision: 60
+    ability-minimum: { dex: 13, int: 11 }
+    ability-maximum: { str: 16, con: 16 }
+    ability-increase: { dex: 2, int: 1 }
+    skills: [Perception]
+    languages: Common, Elvish, and a language of your choice
+    classes: [Bard, Cleric, Fighter, Ranger, Thief, Wizard]
+    traits: [Keen Senses, Fey Ancestry, Trance, Cantrip]
+
+  - name: Sylvan Elf
+    speed: 35
+    darkvision: 60
+    ability-minimum: { dex: 13, wis: 11 }
+    ability-maximum: { str: 16, con: 16 }
+    ability-increase: { dex: 2, wis: 1 }
+    skills: [Perception, Stealth]
+    languages: Elvish plus one other language
+    classes: [Barbarian, Bard, Druid, Fighter, Ranger, Thief, Wizard]
+    traits: [Keen Senses, Fey Ancestry, Trance, Naturally Stealthy]
+
+  - name: Halfling
+    speed: 25
+    ability-minimum: { con: 11 }
+    ability-maximum: { str: 15 }
+    ability-increase: { dex: 2, con: 1 }
+    skills: [Stealth]
+    classes: [Bard, Cleric, Fighter, Thief]
+    traits: [Naturally Stealthy, Magic Resistance, Poison Resistance]
+
+  - name: Human
+    speed: 30
+    ability-minimum: { str: 3, dex: 3, con: 3, int: 3, wis: 3, cha: 3 }
+    ability-maximum: { str: 18, dex: 18, con: 18, int: 18, wis: 18, cha: 18 }
+    ability-increase: { choose: 4, max-each: 2 }
+    skills: []
+    languages: the primary language of your culture and one language of your choice
+    traits: [Ambitious]

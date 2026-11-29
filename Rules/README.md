@@ -98,8 +98,8 @@ others: spells, monsters, weapons, magic items. Three reasons:
 - Bulk changes become a script instead of hundreds of hand-edits. "Every
   spell with casting time *1 action* becomes 2 + its tier" is a few lines
   over YAML and a reviewable field-by-field diff.
-- The Roll20 character sheet and scripts need the same numbers. One source,
-  two consumers, no drift.
+- The Foundry VTT system needs the same numbers. One source, two consumers,
+  no drift; see `data/README.md`.
 - Layout stays consistent for free, and changing it is one edit in
   `template/statblock.typ`.
 

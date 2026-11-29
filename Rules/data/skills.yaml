@@ -1,0 +1,68 @@
+# MFA skills.
+#
+# The list behind the skill dropdowns on the Foundry character sheet, and the
+# attributes shown beside each skill. Descriptions stay in
+# src/06-skills.md; this file holds only what software needs.
+#
+# FoundrySystem/test checks every entry against the chapter: same skills,
+# same category, same attributes in the same order. Edit both together.
+#
+#   name        as printed in the chapter
+#   abilities   one or two of str, dex, con, int, wis, cha, in the chapter's
+#               order. Where two are listed the judge picks; the sheet shows
+#               a modifier for each.
+#   guess       present when the chapter does not settle the value yet, and
+#               says what was assumed. Remove it once the chapter agrees.
+
+core:
+  - { name: Acrobatics, abilities: [dex] }
+  - { name: Alchemy, abilities: [int] }
+  - { name: Animal Handling, abilities: [wis] }
+  - { name: Appraisal, abilities: [int, cha] }
+  - { name: Arcana, abilities: [int] }
+  - { name: Athletics, abilities: [str] }
+  - { name: Calligraphy, abilities: [int, dex] }
+  - { name: Cards, abilities: [int] }
+  - { name: Cartography, abilities: [int, dex] }
+  - { name: Chess, abilities: [int] }
+  - { name: Climbing, abilities: [str] }
+  - { name: Deception, abilities: [cha] }
+  - { name: Dice, abilities: [int, dex] }
+  - { name: Disguise, abilities: [cha, wis] }
+  - { name: Driving, abilities: [wis] }
+  - { name: Forgery, abilities: [dex] }
+  - { name: Herbalism, abilities: [int, wis] }
+  - { name: History, abilities: [int] }
+  - { name: Insight, abilities: [wis] }
+  - { name: Intimidation, abilities: [str, cha] }
+  - { name: Investigation, abilities: [int] }
+  - { name: Lock Picking, abilities: [dex, int] }
+  - { name: Music, abilities: [dex, int] }
+  - { name: Nature, abilities: [int] }
+  - { name: Navigation, abilities: [int] }
+  - { name: Perception, abilities: [wis] }
+  - { name: Performance, abilities: [cha] }
+  - { name: Persuasion, abilities: [cha] }
+  - { name: Poisoning, abilities: [int] }
+  - { name: Religion, abilities: [int] }
+  - { name: Riding, abilities: [dex, wis] }
+  - { name: Rope Handling, abilities: [dex, int] }
+  - { name: Sailing, abilities: [int] }
+  - { name: Sleight of Hand, abilities: [dex] }
+  - { name: Stealth, abilities: [dex] }
+  - { name: Survival, abilities: [wis] }
+  - { name: Traps, abilities: [dex, int] }
+
+ancillary:
+  - { name: Brewing & Vinting, abilities: [int] }
+  - { name: Carpentry, abilities: [dex, int] }
+  - { name: Cobbler, abilities: [dex, int] }
+  - { name: Leather Working, abilities: [dex, int] }
+  - { name: Masonry & Stone Working, abilities: [str, int] }
+  - { name: Medicine, abilities: [wis, int] }
+  - { name: Painting, abilities: [dex, wis] }
+  - { name: Pottery, abilities: [dex, int] }
+  - { name: Smithing, abilities: [str, int] }
+  - { name: Tinkering, abilities: [dex, int] }
+  - { name: Weaving & Sewing, abilities: [dex, int] }
+  - { name: Woodworking, abilities: [dex, int] }

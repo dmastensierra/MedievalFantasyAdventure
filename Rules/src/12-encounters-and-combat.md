@@ -175,7 +175,7 @@ Certain features, such as the Extra Attack feature of the fighter, allow you to 
 Spellcasters such as wizards and clerics, as well as many monsters, have access to spells and can use them to great effect in combat.
 Each spell has a casting time.
 Those spells that can be taken as an action have a casting time that is subtracted from the caster's initiative count.
-Thus, if the caster rolled a 12 for initiative, then on his turn at initiative count 12 casts sleep (casting time 5), the spell goes off on initiative count 17.
+Thus, if the caster rolled a 17 for initiative, then on his turn at initiative count 17 casts sleep (casting time 5), the spell goes off on initiative count 12.
 
 ### Dash
 

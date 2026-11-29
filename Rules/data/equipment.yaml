@@ -5,9 +5,8 @@
 # #render-weapons(). Edit an item here, not in the prose.
 #
 # Cost and weight are kept as display strings ("5 gp", "1/4 lb.") rather
-# than numbers, because that is how the book prints them. Splitting them
-# into value and unit is worth doing when the Roll20 sheet needs to do
-# arithmetic on them — see Rules/data/README.md.
+# than numbers, because that is how the book prints them. The Foundry build
+# parses them into copper pieces and pounds — see Rules/data/README.md.
 #
 # `damage` and `damage-type` are stored separately so an attack roll can use
 # the dice without parsing a sentence. They render joined, exactly as before.

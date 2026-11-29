@@ -9,10 +9,13 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
   |</br>
   |--`FoundryScripts/`</br>
   |</br>
+  |--`FoundrySystem/`</br>
+  |</br>
   |--`Rules/`</br>
 
-  `FoundryCharSheet` is for the development of the MFA Character sheet for the Foundry VTT.</br>
-  `FoundryScripts` is the folder for development of all the tools to run MFA in Foundry VTT.</br>
+  `FoundryCharSheet` is the design of the MFA character sheet for Foundry VTT: mockup and requirements.</br>
+  `FoundryScripts` is the design of the tools to run MFA in Foundry VTT.</br>
+  `FoundrySystem` is the MFA game system for Foundry VTT: the code for the sheet and the tools. See [FoundrySystem/README.md](FoundrySystem/README.md).</br>
   `Rules` is the folder where the MFA rules live.</br>
 
 ## Tasks
@@ -41,14 +44,46 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
     4. Adjust page location, make sure it appears on a left-hand page before the ToC.
 6. Adjust title page to not split words.
 
-### Foundry Character Sheet
-1. ~~Human task - initial layout of sheet elements~~ (done enough)
-2. set up Foundry VTT Game System and Add-on Modules to support MFA
-3. set up Foundry VTT character sheet sandbox to test the new sheet (is this necessary, desirable, or possible in Foundry? I know it is necessary in Roll20)
-4. Create basic sheet (CSS, HTML elements)
-5. Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.)
-6. Create code to add and roll attacks
-7. Link spell use from attacks to spell prep. (i.e. on a roll that causes the spell to become unprepped, unprep the spell in the sheet. Also check that the spell is prepped before rolling, alerting the user that it is unprepped instead of rolling)
-8. Link actions that use limited resources to appropriate resource tracker.
+### Foundry VTT
+One Foundry game system, `mfa`, in [FoundrySystem/](FoundrySystem/). The character sheet is one part of it, and so are the rules-driven tools described in [FoundryScripts/](FoundryScripts/README.md).
+Each phase ends with something to try in Foundry.
 
-### Foundry VTT Tools
+0. Development setup — see [FoundrySystem/README.md](FoundrySystem/README.md)
+    1. ~~set up Foundry VTT Game System to support MFA~~ — done: manifest, entry point, and a character sheet with Core, Spells, Possessions and Bio tabs
+    2. ~~link the system into Foundry's `Data/systems/mfa`~~ — done, `npm run link`
+    3. ~~turn on hot reload~~ — done; takes effect when Foundry restarts
+    4. ~~tests that run without Foundry~~ — done, `npm test`; also checks `system.json` and the data models against Foundry v14's own schemas
+    5. ~~set up Foundry VTT character sheet sandbox to test the new sheet (is this necessary, desirable, or possible in Foundry?)~~ — not needed: the link plus a development world is the sandbox
+    6. Restart Foundry, create a world with the MFA system, and open a character: the placeholder MFA sheet should appear
+1. ~~Rules data the software needs~~ — done, see [Rules/data/README.md](Rules/data/README.md)
+    1. ~~`skills.yaml`, `proficiency.yaml`, `classes.yaml`, `races.yaml`~~ — `npm test` checks each against its chapter
+    2. ~~`gear.yaml` from the SRD gear table, with light sources, containers and bundles~~ — mounts, vehicles, food and services are still only in `adventuring_gear_SRD_Table`
+    3. ~~cost and weight as numbers~~ — parsed at build time from the display strings
+    4. ~~`encumbrance.yaml`~~ — the SRD 5.1 rule for now
+2. Data model and calculations: ability modifiers, saves, skills, combat speed and movement speed (4 × combat speed), maximum spell tier
+3. Core tab layout to match [the mockup](FoundryCharSheet/MFACharSheetCoreTab.png), in light and dark themes
+    1. ~~Human task - initial layout of sheet elements~~ (done enough)
+    2. Create basic sheet (CSS, HTML elements)
+4. Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.), plus initiative, death saves and good rest checks
+5. Create code to add and roll attacks: setup dialog, global modifiers, damage, critical hits
+6. Compendiums built from Rules/data: spells, armor, weapons, gear
+7. Spells tab: casting checks, prepared counts, spellbooks
+    1. Link spell use from attacks to spell prep. (i.e. on a roll that causes the spell to become unprepped, unprep the spell in the sheet. Also check that the spell is prepped before rolling, alerting the user that it is unprepped instead of rolling)
+8. Possessions, inventory and Bio tabs: containers, storage locations, coins, ammunition, light sources, encumbrance
+    1. Link actions that use limited resources to appropriate resource tracker.
+9. Combat and monsters: initiative every round with casting time, morale checks, monster sheet, monster compendium
+10. Table tools from [FoundryScripts/](FoundryScripts/README.md): TimeTracker on Foundry's built-in world calendar, with light sources burning down; then WeatherApp and EncounterGenerator. Look for an existing module before building MapLightingTool.
+
+#### Rules decisions for the Foundry work
+Settled:
+- **Casting time:** the caster starts casting on their initiative count and the spell takes effect casting-time counts later: start at 17, casting time 5, the spell goes off at 12. Below 0 it carries into the next round. The Cast a Spell example in chapter 12 now matches.
+- **Saving throw proficiency** uses total level; **spellcasting proficiency** uses class level.
+- **Prepared spells** are a count, since the same spell can be prepared more than once. Requirements updated.
+- **Skills:** "Land Vehicles" is Driving. Herbalism is a core skill. Riding and the ancillary crafts have attributes now; review them in [06-skills.md](Rules/src/06-skills.md).
+- **Monster attack bonuses** are recomputed from MFA modifiers rather than taken from the SRD text. The printed stat blocks still show the SRD numbers.
+
+Provisional until the rules settle them (`npm run build` lists every one):
+- **Encumbrance:** the SRD 5.1 rule.
+- **Levels 13–20:** proficiency and expertise extrapolated from the table. Lower levels come first.
+- **Bard spellcasting:** how many spells and cantrips a bard prepares, and the highest tier.
+- **Knight hit die:** d10 and +3 hp after 9th, as for the fighter.

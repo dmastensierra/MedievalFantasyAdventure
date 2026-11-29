@@ -1,7 +1,7 @@
 # Spell Descriptions
 
 Spells live in `Rules/data/spells/`, one file per tier.
-Add or edit a spell there rather than writing it out here; the layout is applied automatically and the same data feeds the Roll20 sheet.
+Add or edit a spell there rather than writing it out here; the layout is applied automatically and the same data feeds the Foundry VTT system.
 
 Sections below are by tier, with every spell listed once and its spell lists — Divine, Primal, Arcane — printed under its name.
 Grouping by list instead would mean printing spells that appear on more than one list several times over; Detect Magic alone is on all three.

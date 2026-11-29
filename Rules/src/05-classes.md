@@ -316,7 +316,7 @@ Fighters cover a wide range of fighting skills and styles.
 
 **Saving Throws:** Strength, Constitution
 
-**Skills:** Athletics plus choose three from Acrobatics, Intimidation, Land Vehicles, Medicine, Perception, Performance, Riding, Rope Handling, Sailing
+**Skills:** Athletics plus choose three from Acrobatics, Intimidation, Driving, Medicine, Perception, Performance, Riding, Rope Handling, Sailing
 
 #### Class Features
 

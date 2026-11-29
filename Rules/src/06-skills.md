@@ -112,6 +112,9 @@ When the disguise is used in conjunction with direct interaction then the judge 
 
 **Forgery (Dex)** -- The forgery skill allows the character to create convincing forgeries of documents.
 
+**Herbalism (Int \| Wis)** -- The herbalist can identify plants and fungi, knows where they grow, and knows their uses and dangers.
+With an herbalism kit and the right plants, an herbalist can prepare simple remedies, salves, and poultices.
+
 **History (Int)** -- knowledge of the recorded past including historical events, legendary people, ancient kingdoms, past disputes, recent wars, and lost civilizations.
 
 **Insight (Wis)** -- the ability to determine the true intentions and emotional state of a creature, such as when searching out a lie, predicting someone's next move, or knowing where their attention is focused.
@@ -158,7 +161,7 @@ Of course, if such a bold character rolls a failure, the king would banish the c
 
 **Religion (Int)** -- Your Intelligence (Religion) check measures your ability to recall lore about deities, rites and prayers, religious hierarchies, holy symbols, and the practices of secret cults.
 
-**Riding** -- While it is assumed that all PCs can ride a horse (or pony for smaller PCs), only characters with proficiency in this skill can fight from the back of a mount, stay on a mount in difficult circumstances, get on or off the mount in an unusual manner, or urge a mount into greater feats of speed and/or endurance.
+**Riding (Dex \| Wis)** -- While it is assumed that all PCs can ride a horse (or pony for smaller PCs), only characters with proficiency in this skill can fight from the back of a mount, stay on a mount in difficult circumstances, get on or off the mount in an unusual manner, or urge a mount into greater feats of speed and/or endurance.
 Also, this skill is required for flying mounts!
 
 **Rope Handling (Dex \| Int)** -- Rope handling is all about knowing the correct knots and hitches for a given purpose as well as understanding what the proper string, cord, or rope is for a given purpose.
@@ -192,29 +195,29 @@ A character may not gain expertise in *ancillary* skills.
 **Brewing & Vinting (Int)** - A character with this skill will be able to assess the quality of the beer or wine.
 Given enough downtime and the proper gear, a character can make a passable beer or wine with a successful check.
 
-**Carpentry** - The person proficient in carpentry can repair wooden items and can make simple wood structures.
+**Carpentry (Dex \| Int)** - The person proficient in carpentry can repair wooden items and can make simple wood structures.
 This skill also allows one to determine the quality of a wooden item.
 
-**Cobbler** - This is one of the least heroic, yet most important skills an adventuring group can have.
+**Cobbler (Dex \| Int)** - This is one of the least heroic, yet most important skills an adventuring group can have.
 Being able to repair one's boots after stepping on a spike trap or in a black pudding is particularly important.
 
-**Leather Working**
+**Leather Working (Dex \| Int)**
 
-**Masonry & Stone Working**
+**Masonry & Stone Working (Str \| Int)**
 
 **Medicine (Wis \| Int)** - A medicine check lets you try to stabilize a dying companion or diagnose an illness.
 
-**Painting**
+**Painting (Dex \| Wis)**
 
-**Pottery**
+**Pottery (Dex \| Int)**
 
-**Smithing** - This skill allows a character to maintain and repair metal objects including armor and weapons.
+**Smithing (Str \| Int)** - This skill allows a character to maintain and repair metal objects including armor and weapons.
 
 **Tinkering (Dex \| Int)**
 
-**Weaving & Sewing**
+**Weaving & Sewing (Dex \| Int)**
 
-**Woodworking**
+**Woodworking (Dex \| Int)**
 
 ## Weapon Proficiencies
 

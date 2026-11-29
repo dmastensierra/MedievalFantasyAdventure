@@ -1,0 +1,75 @@
+# MFA Foundry System
+
+The Medieval Fantasy Adventure game system for Foundry VTT v14. The plan and
+progress are in the [top-level README](../README.md#foundry-vtt); the sheet's
+requirements are in [FoundryCharSheet/](../FoundryCharSheet/).
+
+```
+FoundrySystem/
+  system/            the system Foundry loads, linked in as Data/systems/mfa
+    system.json      manifest: id "mfa", document types, grid, hot reload
+    mfa.mjs          entry point: registers data models and sheets
+    module/
+      rules/         rules math. Plain JavaScript with no Foundry globals,
+                     so tools and tests run it under Node.
+      data/          data models, one per Actor and Item type
+      sheets/        character sheet (ApplicationV2 + Handlebars)
+      config.mjs     CONFIG.MFA: the rules data plus labels
+    templates/  styles/  lang/
+    generated/       built from Rules/data; not committed
+  tools/             build-data.mjs, link.ps1
+  test/              tests, run with Node's built-in runner
+```
+
+## One-time setup
+
+Needs Node 24 and Foundry v14.
+
+1. `npm install` in this folder. It also builds `system/generated/`.
+2. `npm run link` creates a folder link (a junction, no admin rights
+   needed) from Foundry's `Data/systems/mfa` to `system/`. Foundry then
+   loads the system straight from this repository. Re-running it is safe.
+3. Turn on hot reload: `"hotReload": true` in
+   `%LOCALAPPDATA%\FoundryVTT\Config\options.json`, then restart Foundry.
+   With it on, saved changes to styles, templates and translations appear in
+   Foundry without a refresh.
+4. In Foundry's Setup screen, create a world (Game System: Medieval Fantasy
+   Adventure). If MFA is not in the list, restart Foundry: it finds systems
+   when it starts.
+5. To see what a player sees, add a second user under Configure Players in
+   the world, and log in as them in another browser window at
+   `http://localhost:30000`.
+
+> [!WARNING]
+> Do not uninstall MFA from inside Foundry while the link is in place.
+> Uninstalling deletes the system's folder, and with the link in place that
+> may delete the files in this repository's `system/`. Remove the link instead:
+> `Remove-Item $env:LOCALAPPDATA\FoundryVTT\Data\systems\mfa`
+
+## Working on it
+
+| You changed | Then |
+| --- | --- |
+| `styles/`, `templates/`, `lang/` | Nothing: hot reload shows it. |
+| any `.mjs` file | Press F5 in Foundry. |
+| `Rules/data/*.yaml` | `npm run build` (or leave `npm run watch` running), then F5. |
+
+`npm run build` also lists every value in `Rules/data` that is still a
+guess; see [Rules/data/README.md](../Rules/data/README.md#guesses).
+
+## Tests
+
+```powershell
+npm test
+```
+
+| Suite | Checks |
+| --- | --- |
+| `rules-data` | `Rules/data` agrees with the chapters wherever both state a value: skills, proficiency table, ability modifiers, hit dice, saves, race speeds. |
+| `rules` | The rules math against the real tables, including Black Dougal from the Core tab mockup. |
+| `foundry` | `system.json` and the data models validate with Foundry v14's own schemas, loaded from the install without starting Foundry. Also that the generated data is not stale. |
+| `sheet` | Every template and translation the sheet uses exists. |
+
+The `foundry` suite looks for Foundry at
+`C:\Program Files\Foundry Virtual Tabletop\resources\app`. Set `FOUNDRY_APP`
+if it is somewhere else; without it, that suite is skipped.

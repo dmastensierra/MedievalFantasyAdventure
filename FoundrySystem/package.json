@@ -1,0 +1,20 @@
+{
+  "name": "mfa-foundry-system",
+  "private": true,
+  "description": "Medieval Fantasy Adventure game system for Foundry VTT: build tools and tests.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build-data.mjs",
+    "watch": "node --watch-path=../Rules/data --watch-path=tools --watch-path=system/module/rules tools/build-data.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "link": "pwsh -NoProfile -File tools/link.ps1",
+    "prepare": "node tools/build-data.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.5",
+    "yaml": "^2.9.1"
+  }
+}

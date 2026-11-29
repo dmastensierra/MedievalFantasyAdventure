@@ -1,0 +1,35 @@
+{
+  "id": "mfa",
+  "title": "Medieval Fantasy Adventure",
+  "description": "A low to medium magic, high fantasy roleplaying game with an old-school feel and modern mechanics.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {"name": "dmastensierra"}
+  ],
+  "esmodules": ["mfa.mjs"],
+  "styles": ["styles/mfa.css"],
+  "languages": [
+    {"lang": "en", "name": "English", "path": "lang/en.json"}
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {}
+    }
+  },
+  "grid": {
+    "type": 1,
+    "distance": 2.5,
+    "units": "ft",
+    "diagonals": 0
+  },
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "hbs", "json"],
+      "paths": ["styles", "templates", "lang"]
+    }
+  }
+}

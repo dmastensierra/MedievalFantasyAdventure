@@ -9,6 +9,40 @@ Text fields are **Typst markup**, not Markdown, though for the formatting
 that appears in rules text they are the same: `*bold*` and `_italic_` both
 work. Use a `|` block for anything longer than a line.
 
+The Foundry system is the second consumer. `npm run build` in
+`FoundrySystem/` reads these files, validates them, and writes what the
+character sheet uses; see [FoundrySystem/README.md](../../FoundrySystem/README.md).
+
+## Files read only by the Foundry system
+
+These hold the numbers the character sheet calculates with. The chapters stay
+the source for wording; each file's header lists its fields.
+
+| File | Holds | Checked against |
+| --- | --- | --- |
+| `skills.yaml` | every skill, its category (core or ancillary) and attributes | `src/06-skills.md` |
+| `proficiency.yaml` | proficiency and expertise bonus by level | the table in `src/06-skills.md` |
+| `classes.yaml` | hit dice, saves, skill lists, spellcasting limits | `src/05-classes.md` |
+| `races.yaml` | speed, darkvision, ability limits and increases, class restrictions | `src/03-races.md` |
+| `gear.yaml` | adventuring gear and tools, with light sources, containers and bundles | |
+| `encumbrance.yaml` | carrying capacity and encumbrance levels | |
+
+`npm test` in `FoundrySystem/` compares each file with its chapter wherever
+both state a value, so a change to one without the other is caught.
+
+### Guesses
+
+Where a chapter does not settle a value yet, the entry carries a `guess:`
+field saying what was assumed:
+
+```yaml
+- { level: 13, proficiency: +5, expertise: +9, guess: extrapolated past the chapter's table }
+```
+
+`npm run build` lists every guess. When the chapter later states the value,
+the tests fail until the YAML matches and the `guess:` is removed, so a guess
+never quietly outlives the rule it stood in for.
+
 ## `ability-modifiers.yaml`
 
 The modifier progression, used for both the reference table at the start of
@@ -77,8 +111,10 @@ both columns via `#render-armor()` and `#render-weapons()`.
 An omitted or empty field renders as `--`.
 
 Cost and weight are display strings (`5 gp`, `1/4 lb.`) because that is how
-the book prints them. Splitting them into value and unit is worth doing when
-the Roll20 sheet needs arithmetic on them — it is not needed for the PDF.
+the book prints them. The Foundry build parses them into copper pieces and
+pounds, and fails on any it cannot read, so keep them in the forms already
+used: `5 gp`, `1,000 gp`, `2 lb.`, `1/4 lb.`, `1½ lb.`. `gear.yaml` follows the
+same convention.
 
 ## `monsters/*.yaml`
 

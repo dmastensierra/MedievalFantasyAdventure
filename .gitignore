@@ -5,9 +5,13 @@ Rules/build/
 ~$*.docx
 ~$*.doc
 
-# Node (Roll20 tooling)
+# Node (Foundry tooling)
 node_modules/
 npm-debug.log*
+
+# Foundry system build output: rebuilt from Rules/data by `npm run build`.
+FoundrySystem/system/generated/
+FoundrySystem/system/packs/
 
 # Python
 __pycache__/
