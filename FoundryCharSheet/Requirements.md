@@ -1,4 +1,4 @@
-# Roll20 MFA Character Sheet Requirements and Specifications
+# Foundry MFA Character Sheet Requirements and Specifications
 
 ## Top level Requirements
 1. The character sheet provides a place to record character details as necessary for a player to keep track of a character's abilities, attacks, spells, proficiency, inventory and anything else required.
@@ -6,7 +6,7 @@
 3. Character-owned resources including spells, inventory items, or limited use special abilities are decremented when used: an attack with a bow and arrow causes the arrow inventory item to decrease by an arrow. Lighting a lantern uses oil, lighting a torch uses torches.
 4. If there is ambiguity as to which item should be decremented (for example, if the archer has both regular arrows and magic arrows +1) a small dialog shall open asking which item to use.
 5. `MFACharSheet.drawio.svg` has most of the layout for the 'Core' page.
-6. The Roll20 D&D 5e character sheet, that has recently been deprecated, is a useful source for layout of the attacks and spellcasting section.
+6. The Roll20 D&D 5e (2014) character sheet, that has recently been deprecated, is a useful source for layout of the attacks and spellcasting section.
 
 ## Appearance
 1. The character sheet shall have selectable light and dark themes
@@ -130,12 +130,12 @@
 ### Spells Page
 1. The spells page shall have a top row with 3 fields - Spell casting ability, spell save DC, and spell casting bonus.
 2. Below the top row shall be three columns for the list of spells castable by the character.
-3. Spells castable by the character include prepared spells and ritual spells in spell or prayer books that are in the core inventory.
+3. Spells castable by the character include prepared spells and those ritual spells contained in spell books or prayer books that are in the core inventory.
 4. The spells list shall be organized by spell tier.
 5. Spells prepared are selectable according to class:
    1. Clerics and Druids may select any spell from the list of spells in the rules
    2. Wizards select from spells in the spellbook(s) that are in the core inventory.
-6. Each spell entry in the spell list shall include a checkbox to indicate if it is prepared, the spell name, icons for Ritual and Concentration, letters indicating spell components (verbal, somatic, material), and icons for sending the spell description to Roll20, and displaying the spell description to the user.
+6. Each spell entry in the spell list shall include a checkbox to indicate if it is prepared, the spell name, icons for Ritual and Concentration, letters indicating spell components (verbal, somatic, material), and icons for sending the spell description to Foundry, and displaying the spell description to the user.
 7. Spell descriptions should come from the YAML files in the rules.
 
 ### Possessions Page

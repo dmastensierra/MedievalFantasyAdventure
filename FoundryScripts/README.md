@@ -1,8 +1,9 @@
-# Roll20 MFA Tools
+# Foundry MFA Tools
 
 This directory contains several tools to aid in playing MFA. Since MFA intends to require players to use resources wisely, developing strategies and tactics to best use resources, and since accounting is for most players rather boring, most of these tools help players (including the Judge) to keep track of resources and things going on in the game.
 
 ## Tools
+Many of the concepts presented here are from the Roll20 VTT, however we are using and developing for the Foundry VTT so some things below may not apply or will need some level of translation from Roll20 concept to Foundry concept.
 ### Initiative Roller
 Judge selects all tokens of creatures that may participate in combat, then clicks the `Roll Initiative` button. First turn initiative is rolled. Once the initiative tracker has gone through a full round, the initiative roller rolls initiative for the next round using the existing tokens in the tracker.
 ### TimeTracker
@@ -10,7 +11,7 @@ A tool that tracks and displays the current date and time to everyone. Has four 
 ### WeatherApp
 Connected to the time-tracker, local weather is randomly determined at the appropriate times each day. For the Judge it also provides tools to create and edit random weather generators.
 ### MapLightingTool
-Tool to automagically find walls and other light/line of sight blockers in maps and add the appropriate lines in the `light` layer. 
+Tool to automatically find walls and other light/line of sight blockers in maps and add the appropriate lines in the `light` layer. 
 ### EncounterGenerator
 This tool can roll random encounters and automatically create an encounter map including placing tokens of PCs and encountered creatures.
 ### Spell and Item Drag-n-Drop Database

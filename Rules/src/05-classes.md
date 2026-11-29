@@ -365,6 +365,12 @@ This must be a different weapon class than the first level specialization.
 
 The knight is a warrior and a noble, trained in both combat and social etiquette.
 
+#### Prerequisites
+Strength ≥ 9
+Intelligence ≥ 11
+Wisdom ≥ 11
+Charisma ≥ 13
+
 **Knight Features**
 
 Nobility
@@ -402,7 +408,7 @@ A paladin who knowingly and willingly commits an evil act loses all paladin abil
 
 #### Prerequisites
 
-Charisma ≥ 16, Wisdom ≥ 11, Strength ≥ 11
+Strength ≥ 11, Intelligence ≥ 11, Wisdom ≥ 13, Charisma ≥ 16
 
 #### Hit Points
 
@@ -440,7 +446,7 @@ Charisma ≥ 16, Wisdom ≥ 11, Strength ≥ 11
 
 *Immunity to disease* -- The paladin is immune to all disease.
 
-*Cure Disease* -- The paladin may Cure Disease (as the spell) once per week for each 5 paladin levels (rounded down).
+*Cure Disease* -- The paladin may Cure Disease (as the spell) once per week for each 5 paladin levels (rounded up).
 
 *Protection from Evil* -- The paladin has a continuous emanation of protection from evil (as the spell) that benefits himself and all allies within 10'.
 

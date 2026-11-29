@@ -223,7 +223,7 @@ Your race and class give you weapon proficiencies.
 ## Weapon Specialization
 
 Fighters and assassins can specialize in weapons. 
-This is equivelant to having expertise for proficiency bonus.
+This is equivalent to having expertise for proficiency bonus.
 Specialization is by weapon class, though there are some weapon classes that have only one weapon.
 
 - **One Handed Axes** -- hand axe, battle axe (one handed)
@@ -280,7 +280,7 @@ If the result is less than the DC you fail.
 For most skills, the judge should consider by how much a roll failed when describing the failure.
 For example: A human bard sees a comely elf enter the tavern.
 He decides he wants to seduce her.
-He orders a fine wine for her, and proceeds to make small talk, complementing her profusely, showing interest in whatever she has to say, and being the perfect gentlemen until he decides the time is right to make his move.
+He orders a fine wine for her, and proceeds to make small talk, complementing her profusely, showing interest in whatever she has to say, at the right time he becomes aloof and feigns disinterest, until he decides the time is right to make his move.
 The judge determines that elves are not particularly attracted to humans, but also elves tend to be more willing to have sex.
 He sets the DC at 20.
 The judge decides that on a roll of a natural one she is insulted, slaps his face, and makes a bit of commotion.

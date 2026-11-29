@@ -139,3 +139,11 @@ If the commission requires special materials and/or special care the cost will i
 
 ## Henchmen
 Henchmen are those men and women hired by PCs to be loyal assistants both in adventuring and in helping run the PC's affairs.
+
+### Hiring Process
+
+### Henchmen Levels
+
+### Pay
+
+### Loyalty and Morale

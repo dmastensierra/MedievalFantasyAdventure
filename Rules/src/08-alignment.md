@@ -4,7 +4,7 @@ Alignments in the worlds of MFA are a powerful, objective, metaphysical reality.
 
 **Law** is the pursuit of an orderly society and civilization. Of making sure that everyone has a well defined place within the society and knows how to behave. Predictability in everything is the ideal. In human (and demi-human) endeavors, lawfulness can express itself as anything from tradition, custom, and taboos to complex legal systems. The lawful creature's word is a contract. White lies are only acceptable to maintain peace and order.
 
-**Chaos** is randomness and entropy. Things are unpredictable. Change is pursued, just to make things different, there does not need to be a reason. The chaotic creature has no problem lying if it suits the creature's purpose. Chaos is anti-civilizational.
+**Chaos** is randomness and entropy. Things are unpredictable. Change is pursued, just to make things different, there does not need to be a reason. The chaotic creature has no problem lying if it suits the creature's purpose. Chaos is anti-civilization.
 
 **Good** is the concern for others, the protection of the weak, promoting life and happiness. It is in opposition to cruelty and needless death.
 

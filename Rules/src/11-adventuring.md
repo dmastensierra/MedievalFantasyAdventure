@@ -1,6 +1,7 @@
 # Adventuring
 
 ## Saving Throws
+
 During your adventuring career there will be many dangers that weill require a saving throw.
 Saving throws are based on your ability scores receiving any bonus or penalty asscociated.
 Additionally, your class will give you proficiency on two saving throws, making you more likely to succeed on those.
@@ -155,25 +156,25 @@ Overland travel depends on travel pace.
 | Slow        | 2 miles           | 18 miles         | Able to use stealth              |
 +-------------+-------------------+------------------+----------------------------------+
 
-## Difficult Terrain
+### Difficult Terrain
 
 The travel speeds given in the Travel Pace table assume relatively simple terrain: roads, trails, or open plains.
 But adventurers often face dense forests, deep swamps, rubble-filled ruins, steep mountains, and ice-covered ground; all considered difficult terrain.
 
 You move at half speed in difficult terrain; moving 1 foot in difficult terrain costs 2 feet of speed; so, you can cover only half the normal distance in a minute, an hour, or a day.
 
-## Special Types of Movement
+### Special Types of Movement
 
 Movement through dangerous dungeons or wilderness areas often involves more than simply walking.
 Adventurers might have to climb, crawl, swim, or jump to get where they need to go.
 
-### Climbing, Swimming, and Crawling
+#### Climbing, Swimming, and Crawling
 
 While climbing or swimming, each foot of movement costs 1 extra foot (2 extra feet in difficult terrain), unless a creature has a climbing or swimming speed.
 At the judge's option, climbing a slippery vertical surface or one with few handholds requires a successful Athletics or Climbing check depending on difficulty.
 Similarly, gaining any distance in rough water might require a successful Athletics check.
 
-### Jumping
+#### Jumping
 
 Your Strength determines how far you can jump.
 
@@ -241,20 +242,20 @@ The soft light of twilight and dawn also counts as dim light.
 A particularly brilliant full moon might bathe the land in dim light.
 
 **Darkness** creates a heavily obscured area.
-Characters face darkness outdoors at night (even most moonlit nights), within the confines of an unlit dungeon or a subterranean vault, or in an area of magical darkness.
+Characters face darkness outdoors at night (including nights with less than a half-moon), within the confines of an unlit dungeon or a subterranean vault, or in an area of magical darkness.
 
-### Blindsight
+#### Blindsight
 
 A creature with blindsight can perceive its surroundings without relying on sight, within a specific radius.
 Creatures without eyes, such as oozes, and creatures with echolocation or heightened senses, such as bats and true dragons, have this sense.
 
-### Darkvision
+#### Darkvision
 
 Many creatures in fantasy gaming worlds, especially those that dwell underground, have darkvision.
 Within a specified range, a creature with darkvision can see in darkness as if the darkness were dim light, so areas of darkness are only lightly obscured as far as that creature is concerned.
 However, the creature can't discern color in darkness, only shades of gray.
 
-### Truesight
+#### Truesight
 
 A creature with truesight can, out to a specific range, see in normal and magical darkness, see invisible creatures and objects, automatically detect visual illusions and succeed on saving throws against them, and perceives the original form of a shapechanger or a creature that is transformed by magic.
 Furthermore, the creature can see into the Ethereal Plane.
@@ -314,14 +315,14 @@ Of course, the characters are not required to be in exploration mode, but then t
 
 Dungeon exploration follows a simple turn-based process:
 
-1.  Judge checks for wandering monsters.
-    The judge determines chance based on the dungeon and how loud (or quiet) the party is.
+1. Judge checks for wandering monsters.
+   The judge determines chance based on the dungeon and how loud (or quiet) the party is.
 
-2.  Party decides on actions to take during the turn
+2. Party decides on actions to take during the turn
 
-3.  The judge adjudicates and describes what happens, mapper updates map as appropriate
+3. The judge adjudicates and describes what happens, mapper updates map as appropriate
 
-4.  Update time records, check any spell durations, check for any torches or lanterns burning out.
+4. Update time records, check any spell durations, check for any torches or lanterns burning out.
 
 Typical activities include moving, searching, mapping, resting, and disabling or setting traps.
 
@@ -332,28 +333,36 @@ The characters may do quick searches for traps, and one or more characters may u
 
 Like dungeon exploration, wilderness exploration follows a set process.
 This process is, however, a little more complicated.
+When exploring the wilderness, the characters move at a slow pace.
 
-1.  Determine the weather for the next 24 hours.
+1. Determine the weather for the next 24 hours.
 
-2.  For each 2-3 hours of travel (4 times per day):
+2. For each 2-3 hours of travel (4 times per day):
+   
+   a.  Determine direction of travel and whether to hunt and forage.
+   
+   b.  Check route-finding
+   
+   c.  Check for encounter
 
-    a.  Determine direction of travel and whether to hunt and forage.
+   d.  Check for finding a point of interest 
+   
+   e.  Update map and time records
 
-    b.  Check route-finding
+3. Set camp and watches
+   
+   a.  Check for encounters (evening, at night, in the morning)
+   
+   b.  Determine the day's hunting and foraging results
+   
+   c.  Check for good rest.
 
-    c.  Check for encounter
+4. Update time records
 
-    d.  Update map and time records
+#### Non-exploration Overland Travel
 
-3.  Set camp and watches
-
-    a.  Check for encounters (evening, at night, in the morning)
-
-    b.  Determine the day's hunting and foraging results
-
-    c.  Check for good rest.
-
-4.  Update time records
+For most overland travel, the wilderness exploration process should be used, skipping the point of interest check if they are not exploring.
+Depending on the type of terrain, level of settlement, and populations of creatures in an area a judge may decide to reduce the number of encounter checks or just narrate the travel. 
 
 #### Route-finding
 
@@ -361,7 +370,7 @@ Part of wilderness exploration is route-finding.
 For each travel segment a Survival roll is made to determine the outcome of route-finding (i.e. not getting lost).
 The DC is dependent on the terrain being explored.
 If the group is following a well-established trail or road, route-finding is automatic.
-If the group is travelling in watercraft on a river or along a shoreline, route finding is automatic.
+If the group is traveling in watercraft on a river or along a shoreline, route finding is automatic.
 If the party fails to route-find, roll d20 again adding all applicable Survival modifiers (proficiency/expertise and wisdom).
 
 +------------------------------+--------+
@@ -379,9 +388,9 @@ If the party fails to route-find, roll d20 again adding all applicable Survival 
 +----------+----------------------------------------------------------+
 | **Roll** | **Outcome**                                              |
 +:========:+==========================================================+
-| 1-8      | Lost. Move in a random direction. PCs are unaware.       |
+| 1-6      | Lost. Move in a random direction. PCs are unaware.       |
 +----------+----------------------------------------------------------+
-| 9-12     | Circled around or blocked. Make no progress.             |
+| 7-12     | Circled around or blocked. Make no progress.             |
 +----------+----------------------------------------------------------+
 | 13+      | End up left or right of intended direction. PC knows it. |
 +----------+----------------------------------------------------------+
@@ -390,12 +399,12 @@ If the result is to end up just left or right of the intended direction of trave
 In mountains, this might be described as "You chose a canyon to follow to the west, as you follow it, the canyon turns more northward."
 
 The judge can (and should) alter the DC for the given terrain if the judge determines the area is more challenging than normal.
-For example, if the characters are travelling through very dense forest the judge may treat that as the same DC as mountains.
+For example, if the characters are traveling through very dense forest the judge may treat that as the same DC as mountains.
 
 #### Hunting and Foraging
 
-Characters with the survival skill may hunt and forage either as a dedicated activity for the day or while travelling.
-Hunting and foraging is done at disadvantage while travelling, and only one half the amount of food will be taken.
+Characters with the survival skill may hunt and forage either as a dedicated activity for the day or while traveling.
+Hunting and foraging is done at disadvantage while traveling, and only one half the amount of food will be taken.
 
 +----------------------+-----------------------+-----------------------+
 | Food Availability    | DC                    | Quantity Taken        |

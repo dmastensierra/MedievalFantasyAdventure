@@ -5,14 +5,14 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
 ## Directory Outline
 `./MedievalFantasyAdventure/`</br>
   |</br>
-  |--`Roll20CharSheet/`</br>
+  |--`FoundryCharSheet/`</br>
   |</br>
-  |--`Roll20Scripts/`</br>
+  |--`FoundryScripts/`</br>
   |</br>
   |--`Rules/`</br>
 
-  `Roll20CharSheet` is for the development of the MFA Character sheet for the Roll20 VTT.</br>
-  `Roll20Scripts` is the folder for development of all the tools to run MFA in Roll20 VTT.</br>
+  `FoundryCharSheet` is for the development of the MFA Character sheet for the Foundry VTT.</br>
+  `FoundryScripts` is the folder for development of all the tools to run MFA in Foundry VTT.</br>
   `Rules` is the folder where the MFA rules live.</br>
 
 ## Tasks
@@ -41,13 +41,14 @@ Medieval Fantasy Adventure is a low to medium magic, high fantasy table-top role
     4. Adjust page location, make sure it appears on a left-hand page before the ToC.
 6. Adjust title page to not split words.
 
-### Roll20 Character Sheet
-1. Human task - initial layout of sheet elements
-2. setup Roll20 character sheet sandbox to test the new sheet
-3. Create basic sheet (CSS, HTML elements)
-4. Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.)
-5. Create code to add and roll attacks
-6. Link spell use from attacks to spell prep. (i.e. on a roll that causes the spell to become unprepped, unprep the spell in the sheet. Also check that the spell is prepped before rolling, alerting the user that it is unprepped instead of rolling)
-7. Link actions that use limited resources to appropriate resource tracker.
+### Foundry Character Sheet
+1. ~~Human task - initial layout of sheet elements~~ (done enough)
+2. set up Foundry VTT Game System and Add-on Modules to support MFA
+3. set up Foundry VTT character sheet sandbox to test the new sheet (is this necessary, desirable, or possible in Foundry? I know it is necessary in Roll20)
+4. Create basic sheet (CSS, HTML elements)
+5. Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.)
+6. Create code to add and roll attacks
+7. Link spell use from attacks to spell prep. (i.e. on a roll that causes the spell to become unprepped, unprep the spell in the sheet. Also check that the spell is prepped before rolling, alerting the user that it is unprepped instead of rolling)
+8. Link actions that use limited resources to appropriate resource tracker.
 
-### Roll20 Tools
+### Foundry VTT Tools

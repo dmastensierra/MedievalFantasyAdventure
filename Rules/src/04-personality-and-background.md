@@ -11,11 +11,11 @@ If you wish to multi-class a character, then you should lay the groundwork for i
 There are no hard and fast rules for this as each situation is different, work with the judge.
 
 Social class is another consideration.
-For a European Medieval setting, it is most likely that characters are either of the lowest classes, scions of travelling merchants, or some form of minor nobility.
+For a European Medieval setting, it is most likely that characters are either of the lowest classes, scions of traveling merchants, or some form of minor nobility.
 If the latter, the character is most likely a younger and/or illegitimate child with no inheritance.
 Knights must be of noble birth.
 
 A final consideration is whether they are from an urban or rural area.
-90-95% of all people are rural farmers, and nobles are land holders in rural areas, not urbane merchants.
+90-95% of all people are rural farmers, and nobles are land holders in rural areas, not urban merchants.
 
 Whatever your character's background, pick two plus your intelligence modifier skills or languages (minimum 1) to be proficient in.

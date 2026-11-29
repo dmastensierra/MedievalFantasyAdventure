@@ -91,6 +91,32 @@ Examples include clerics and paladins donating to their order, the wizard buying
 In other words, the character "buys" experience points with their hard-earned treasure, but it must be in keeping with the PC's character and should be role-played.
 Likewise the character should not gain much more benefit than goodwill.
 
+## Judging Adventures
+
+### Dungeons
+
+### Wilderness
+
+#### Random Encounters
+Prior to the adventurers departing on a wilderness trip, the judge should determine the types of creatures and natural events that the party might encounter, and how frequently might they encounter something.
+Then, in MFA we urge the judge to also create a table of how the creature(s) is encountered - with most of the entries being just seeing scat, tracks, or other evidence of the creature passing by.
+
+Prior to the expedition:
+1. Determine how often the party should encounter something
+2. Create random encounter tables for each area
+3. Create a random table for what the characters find first.
+
+During the adventure:
+1. Roll to see if the party encounters something
+2. Roll to see what is encountered
+3. Roll to see what the characters find first
+
+**What the characters find first.**
+When the PCs have an encounter they are not always going to start staring at the creature 30'-180' away.
+The PCs are more likely to see a rising dust cloud from the orc warband long before the orcs get close.
+Likewise, since dragons cause *fear* in most creatures, the PCs will most likely find themselves wondering where their sudden trepidation comes from before they see the dragon flying in the sky.
+
+
 ## Gambling
 When a character wishes to gamble, the judge should assume the players have gathered to play this game; not poker, blackjack, or roulette.
 Here are rules that abstract away the gambling game, relying instead on the character's dice and card skills. Mathematically, these rules provide similar net averages over time compared to real world gambling, but they have swingier results.

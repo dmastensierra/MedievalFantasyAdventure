@@ -346,13 +346,6 @@ weapons:
     damage-type: piercing
     weight: 1 lb.
     properties: [Ammunition (range 25/100), loading]
-  - name: "Crossbow, hand"
-    category: Martial Ranged Weapons
-    cost: 75 gp
-    damage: 1d6
-    damage-type: piercing
-    weight: 3 lb.
-    properties: [Ammunition (range 30/120), light, loading]
   - name: "Crossbow, heavy"
     category: Martial Ranged Weapons
     cost: 50 gp

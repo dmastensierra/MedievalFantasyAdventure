@@ -420,6 +420,25 @@ A creature marked with a dash never checks morale at all.
 ```
 
 ### Dragons
+When and where Dragons first came into being is a subject of much speculation among sages, though little evidence exists.
+What is known is that even the oldest folklore mentions dragons.
+
+Dragons are massive, scaled creatures with both forearms and wings.
+They are carnivorous, hunting like raptors except that they hunt for medium and large fauna including herd animals and people.
+Some dragons find princesses and young noble ladies especially delectable.
+Dragons also have a love of precious metals and gemstones surpassing that of dwarves.
+
+Dragons are highly intelligent, having their own language (draconic) and often speaking many other languages as well.
+Some dragons study arcane, divine, and/or primal magic, becoming powerful wizards, clerics, and druids.
+
+Because dragons are so powerful, the gods have given most creatures an innate fear of dragons, often creatures will sense this fear before they consciously sense the dragon's approach.
+
+There are several types of dragons that can be divided into two groups, the metallic dragons and the chromatic dragons.
+Metallic dragons do not normally hunt people or their herds, viewing humanoids as a curiosity and their herds as being too easy.
+Some metallic dragons serve neutral or good gods and will help people if they believe it is in their deity's interest.
+Chromatic dragons on the other hand, usually prefer hunting humanoids and their herds.
+Moreover, most chromatic dragons serve evil gods or ally themselves with fiends. 
+
 
 ```{=typst}
 #render-monsters("/data/monsters/dragons.yaml")
