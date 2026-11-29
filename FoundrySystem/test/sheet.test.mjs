@@ -17,7 +17,7 @@ const SYSTEM_DIR = fileURLToPath(new URL("../system/", import.meta.url));
 
 globalThis.foundry = {
   applications: {
-    api: {HandlebarsApplicationMixin: Base => class extends Base {}},
+    api: {HandlebarsApplicationMixin: Base => class extends Base {}, ApplicationV2: class {}, DialogV2: class {}},
     sheets: {ActorSheetV2: class {}}
   }
 };
@@ -96,12 +96,35 @@ test("clicking a value rolls the check it stands for", async () => {
   await assert.rejects(roll.call({actor}, new Event("click"), {dataset: {check: "attack"}}), /Unknown check/);
 });
 
+test("clicking an attack rolls it; its gear opens its setup window", async () => {
+  const calls = [];
+  const actor = {id: "actor1", rollAttack: id => calls.push(`roll ${id}`)};
+  const line = {closest: () => ({dataset: {attackId: "dougalRapier0001"}}), dataset: {}};
+  // An open setup window for that attack is brought forward rather than opened twice.
+  foundry.applications.instances = new Map([
+    ["mfa-attack-actor1-dougalRapier0001", {render: options => calls.push(`open ${JSON.stringify(options)}`)}]
+  ]);
+  const {rollAttack, editAttack} = CharacterSheet.DEFAULT_OPTIONS.actions;
+  await rollAttack.call({actor}, new Event("click"), line);
+  await editAttack.call({actor}, new Event("click"), line);
+  assert.deepEqual(calls, ["roll dougalRapier0001", 'open {"force":true}']);
+});
+
 test("every label in the code is translated", async () => {
   const keys = Object.values(MFA.abilities).flatMap(a => [a.label, a.abbreviation]);
   keys.push(...COIN_KEYS.map(k => `MFA.Coin.${k}`));
-  for ( const file of ["mfa.mjs", "module/sheets/core-context.mjs", "module/dice/checks.mjs", "module/dice/good-rest-prompt.mjs"] ) {
+  keys.push(...["attack", "damage", "ac"].map(t => `MFA.Modifier.${t}`));
+  keys.push(...["none", "proficient", "expert"].map(p => `MFA.Attack.Proficiency.${p}`));
+  keys.push(...["critical", "critical-if-hit", "miss"].map(o => `MFA.Attack.Outcome.${o}`));
+  for ( const file of [
+    "mfa.mjs", "module/sheets/core-context.mjs", "module/sheets/character-sheet.mjs", "module/dice/checks.mjs",
+    "module/dice/good-rest-prompt.mjs", "module/dice/attacks.mjs", "module/apps/attack-config.mjs",
+    "module/apps/attack-config-context.mjs"
+  ] ) {
     const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
     keys.push(...[...source.matchAll(/"(MFA\.[\w.]+)"/g)].map(m => m[1]));
   }
-  assert.deepEqual(keys.filter(k => typeof translate(k) !== "string"), []);
+  // Tab label prefixes ("MFA.Tab") are completed by Foundry with each tab's id; tested above.
+  const prefixes = new Set(Object.values(CharacterSheet.TABS).map(t => t.labelPrefix));
+  assert.deepEqual(keys.filter(k => !prefixes.has(k) && (typeof translate(k) !== "string")), []);
 });

@@ -1,3 +1,5 @@
+import AttackConfig from "../apps/attack-config.mjs";
+import {blankModifier} from "../rules/attacks.mjs";
 import {rollInitiative} from "../dice/checks.mjs";
 import {promptGoodRest} from "../dice/good-rest-prompt.mjs";
 import {prepareCoreContext} from "./core-context.mjs";
@@ -28,7 +30,11 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     actions: {
       addSkillRow: CharacterSheet.#onAddSkillRow,
       roll: CharacterSheet.#onRoll,
-      goodRest: CharacterSheet.#onGoodRest
+      goodRest: CharacterSheet.#onGoodRest,
+      rollAttack: CharacterSheet.#onRollAttack,
+      editAttack: CharacterSheet.#onEditAttack,
+      addAttack: CharacterSheet.#onAddAttack,
+      addModifier: CharacterSheet.#onAddModifier
     }
   };
 
@@ -117,6 +123,54 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   static async #onGoodRest() {
     const choice = await promptGoodRest();
     if ( choice ) await this.actor.rollGoodRest(choice);
+  }
+
+  /** The id of the attack line a clicked element belongs to. */
+  static #attackId(target) {
+    return target.closest("[data-attack-id]")?.dataset.attackId;
+  }
+
+  /**
+   * Roll an attack line.
+   * @this {CharacterSheet}
+   */
+  static async #onRollAttack(event, target) {
+    return this.actor.rollAttack(CharacterSheet.#attackId(target));
+  }
+
+  /**
+   * Open an attack line's setup window, or bring it forward if it is open.
+   * @this {CharacterSheet}
+   */
+  static #onEditAttack(event, target) {
+    CharacterSheet.openAttackConfig(this.actor, CharacterSheet.#attackId(target));
+  }
+
+  /**
+   * Add an attack line and open its setup window.
+   * @this {CharacterSheet}
+   */
+  static async #onAddAttack() {
+    const id = foundry.utils.randomID();
+    const attacks = [...foundry.utils.deepClone(this.actor._source.system.attacks), {id, name: game.i18n.localize("MFA.Attack.New")}];
+    await this.actor.update({"system.attacks": attacks});
+    CharacterSheet.openAttackConfig(this.actor, id);
+  }
+
+  /**
+   * Add a global modifier row, ready to use.
+   * @this {CharacterSheet}
+   */
+  static async #onAddModifier() {
+    const modifiers = [...foundry.utils.deepClone(this.actor._source.system.modifiers), {...blankModifier(), active: true}];
+    await this.actor.update({"system.modifiers": modifiers});
+  }
+
+  /** Show the setup window for one of an actor's attacks. */
+  static openAttackConfig(actor, attackId) {
+    const id = `mfa-attack-${actor.id}-${attackId}`;
+    const app = foundry.applications.instances.get(id) ?? new AttackConfig({actor, attackId});
+    return app.render({force: true});
   }
 
   /**

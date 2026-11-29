@@ -1,0 +1,27 @@
+<div class="mfa-chat-card">
+  {{#if range}}<p class="mfa-chat-line">{{range}}</p>{{/if}}
+
+  {{#if toHit}}
+  <section class="mfa-chat-section">
+    {{{toHit.html}}}
+    {{#if toHit.note}}<p class="mfa-chat-note">{{toHit.note}}</p>{{/if}}
+  </section>
+  {{/if}}
+
+  {{#each damage}}
+  <section class="mfa-chat-section" data-amount="{{total}}">
+    {{{html}}}
+    <div class="mfa-chat-apply">
+      <button type="button" data-mfa-apply="1">{{@root.labels.apply}}</button>
+      <button type="button" data-mfa-apply="0.5">{{@root.labels.half}}</button>
+      <button type="button" data-mfa-apply="2">{{@root.labels.double}}</button>
+    </div>
+  </section>
+  {{/each}}
+
+  {{#if save}}
+  <p class="mfa-chat-line"><strong>{{save.text}}</strong>{{#if save.effect}}: {{save.effect}}{{/if}}</p>
+  {{/if}}
+
+  {{#if description}}<p class="mfa-chat-line mfa-chat-description">{{description}}</p>{{/if}}
+</div>

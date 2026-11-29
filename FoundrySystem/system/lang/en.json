@@ -15,12 +15,30 @@
       "bio": "Bio"
     },
     "Ability": {
-      "str": {"long": "Strength", "abbr": "Str"},
-      "dex": {"long": "Dexterity", "abbr": "Dex"},
-      "con": {"long": "Constitution", "abbr": "Con"},
-      "int": {"long": "Intelligence", "abbr": "Int"},
-      "wis": {"long": "Wisdom", "abbr": "Wis"},
-      "cha": {"long": "Charisma", "abbr": "Chr"}
+      "str": {
+        "long": "Strength",
+        "abbr": "Str"
+      },
+      "dex": {
+        "long": "Dexterity",
+        "abbr": "Dex"
+      },
+      "con": {
+        "long": "Constitution",
+        "abbr": "Con"
+      },
+      "int": {
+        "long": "Intelligence",
+        "abbr": "Int"
+      },
+      "wis": {
+        "long": "Wisdom",
+        "abbr": "Wis"
+      },
+      "cha": {
+        "long": "Charisma",
+        "abbr": "Chr"
+      }
     },
     "Field": {
       "Portrait": "Portrait: click to change",
@@ -46,7 +64,77 @@
       "AncillarySkills": "Ancillary Skills",
       "SavesAndSkills": "Saves and Skills",
       "Combat": "Combat",
+      "Attacks": "Attacks and Spellcasting",
+      "Modifiers": "Global Modifiers",
       "Inventory": "Inventory"
+    },
+    "Attack": {
+      "Name": "Name",
+      "Atk": "Atk",
+      "DamageType": "Damage / Type",
+      "Add": "Add an attack",
+      "New": "New attack",
+      "Unnamed": "Unnamed attack",
+      "RollLabel": "Roll {name}",
+      "SetupLabel": "Set up {name}",
+      "Title": "Attack: {name}",
+      "Range": "Range",
+      "FillFromWeapon": "Fill in from a weapon",
+      "Fill": "Fill",
+      "AttackRoll": "Attack roll",
+      "Ability": "Ability",
+      "ProficiencyLabel": "Proficiency",
+      "Proficiency": {
+        "none": "Not proficient",
+        "proficient": "Proficient",
+        "expert": "Expert"
+      },
+      "Other": "Other modifier",
+      "CriticalOn": "Critical on",
+      "Damage": "Damage",
+      "SecondDamage": "Second damage",
+      "Dice": "Dice",
+      "Type": "Damage type",
+      "DamageOfType": "{type} damage",
+      "Critical": "Critical",
+      "SavingThrow": "Saving throw",
+      "SaveAbility": "Saved with",
+      "DCFrom": "DC from",
+      "FixedDC": "Fixed DC",
+      "SaveEffect": "Effect",
+      "SaveLine": "DC {dc} {ability} save",
+      "Description": "Description",
+      "Delete": "Delete attack",
+      "DeleteConfirm": "Delete {name}? This cannot be undone.",
+      "None": "None",
+      "PreviewToHit": "Attack bonus {bonus}, critical on {critical}",
+      "Outcome": {
+        "critical": "Natural 20: a critical hit",
+        "critical-if-hit": "A critical hit, if it hits",
+        "miss": "Natural 1: a miss"
+      },
+      "ChooseWeapon": "Choose a weapon",
+      "With": "with {names}",
+      "RolledWith": "Rolled with global modifiers: {list}"
+    },
+    "Modifier": {
+      "attack": "Attack",
+      "damage": "Damage",
+      "ac": "AC",
+      "Active": "Active",
+      "Target": "Modifies",
+      "Value": "Amount",
+      "Name": "Name",
+      "Add": "Add a modifier",
+      "Type": "Type"
+    },
+    "Damage": {
+      "Apply": "Apply",
+      "Half": "Half",
+      "Double": "Double",
+      "SelectTokens": "Select the tokens to apply the damage to.",
+      "NotOwner": "You do not own {name}, so cannot damage it.",
+      "Taken": "{name} takes {damage} damage."
     },
     "Skill": {
       "Class": "Class",
@@ -65,6 +153,8 @@
       "InitiativeBonus": "Initiative bonus",
       "SpeedBonus": "Speed bonus",
       "Exhaustion": "Exhaustion",
+      "BaseAC": "Base",
+      "BaseACHint": "Armor class before global AC modifiers",
       "GoodRest": "Good rest",
       "GoodRestHint": "Roll the Constitution check after a night's rest",
       "DeathSave": "Death save",

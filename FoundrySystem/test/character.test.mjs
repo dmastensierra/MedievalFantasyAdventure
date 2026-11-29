@@ -111,6 +111,31 @@ describe("multiclass proficiency", () => {
   });
 });
 
+describe("attacks and global modifiers", () => {
+  test("Black Dougal's attack lines", () => {
+    const d = deriveCharacter(dougal, rules);
+    assert.deepEqual(d.attacks.map(a => `${a.toHit.label} ${a.damage.map(x => x.label).join(" + ")}`),
+      ["+6 1d8+3", "+6 1d6+3"]);
+  });
+
+  test("AC modifiers add to the base armor class", () => {
+    const modifiers = [
+      {active: true, target: "ac", value: "+1", name: "Ring", type: ""},
+      {active: true, target: "ac", value: "+2", name: "Shield of faith", type: ""},
+      {active: false, target: "ac", value: "+5", name: "Not today", type: ""}
+    ];
+    assert.equal(deriveCharacter(character({modifiers}), rules).ac.total, 13 + 3);
+  });
+
+  test("active modifiers that cannot be read are listed", () => {
+    const modifiers = [
+      {active: true, target: "attack", value: "+1", name: "", type: ""},
+      {active: true, target: "attack", value: "lots", name: "", type: ""}
+    ];
+    assert.deepEqual(deriveCharacter(character({modifiers}), rules).invalidModifiers, [1]);
+  });
+});
+
 describe("ability checks", () => {
   test("are the modifier for most characters", () => {
     const d = deriveCharacter(dougal, rules);
@@ -161,14 +186,14 @@ describe("spellcasting", () => {
     const d = deriveCharacter(character({classes: [{key: "wizard", level: 5}]}), rules);
     assert.deepEqual(d.spellcasting, [{
       class: "wizard", level: 5, maxTier: 3, prepared: 6, cantrips: 4,
-      lists: [{list: "Arcane", ability: "int", mod: 2, bonus: 5}]
+      lists: [{list: "Arcane", ability: "int", mod: 2, bonus: 5, saveDc: 8 + 3 + 2}]
     }]);
   });
 
   test("proficiency comes from the casting class's level, not total level", () => {
     const d = deriveCharacter(character({classes: [{key: "thief", level: 8}, {key: "cleric", level: 1}]}), rules);
     assert.equal(d.proficiency, 4, "total level 9");
-    assert.deepEqual(d.spellcasting[0].lists, [{list: "Divine", ability: "wis", mod: 0, bonus: 2}]);
+    assert.deepEqual(d.spellcasting[0].lists, [{list: "Divine", ability: "wis", mod: 0, bonus: 2, saveDc: 8 + 2}]);
   });
 
   test("a bard casts from two lists with their own abilities; unsettled limits stay unset", () => {

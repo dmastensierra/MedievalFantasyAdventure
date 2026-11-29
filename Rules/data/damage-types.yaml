@@ -1,0 +1,19 @@
+# Damage types, for the character sheet's damage type fields.
+#
+# From src/12-encounters-and-combat.md ("Damage Types"); FoundrySystem/test
+# checks that the two list the same types.
+
+damage-types:
+  - Acid
+  - Bludgeoning
+  - Cold
+  - Fire
+  - Force
+  - Lightning
+  - Necrotic
+  - Piercing
+  - Poison
+  - Psychic
+  - Radiant
+  - Slashing
+  - Thunder

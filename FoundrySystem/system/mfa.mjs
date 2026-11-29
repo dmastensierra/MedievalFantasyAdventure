@@ -3,6 +3,7 @@
  */
 import {MFA} from "./module/config.mjs";
 import {ACTOR_MODELS, ITEM_MODELS} from "./module/data/_module.mjs";
+import {activateAttackCard} from "./module/dice/attacks.mjs";
 import MFAActor from "./module/documents/actor.mjs";
 import {CharacterSheet} from "./module/sheets/_module.mjs";
 
@@ -25,3 +26,6 @@ Hooks.once("init", () => {
 
   console.log("MFA | Initialized");
 });
+
+// Attack cards' apply-damage buttons.
+Hooks.on("renderChatMessageHTML", activateAttackCard);

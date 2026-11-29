@@ -15,7 +15,8 @@
 /*  Tokens                                                           */
 /* ---------------------------------------------------------------- */
 
-.mfa.sheet {
+/* Every MFA window, the sheet and the setup windows alike. */
+.application.mfa {
   --mfa-bg: #f4f3ef;            /* behind the blocks */
   --mfa-surface: #ffffff;       /* blocks and fields */
   --mfa-text: #1c1c1e;
@@ -26,6 +27,7 @@
   --mfa-on-accent: #ffffff;
   --mfa-selected: #b3261e;      /* chosen toggle: 6.5:1 with white */
   --mfa-on-selected: #ffffff;
+  --mfa-danger: #b3261e;        /* something that cannot be read; deleting */
 
   /* Coins keep their metal colors in both themes, with dark text on them. */
   --mfa-coin-text: #1c1c1e;
@@ -43,8 +45,8 @@
   --mfa-radius: 16px;
 }
 
-.theme-dark .mfa.sheet,
-.mfa.sheet.theme-dark {
+.theme-dark .application.mfa,
+.application.mfa.theme-dark {
   --mfa-bg: #1e1f22;
   --mfa-surface: #2a2c30;
   --mfa-text: #ecebe8;
@@ -55,10 +57,11 @@
   --mfa-on-accent: #10151c;
   --mfa-selected: #b3261e;
   --mfa-on-selected: #ffffff;
+  --mfa-danger: #ff8a80;
 }
 
 /* After the dark rules: a sheet set to light stays light in a dark interface. */
-.mfa.sheet.theme-light {
+.application.mfa.theme-light {
   --mfa-bg: #f4f3ef;
   --mfa-surface: #ffffff;
   --mfa-text: #1c1c1e;
@@ -67,6 +70,7 @@
   --mfa-border-strong: #3a3a3c;
   --mfa-accent: #0b62c4;
   --mfa-on-accent: #ffffff;
+  --mfa-danger: #b3261e;
 }
 
 /* ---------------------------------------------------------------- */
@@ -631,21 +635,139 @@
   color: var(--mfa-text);
 }
 
-/* Values typed straight onto a shape: no box until hovered or focused. */
-.mfa.sheet :is(.mfa-ac-value, .mfa-hp input) {
+/* Hit points are typed straight onto the block: no box until hovered or focused. */
+.mfa.sheet .mfa-hp input {
   position: relative;
   border-color: transparent;
   background: transparent;
 }
 
-.mfa.sheet :is(.mfa-ac-value, .mfa-hp input):is(:hover, :focus) {
+.mfa.sheet .mfa-hp input:is(:hover, :focus) {
   border-color: var(--mfa-border);
 }
 
+/* Armor class: the total on the shield, the base it starts from below. */
+.mfa.sheet .mfa-ac-group {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
 .mfa.sheet .mfa-ac-value {
-  width: 48px;
-  height: auto;
+  position: relative;
   font-size: var(--mfa-big-value-size);
+}
+
+.mfa.sheet .mfa-ac-base {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mfa.sheet .mfa-ac-base input {
+  width: 44px;
+}
+
+/* Attacks and spellcasting, and global modifiers: lists within the combat block. */
+.mfa.sheet .mfa-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mfa-border);
+}
+
+.mfa.sheet :is(.mfa-attack-list, .mfa-modifier-list) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mfa.sheet :is(.mfa-attack-head, .mfa-attack) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1.1fr) 22px;
+  gap: 4px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-attack-head {
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}
+
+/* Block, not Foundry's centered flex button, so a long name ends in an ellipsis. */
+.mfa.sheet .mfa-attack-name {
+  display: block;
+  overflow: hidden;
+  padding: 1px 4px;
+  border: 1px solid var(--mfa-border);
+  border-radius: 4px;
+  background: var(--mfa-surface);
+  font-size: var(--mfa-value-size);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mfa.sheet .mfa-attack-bonus {
+  font-size: var(--mfa-value-size);
+  text-align: center;
+}
+
+.mfa.sheet .mfa-attack-damage {
+  overflow: hidden;
+  font-size: var(--mfa-value-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mfa.sheet .mfa-icon {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mfa-muted);
+}
+
+.mfa.sheet .mfa-icon:hover {
+  color: var(--mfa-accent);
+}
+
+.mfa.sheet .mfa-modifier {
+  display: grid;
+  grid-template-columns: 16px 64px 50px minmax(0, 1fr) 58px;
+  gap: 3px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-modifier :is(input[type="text"], select) {
+  width: 100%;
+  min-width: 0;
+  padding: 1px 3px;
+}
+
+/* Placeholders are hints, not values: label size, so they fit the narrow boxes. */
+.mfa.sheet .mfa-modifier input::placeholder {
+  font-size: var(--mfa-label-size);
+}
+
+/* An active modifier or damage formula that cannot be read. */
+.mfa.sheet .mfa-modifier.mfa-invalid input[name$=".value"] {
+  border-color: var(--mfa-danger);
+  color: var(--mfa-danger);
+}
+
+.mfa.sheet .mfa-attack-damage.mfa-invalid {
+  color: var(--mfa-danger);
 }
 
 .mfa.sheet .mfa-hp {
@@ -758,3 +880,103 @@
 .mfa.sheet .mfa-coin-cp input { background: var(--mfa-cp); border-color: var(--mfa-cp-edge); }
 .mfa.sheet .mfa-coin-sp input { background: var(--mfa-sp); border-color: var(--mfa-sp-edge); }
 .mfa.sheet .mfa-coin-gp input { background: var(--mfa-gp); border-color: var(--mfa-gp-edge); }
+
+/* ---------------------------------------------------------------- */
+/*  Attack setup window                                              */
+/* ---------------------------------------------------------------- */
+
+.application.mfa-attack-config .mfa-config {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.application.mfa-attack-config .mfa-config-row {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.application.mfa-attack-config .mfa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.application.mfa-attack-config .mfa-grow {
+  flex: 1 1 auto;
+}
+
+.application.mfa-attack-config .mfa-label {
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}
+
+.application.mfa-attack-config fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.application.mfa-attack-config legend label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.application.mfa-attack-config input[type="number"] {
+  width: 64px;
+}
+
+.application.mfa-attack-config .mfa-config-preview {
+  margin: 0;
+  color: var(--mfa-muted);
+  font-style: italic;
+}
+
+.application.mfa-attack-config .mfa-invalid {
+  color: var(--mfa-danger);
+}
+
+.application.mfa-attack-config .mfa-config-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.application.mfa-attack-config .mfa-danger {
+  flex: 0 0 auto;
+  color: var(--mfa-danger);
+}
+
+/* ---------------------------------------------------------------- */
+/*  Attack cards in chat                                             */
+/* ---------------------------------------------------------------- */
+
+.mfa-chat-card .mfa-chat-section {
+  margin: 4px 0;
+}
+
+.mfa-chat-card :is(.mfa-chat-line, .mfa-chat-note) {
+  margin: 4px 0;
+}
+
+.mfa-chat-card .mfa-chat-note {
+  font-style: italic;
+}
+
+.mfa-chat-card .mfa-chat-apply {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.mfa-chat-card .mfa-chat-apply button {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  padding: 2px 4px;
+  line-height: normal;
+  font-size: 12px;
+}

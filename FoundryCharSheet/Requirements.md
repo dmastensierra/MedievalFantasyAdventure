@@ -96,7 +96,7 @@
    8. attribute selector for damage modifier
    9. a field for a number that indicates any other damage modifiers
    10. a field for damage type
-   11. a second set of elements 5-9.
+   11. a second set of elements for damage (elements 6-10 above).
    12. a checkbox to indicate saving throw
    13. a dropdown to select attribute for the saving throw
    14. a dropdown to select the source of the save DC

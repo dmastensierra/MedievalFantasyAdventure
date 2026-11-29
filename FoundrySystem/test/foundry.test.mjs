@@ -106,6 +106,27 @@ describe("against Foundry's own schemas", {skip}, () => {
       assert.throws(() => new CharacterData({rollOptions: {advantage: "double"}}, {strict: true}));
     });
 
+    test("a new character has no attacks and three blank global modifier rows", () => {
+      const blank = new CharacterData({});
+      assert.deepEqual(blank.toObject().attacks, []);
+      assert.deepEqual(blank.toObject().modifiers.map(m => m.active), [false, false, false]);
+    });
+
+    test("a new attack line gets its defaults and its own id", () => {
+      const model = new CharacterData({attacks: [{name: "Club"}, {name: "Dagger"}]}, {strict: true});
+      const [club, dagger] = model.toObject().attacks;
+      assert.match(club.id, /^[A-Za-z0-9]{16}$/);
+      assert.notEqual(club.id, dagger.id);
+      assert.deepEqual(club.toHit, {enabled: true, ability: "str", proficiency: "proficient", bonus: 0, critical: 20});
+      assert.deepEqual(club.damage2, {enabled: false, formula: "", ability: "", bonus: 0, type: ""});
+      assert.equal(club.save.dcSource, "fixed");
+    });
+
+    test("attack proficiency and modifier targets accept only their listed choices", () => {
+      assert.throws(() => new CharacterData({attacks: [{toHit: {proficiency: "master"}}]}, {strict: true}));
+      assert.throws(() => new CharacterData({modifiers: [{target: "speed"}]}, {strict: true}));
+    });
+
     test("skill rows submitted by a form as {0: ..., 1: ...} are stored as a list", () => {
       // Foundry replaces a list field whole, so the sheet's form must send every row.
       const model = new CharacterData({});

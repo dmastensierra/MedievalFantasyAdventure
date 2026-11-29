@@ -19,9 +19,9 @@ function tokens(selectorPattern) {
   return Object.fromEntries([...rule[1].matchAll(/--mfa-([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map(m => [m[1], m[2]]));
 }
 
-const light = tokens("\\n\\.mfa\\.sheet");
-const dark = {...light, ...tokens("\\.theme-dark \\.mfa\\.sheet,\\s*\\.mfa\\.sheet\\.theme-dark")};
-const forcedLight = tokens("\\.mfa\\.sheet\\.theme-light");
+const light = tokens("\\n\\.application\\.mfa");
+const dark = {...light, ...tokens("\\.theme-dark \\.application\\.mfa,\\s*\\.application\\.mfa\\.theme-dark")};
+const forcedLight = tokens("\\.application\\.mfa\\.theme-light");
 
 /** WCAG relative luminance and contrast ratio. */
 function luminance(hex) {
@@ -37,7 +37,8 @@ function contrast(a, b) {
 const TEXT = [
   ["text", "bg"], ["text", "surface"], ["muted", "bg"], ["muted", "surface"],
   ["on-accent", "accent"], ["on-selected", "selected"],
-  ["coin-text", "cp"], ["coin-text", "sp"], ["coin-text", "gp"]
+  ["coin-text", "cp"], ["coin-text", "sp"], ["coin-text", "gp"],
+  ["danger", "surface"], ["danger", "bg"]
 ];
 const INTERFACE = [
   ["border-strong", "surface"], ["border-strong", "bg"], ["border", "surface"],

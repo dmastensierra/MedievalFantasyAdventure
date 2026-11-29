@@ -20,13 +20,19 @@
   </div>
 
   <div class="mfa-combat-mid">
-    <label class="mfa-ac">
-      <svg class="mfa-shield" viewBox="0 0 100 112" aria-hidden="true">
-        <path d="M50 4 L94 18 C94 64 78 92 50 108 C22 92 6 64 6 18 Z"/>
-      </svg>
-      <span class="mfa-label">{{localize "MFA.Combat.ArmorClass"}}</span>
-      <input class="mfa-ac-value" type="number" name="system.ac.value" value="{{ac}}" step="1" inputmode="numeric">
-    </label>
+    <div class="mfa-ac-group">
+      <div class="mfa-ac">
+        <svg class="mfa-shield" viewBox="0 0 100 112" aria-hidden="true">
+          <path d="M50 4 L94 18 C94 64 78 92 50 108 C22 92 6 64 6 18 Z"/>
+        </svg>
+        <span class="mfa-label">{{localize "MFA.Combat.ArmorClass"}}</span>
+        <output class="mfa-ac-value">{{acTotal}}</output>
+      </div>
+      <label class="mfa-ac-base" data-tooltip="{{localize "MFA.Combat.BaseACHint"}}">
+        <span class="mfa-label">{{localize "MFA.Combat.BaseAC"}}</span>
+        <input type="number" name="system.ac.value" value="{{acBase}}" step="1" inputmode="numeric">
+      </label>
+    </div>
 
     <div class="mfa-hp">
       <label class="mfa-hp-max">
@@ -39,6 +45,52 @@
       </label>
     </div>
   </div>
+
+  <section class="mfa-subblock mfa-attacks">
+    <div class="mfa-attack-head">
+      <span>{{localize "MFA.Attack.Name"}}</span>
+      <span>{{localize "MFA.Attack.Atk"}}</span>
+      <span>{{localize "MFA.Attack.DamageType"}}</span>
+    </div>
+    <ol class="mfa-attack-list">
+      {{#each attacks}}
+      <li class="mfa-attack" data-attack-id="{{id}}">
+        <button type="button" class="mfa-roll mfa-attack-name mfa-fit" data-action="rollAttack"
+                data-tooltip="{{rollLabel}}" aria-label="{{rollLabel}}">{{name}}</button>
+        <span class="mfa-attack-bonus">{{bonus}}</span>
+        <span class="mfa-attack-damage mfa-fit{{#if invalid}} mfa-invalid{{/if}}" data-tooltip="{{damage}}">{{damage}}</span>
+        <button type="button" class="mfa-icon" data-action="editAttack" data-tooltip="{{setupLabel}}" aria-label="{{setupLabel}}">
+          <i class="fa-solid fa-gear" inert></i>
+        </button>
+      </li>
+      {{/each}}
+    </ol>
+    <div class="mfa-subtitle">
+      {{localize "MFA.Block.Attacks"}}
+      <button type="button" class="mfa-add" data-action="addAttack"
+              data-tooltip="{{localize "MFA.Attack.Add"}}" aria-label="{{localize "MFA.Attack.Add"}}">+</button>
+    </div>
+  </section>
+
+  <section class="mfa-subblock mfa-modifiers">
+    <ol class="mfa-modifier-list">
+      {{#each modifiers}}
+      <li class="mfa-modifier{{#if invalid}} mfa-invalid{{/if}}">
+        <input type="checkbox" name="{{prefix}}.active"{{#if active}} checked{{/if}} aria-label="{{localize "MFA.Modifier.Active"}}">
+        <select class="mfa-fit" name="{{target.name}}" aria-label="{{localize "MFA.Modifier.Target"}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" target}}</select>
+        <input class="mfa-fit" type="text" name="{{prefix}}.value" value="{{value}}" placeholder="+1d4" aria-label="{{localize "MFA.Modifier.Value"}}">
+        <input class="mfa-fit" type="text" name="{{prefix}}.name" value="{{name}}" placeholder="{{localize "MFA.Modifier.Name"}}" aria-label="{{localize "MFA.Modifier.Name"}}">
+        <input class="mfa-fit" type="text" name="{{prefix}}.type" value="{{type}}" list="mfa-damage-types" placeholder="{{localize "MFA.Modifier.Type"}}" aria-label="{{localize "MFA.Attack.Type"}}">
+      </li>
+      {{/each}}
+    </ol>
+    <datalist id="mfa-damage-types">{{#each damageTypes}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <div class="mfa-subtitle">
+      {{localize "MFA.Block.Modifiers"}}
+      <button type="button" class="mfa-add" data-action="addModifier"
+              data-tooltip="{{localize "MFA.Modifier.Add"}}" aria-label="{{localize "MFA.Modifier.Add"}}">+</button>
+    </div>
+  </section>
 
   <div class="mfa-adjustments">
     <label><input type="number" name="system.initiative.bonus" value="{{initiativeBonus}}" step="1" inputmode="numeric">
@@ -59,6 +111,5 @@
     </button>
   </div>
 
-  <p class="mfa-later">Attacks, spellcasting and global modifiers arrive in Phase 5.</p>
   <h3 class="mfa-block-title">{{localize "MFA.Block.Combat"}}</h3>
 </section>

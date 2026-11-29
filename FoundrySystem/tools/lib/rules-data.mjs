@@ -142,6 +142,8 @@ function buildClasses(doc, skillKeys, problems) {
   for ( const [list, ability] of Object.entries(spellcastingAbilities) ) {
     problems.check(ABILITY_KEYS.includes(ability), file, `spellcasting-abilities > ${list}`, `"${ability}" is not an ability`);
   }
+  const spellSaveDc = camelKeys(doc?.["spell-save-dc"] ?? {});
+  problems.check(isInt(spellSaveDc.base), file, "spell-save-dc", "base must be a whole number");
 
   const classes = {};
   for ( const entry of doc?.classes ?? [] ) {
@@ -205,7 +207,15 @@ function buildClasses(doc, skillKeys, problems) {
     }
     classes[key] = cls;
   }
-  return {classes, spellcastingAbilities};
+  return {classes, spellcastingAbilities, spellSaveDc};
+}
+
+function buildDamageTypes(doc, problems) {
+  const file = "damage-types.yaml";
+  const types = doc?.["damage-types"] ?? [];
+  problems.check(types.length && types.every(t => typeof t === "string"), file, "damage-types", "must be a list of names");
+  problems.check(new Set(types).size === types.length, file, "damage-types", "a type is listed twice");
+  return types;
 }
 
 function buildRaces(doc, skillKeys, classKeys, problems) {
@@ -356,7 +366,8 @@ export const DATA_FILES = Object.freeze({
   gear: "gear.yaml",
   encumbrance: "encumbrance.yaml",
   alignments: "alignments.yaml",
-  rest: "rest.yaml"
+  rest: "rest.yaml",
+  damageTypes: "damage-types.yaml"
 });
 
 /**
@@ -378,18 +389,19 @@ export async function loadRulesData(dir=DATA_DIR) {
   const proficiency = buildProficiency(docs.proficiency, problems);
   const skills = buildSkills(docs.skills, problems);
   const skillKeys = new Map(Object.values(skills).map(s => [s.name.toLowerCase(), s.key]));
-  const {classes, spellcastingAbilities} = buildClasses(docs.classes, skillKeys, problems);
+  const {classes, spellcastingAbilities, spellSaveDc} = buildClasses(docs.classes, skillKeys, problems);
   const classKeys = new Map(Object.values(classes).map(c => [c.name.toLowerCase(), c.key]));
   const races = buildRaces(docs.races, skillKeys, classKeys, problems);
   const equipment = buildEquipment(docs.equipment, docs.gear, problems);
   const encumbrance = buildEncumbrance(docs.encumbrance, problems);
   const alignments = buildAlignments(docs.alignments, problems);
   const rest = buildRest(docs.rest, problems);
+  const damageTypes = buildDamageTypes(docs.damageTypes, problems);
   problems.throwIfAny();
 
   return {
-    abilityModifiers, proficiency, skills, spellcastingAbilities, classes, races, alignments, equipment, encumbrance,
-    rest
+    abilityModifiers, proficiency, skills, spellcastingAbilities, spellSaveDc, classes, races, alignments, equipment,
+    encumbrance, rest, damageTypes
   };
 }
 
@@ -412,6 +424,7 @@ export function listGuesses(data) {
     if ( c.guess ) guesses.push({file: "classes.yaml", name: c.name, guess: c.guess});
     if ( c.spellcasting?.guess ) guesses.push({file: "classes.yaml", name: `${c.name} spellcasting`, guess: c.spellcasting.guess});
   }
+  if ( data.spellSaveDc.guess ) guesses.push({file: "classes.yaml", name: "spell save DC", guess: data.spellSaveDc.guess});
   if ( data.encumbrance.guess ) guesses.push({file: "encumbrance.yaml", name: "the whole rule", guess: data.encumbrance.guess});
   return guesses;
 }

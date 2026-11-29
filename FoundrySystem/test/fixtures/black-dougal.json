@@ -46,6 +46,33 @@
     "initiative": {"bonus": 0},
     "speed": {"bonus": 0},
     "exhaustion": 0,
+    "attacks": [
+      {
+        "id": "dougalRapier0001",
+        "name": "Rapier",
+        "range": "Melee",
+        "toHit": {"enabled": true, "ability": "dex", "proficiency": "proficient", "bonus": 0, "critical": 20},
+        "damage": {"enabled": true, "formula": "1d8", "ability": "dex", "bonus": 0, "type": "piercing"},
+        "damage2": {"enabled": false, "formula": "", "ability": "", "bonus": 0, "type": ""},
+        "save": {"enabled": false, "ability": "dex", "dcSource": "fixed", "dc": 10, "effect": ""},
+        "description": ""
+      },
+      {
+        "id": "dougalShortbow03",
+        "name": "Shortbow",
+        "range": "80/320 ft.",
+        "toHit": {"enabled": true, "ability": "dex", "proficiency": "proficient", "bonus": 0, "critical": 20},
+        "damage": {"enabled": true, "formula": "1d6", "ability": "dex", "bonus": 0, "type": "piercing"},
+        "damage2": {"enabled": false, "formula": "", "ability": "", "bonus": 0, "type": ""},
+        "save": {"enabled": false, "ability": "dex", "dcSource": "fixed", "dc": 10, "effect": ""},
+        "description": "two-handed"
+      }
+    ],
+    "modifiers": [
+      {"active": false, "target": "damage", "value": "+3d6", "name": "Sneak attack", "type": ""},
+      {"active": false, "target": "attack", "value": "", "name": "", "type": ""},
+      {"active": false, "target": "attack", "value": "", "name": "", "type": ""}
+    ],
     "coins": {"cp": 26, "sp": 371, "gp": 296}
   }
 }

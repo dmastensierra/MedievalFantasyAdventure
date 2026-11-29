@@ -126,6 +126,19 @@ export function parseRestTable(text) {
 }
 
 /**
+ * 12-encounters-and-combat.md: the damage types, from lines like `***Acid.***`
+ * under "Damage Types".
+ * @returns {string[]}
+ */
+export function parseDamageTypes(text) {
+  const section = text.split(/^#### /m).find(s => s.startsWith("Damage Types")) ?? "";
+  return lines(section).flatMap(line => {
+    const m = line.match(/^\*\*\*([A-Za-z]+)\.\*\*\*/);
+    return m ? [m[1]] : [];
+  });
+}
+
+/**
  * 03-races.md: base movement speed by race heading.
  * @returns {Record<string, number>}  keyed by race name
  */

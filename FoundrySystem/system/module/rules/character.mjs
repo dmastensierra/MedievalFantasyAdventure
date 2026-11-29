@@ -7,6 +7,7 @@
  * the character data model's prepareDerivedData() in Foundry.
  */
 import {ABILITY_KEYS, abilityModifier} from "./abilities.mjs";
+import {deriveAttack, saveDcSources, sumModifiers} from "./attacks.mjs";
 import {bonusesAtLevel} from "./proficiency.mjs";
 import {cantripCount, maxSpellTier, preparedSpellCount} from "./spellcasting.mjs";
 
@@ -155,10 +156,18 @@ export function deriveCharacter(system, rules) {
       lists: sc.lists.map(list => {
         const ability = rules.spellcastingAbilities[list];
         const mod = abilities[ability].mod ?? 0;
-        return {list, ability, mod, bonus: mod + classProficiency};
+        return {list, ability, mod, bonus: mod + classProficiency, saveDc: rules.spellSaveDc.base + classProficiency + mod};
       })
     };
   });
+
+  // Attacks, with the global modifiers that apply to every one of them.
+  const modifiers = sumModifiers(system.modifiers);
+  const saveDcs = saveDcSources(spellcasting, abilities, proficiency, rules.spellSaveDc.base);
+  const highestClassLevel = Math.max(0, ...active.map(c => c.level));
+  const attacks = (system.attacks ?? []).map(attack => deriveAttack(attack, {
+    abilities, totalLevel: level, highestClassLevel, table: rules.proficiency, modifiers, saveDcs
+  }));
 
   return {
     level,
@@ -170,6 +179,10 @@ export function deriveCharacter(system, rules) {
     },
     initiative: {total: (abilities.dex.mod ?? 0) + (system.initiative?.bonus ?? 0)},
     speed: {combat, movement: combat * MOVEMENT_MULTIPLIER},
+    ac: {total: (system.ac?.value ?? 10) + modifiers.ac},
+    attacks,
+    invalidModifiers: [...modifiers.invalid],
+    saveDcs,
     spellcasting
   };
 }

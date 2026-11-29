@@ -48,7 +48,10 @@ describe("character sheet templates", {skip}, () => {
       }
       async _preparePartContext(partId, context) { return context; }
     }
-    foundry.applications = {api: {HandlebarsApplicationMixin: Base => class extends Base {}}, sheets: {ActorSheetV2}};
+    foundry.applications = {
+      api: {HandlebarsApplicationMixin: Base => class extends Base {}, ApplicationV2: class {}, DialogV2: class {}},
+      sheets: {ActorSheetV2}
+    };
     const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
     const translate = key => key.split(".").reduce((node, part) => node?.[part], lang) ?? key;
     const format = (key, data) => translate(key).replace(/\{(\w+)\}/g, (_, name) => data[name]);
@@ -193,6 +196,118 @@ describe("character sheet templates", {skip}, () => {
       'name="system.coins.cp" value="26"',
       'name="system.coins.sp" value="371"',
       'name="system.coins.gp" value="296"');
+
+    test("attack lines: name to roll, bonus, damage and type, and a setup button", () => {
+      assert.deepEqual(attackLines(html), [
+        "dougalRapier0001: Rapier +6 1d8+3 piercing [setup]",
+        "dougalShortbow03: Shortbow +6 1d6+3 piercing [setup]"
+      ]);
+    });
+  });
+
+  /** Each attack line as "<id>: <name> <bonus> <damage> [setup]". */
+  function attackLines(html) {
+    return [...html.matchAll(/<li class="mfa-attack" data-attack-id="([^"]+)">(.*?)<\/li>/g)].map(([, id, line]) => {
+      const name = line.match(/data-action="rollAttack"[^>]*>([^<]*)<\/button>/)?.[1];
+      const bonus = line.match(/<span class="mfa-attack-bonus">([^<]*)<\/span>/)?.[1];
+      const damage = line.match(/<span class="mfa-attack-damage[^"]*"[^>]*>([^<]*)<\/span>/)?.[1];
+      return `${id}: ${name} ${bonus} ${damage}${line.includes('data-action="editAttack"') ? " [setup]" : ""}`;
+    });
+  }
+
+  test("attack lines show the weapon's own numbers, whatever global modifiers are active", async () => {
+    const system = structuredClone(dougal.system);
+    system.modifiers = [
+      {active: true, target: "attack", value: "+1d4", name: "Bless", type: ""},
+      {active: true, target: "damage", value: "+3d6", name: "Sneak attack", type: ""}
+    ];
+    system.attacks[0].damage2 = {enabled: true, formula: "2d6", ability: "", bonus: 0, type: "fire"};
+    assert.deepEqual(attackLines(await renderTab("core", system)), [
+      "dougalRapier0001: Rapier +6 1d8+3 piercing, 2d6 fire [setup]",
+      "dougalShortbow03: Shortbow +6 1d6+3 piercing [setup]"
+    ]);
+  });
+
+  test("armor class: the shield shows the total with AC modifiers, the base is edited below it", async () => {
+    const modifiers = [{active: true, target: "ac", value: "+1", name: "Ring of protection", type: ""}];
+    const html = await renderTab("core", {...structuredClone(dougal.system), modifiers});
+    assert.ok(html.includes('<output class="mfa-ac-value">14</output>'));
+    assert.ok(html.includes('name="system.ac.value" value="13"'));
+  });
+
+  test("an active modifier that cannot be read is marked", async () => {
+    const modifiers = [{active: true, target: "attack", value: "lots", name: "", type: ""}];
+    const html = await renderTab("core", {...structuredClone(dougal.system), modifiers});
+    assert.ok(html.includes('<li class="mfa-modifier mfa-invalid">'));
+  });
+
+  describe("the attack setup window", () => {
+    let prepareAttackConfigContext;
+    let updatedAttacks;
+    let source;
+    before(async () => {
+      ({prepareAttackConfigContext} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/apps/attack-config-context.mjs")).href));
+      ({updatedAttacks} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/apps/attack-config.mjs")).href));
+      source = await readFile(path.join(SYSTEM_DIR, "templates/apps/attack-config.hbs"), "utf8");
+    });
+
+    /** Render the window for one of a character's attacks. */
+    function renderConfig(system, attackId) {
+      const context = prepareAttackConfigContext({system: characterData(system)}, attackId, globalThis.CONFIG.MFA, globalThis.game.i18n);
+      return Handlebars.compile(source, {strict: true})(context).replace(/\s+/g, " ");
+    }
+
+    test("renders for each of Black Dougal's attacks, with what it adds up to", () => {
+      for ( const {id} of dougal.system.attacks ) assert.doesNotThrow(() => renderConfig(dougal.system, id), id);
+      const flameTongue = structuredClone(dougal.system);
+      flameTongue.attacks[0].damage2 = {enabled: true, formula: "2d6", ability: "", bonus: 0, type: "fire"};
+      const html = renderConfig(flameTongue, "dougalRapier0001");
+      assert.ok(html.includes('name="name" value="Rapier"'));
+      assert.ok(html.includes('<option value="dex" selected>Dexterity</option>'));
+      assert.ok(html.includes('name="damage2.formula" value="2d6"'));
+      assert.ok(html.includes("Attack bonus +6, critical on 20"));
+      assert.ok(html.includes("1d8+3 piercing") && html.includes("2d6 fire"));
+      assert.ok(!html.includes("Rolled with global modifiers"), "none are active");
+    });
+
+    test("says which global modifiers will be added when the attack is rolled", () => {
+      const sneaking = structuredClone(dougal.system);
+      sneaking.modifiers[0].active = true;
+      const html = renderConfig(sneaking, "dougalRapier0001");
+      assert.ok(html.includes("Rolled with global modifiers: Sneak attack +3d6"));
+      assert.ok(html.includes("Attack bonus +6"), "the attack's own numbers are unchanged");
+    });
+
+    test("every field saves to a real place in the attack", () => {
+      const html = renderConfig(dougal.system, "dougalRapier0001");
+      const names = [...new Set([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]))];
+      const stored = characterData(dougal.system).toObject().attacks[0];
+      assert.deepEqual(names.filter(n => foundry.utils.getProperty(stored, n) === undefined), []);
+      assert.ok(names.length >= 20, "all of requirement 6's fields are there");
+    });
+
+    test("a wizard can take the save DC from their spells", () => {
+      const wizard = {...structuredClone(dougal.system), classes: [{key: "wizard", level: 5}]};
+      const html = renderConfig(wizard, "dougalRapier0001");
+      assert.ok(html.includes('<option value="spell:wizard:Arcane">Wizard spells (DC 13)</option>'));
+      assert.ok(html.includes('<option value="ability:dex">Dexterity (DC 14)</option>'));
+    });
+
+    test("weapons are offered by category, to fill the attack in", () => {
+      const html = renderConfig(dougal.system, "dougalRapier0001");
+      assert.ok(html.includes('<optgroup label="Martial Melee Weapons">'));
+      assert.ok(html.includes('<option value="rapier">Rapier</option>'));
+    });
+
+    test("saving changes one attack and leaves the others alone", () => {
+      const attacks = structuredClone(dougal.system.attacks);
+      const changed = updatedAttacks(attacks, "dougalShortbow03", {name: "Longbow", damage: {formula: "1d8"}});
+      assert.equal(changed[1].name, "Longbow");
+      assert.equal(changed[1].damage.formula, "1d8");
+      assert.equal(changed[1].damage.type, "piercing", "fields not changed are kept");
+      assert.deepEqual(changed[0], attacks[0]);
+      assert.equal(attacks[1].name, "Shortbow", "the original list is not changed");
+    });
   });
 
   test("a stored value the dropdown's list lacks is kept, not cleared", async () => {

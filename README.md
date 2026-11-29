@@ -80,7 +80,13 @@ Each phase ends with something to try in Foundry.
     4. ~~Good rest button: asks where the character slept and what disturbed the rest, then rolls the Constitution check against the DC from [rest.yaml](Rules/data/rest.yaml), including the exposure DC for a wet bedroll~~
     5. ~~macros: `actor.rollSave("dex")`, `actor.rollSkill("lock-picking", "int")`, `actor.rollAbilityCheck("str")`, `actor.rollDeathSave()`~~
     6. Check in Foundry: press F5 and click around Black Dougal's Core tab
-5. Create code to add and roll attacks: setup dialog, global modifiers, damage, critical hits
+5. ~~Create code to add and roll attacks: setup dialog, global modifiers, damage, critical hits~~ — done, see [attacks.mjs](FoundrySystem/system/module/rules/attacks.mjs) and [the roller](FoundrySystem/system/module/dice/attacks.mjs)
+    1. ~~attack lines on the combat block: name (click to roll), the attack's own bonus, damage and type (global modifiers are added when rolled, not shown here), and a gear that opens the setup window~~
+    2. ~~setup window with every field in requirement 6: attack roll (ability, proficiency, other modifier, range), damage, a second damage (a magic weapon's extra damage type, such as a flame tongue's fire), saving throw (ability, where the DC comes from, effect) and description; plus "critical on" for Improved Critical, and filling an attack in from any weapon in the equipment data~~
+    3. ~~global modifiers: active, attack / damage / AC, an amount that may be dice (+1d4), name, and damage type; AC modifiers add to the armor class on the shield, whose base is now edited under it. Damage modifiers (sneak attack, a spell that adds damage) are added once per attack, on top of all its damage, and show by name in the roll: 1d8 + 3 + 3d6[Sneak attack]~~
+    4. ~~attack card in chat: the attack roll (natural 20 a critical, natural 1 a miss), each damage roll with every die doubled on a critical, the saving throw, and Apply / Half / Double buttons that take the damage off the selected tokens~~
+    5. ~~damage types list from the combat chapter, as [damage-types.yaml](Rules/data/damage-types.yaml)~~
+    6. Check in Foundry: press F5, re-import Black Dougal (the fixture now has a rapier and a shortbow, and Sneak attack +3d6 as a global damage modifier to switch on), and roll them
 6. Compendiums built from Rules/data: spells, armor, weapons, gear
 7. Spells tab: casting checks, prepared counts, spellbooks
     1. Link spell use from attacks to spell prep. (i.e. on a roll that causes the spell to become unprepped, unprep the spell in the sheet. Also check that the spell is prepped before rolling, alerting the user that it is unprepped instead of rolling)
@@ -103,6 +109,10 @@ How the calculations read the rules (say if any is wrong):
 - **Skills not on the sheet** can still be rolled, from a macro, as a check without proficiency.
 - **Advantage and disadvantage cancel out**, as in 5e: the sheet set to Advantage plus a disturbed rest rolls one d20.
 - **Initiative in a combat** goes to Foundry's combat tracker, as a d20 plus the sheet's initiative. The Advantage toggle does not apply there yet; Phase 9 reworks initiative for re-rolling every round and casting times.
+- **Attack proficiency:** "proficient" adds proficiency for total level. "Expert" (weapon specialization) adds the expertise column for the highest class level, never less than proficient. Spell attacks use the same choices until Phase 7 ties spells to their casting class.
+- **Critical hits** double every damage die, including dice from global modifiers (12-encounters-and-combat.md: "If the attack involves other damage dice ... you roll those dice twice as well"). A lowered critical range (Improved Critical) doubles the dice and says "a critical hit, if it hits"; a natural 20 always hits.
+- **Applying damage:** Half rounds down, as in 5e; damage is never below 0. Resistances by damage type are left to the player choosing Half or Double.
+- **Save DCs** for attacks can come from a casting class's spell save DC (provisional, below), from an ability (8 + proficiency + that modifier, for class features), or be a fixed number.
 - **A skill marked Class that none of the character's classes lists** uses the highest class level.
 - **Expertise** uses the level of the highest class that lists the skill.
 - **Class skills for multiclass characters** use class level, as written, even when that is lower than the total-level proficiency the same skill would get as a general skill. A fighter 1 / thief 9 with Athletics as a fighter class skill gets +2, but +4 with the Class box unchecked.
@@ -110,6 +120,7 @@ How the calculations read the rules (say if any is wrong):
 - **Spellcasting ability** follows the spell list: Int for arcane, Wis for divine and primal. A bard gets a casting bonus for each.
 
 Provisional until the rules settle them (`npm run build` lists every one):
+- **Spell save DC:** 8 + the casting class's proficiency + the spellcasting modifier, as in 5e. The SRD spells refer to a spell save DC, but the magic chapter does not define one.
 - **Encumbrance:** the SRD 5.1 rule.
 - **Levels 13–20:** proficiency and expertise extrapolated from the table. Lower levels come first.
 - **Bard spellcasting:** how many spells and cantrips a bard prepares, and the highest tier.

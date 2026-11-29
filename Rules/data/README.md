@@ -28,6 +28,7 @@ the source for wording; each file's header lists its fields.
 | `encumbrance.yaml` | carrying capacity and encumbrance levels | |
 | `alignments.yaml` | the nine alignments a character can take | `src/08-alignment.md` |
 | `rest.yaml` | the good rest check: DCs by sleeping arrangement, and what gives disadvantage | the table in `src/11-adventuring.md` |
+| `damage-types.yaml` | the thirteen damage types, for damage type fields | `src/12-encounters-and-combat.md` |
 
 `npm test` in `FoundrySystem/` compares each file with its chapter wherever
 both state a value, so a change to one without the other is caught.

@@ -1,5 +1,6 @@
 import {MFA} from "../config.mjs";
 import {ABILITY_KEYS} from "../rules/abilities.mjs";
+import {ATTACK_PROFICIENCY, MODIFIER_TARGETS, blankModifier} from "../rules/attacks.mjs";
 import {deriveCharacter} from "../rules/character.mjs";
 
 const {ArrayField, BooleanField, NumberField, SchemaField, StringField} = foundry.data.fields;
@@ -11,11 +12,23 @@ export const ANCILLARY_SKILL_ROWS = 4;
 /** Class slots on the sheet (Requirements: Identity Block). */
 export const CLASS_SLOTS = 3;
 
+/** Global modifier rows the sheet starts with. */
+export const MODIFIER_ROWS = 3;
+
 /** A whole number field that is always present. */
 const integer = (initial, options={}) => new NumberField({required: true, nullable: false, integer: true, initial, ...options});
 
 /** A text field that may be empty. */
-const text = () => new StringField({required: true, blank: true});
+const text = (initial="") => new StringField({required: true, blank: true, initial});
+
+/** One set of damage on an attack (Requirements: Combat Block 6.6-6.10). */
+const damageField = (enabled, ability) => new SchemaField({
+  enabled: new BooleanField({initial: enabled}),
+  formula: text(),
+  ability: text(ability),
+  bonus: integer(0),
+  type: text()
+});
 
 /**
  * Data model for player characters.
@@ -32,8 +45,12 @@ const text = () => new StringField({required: true, blank: true});
  *   skills.core[i] / skills.ancillary[i]:   name, category, bonus, values: [{ability, total}]
  *   initiative.total
  *   speed.combat, speed.movement            feet per round and per minute
+ *   ac.total                                armor class with global modifiers
+ *   attacks[i].derived                      toHit, damage and save; see rules/attacks.mjs
+ *   modifiers[i].invalid                    an active modifier that could not be read
+ *   saveDcs                                 save DC by source, for attacks with saving throws
  *   spellcasting                            one entry per casting class: maxTier,
- *                                           prepared, cantrips, lists: [{list, ability, mod, bonus}]
+ *                                           prepared, cantrips, lists: [{list, ability, mod, bonus, saveDc}]
  */
 export default class CharacterData extends foundry.abstract.TypeDataModel {
   /** @override */
@@ -83,6 +100,40 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       speed: new SchemaField({bonus: integer(0)}),
       exhaustion: integer(0, {min: 0, max: 6}),
 
+      // Attacks and spellcasting (Requirements: Combat Block 3-6). Ability fields
+      // hold an ability key, or "" for none.
+      attacks: new ArrayField(new SchemaField({
+        id: new StringField({required: true, blank: false, initial: () => foundry.utils.randomID()}),
+        name: text(),
+        range: text(),
+        toHit: new SchemaField({
+          enabled: new BooleanField({initial: true}),
+          ability: text("str"),
+          proficiency: new StringField({required: true, choices: ATTACK_PROFICIENCY, initial: "proficient"}),
+          bonus: integer(0),
+          critical: integer(20, {min: 2, max: 20})
+        }),
+        damage: damageField(true, "str"),
+        damage2: damageField(false, ""),
+        save: new SchemaField({
+          enabled: new BooleanField(),
+          ability: text("dex"),
+          dcSource: text("fixed"),
+          dc: integer(10, {min: 0}),
+          effect: text()
+        }),
+        description: text()
+      })),
+
+      // Global attack, damage and AC modifiers (Requirements: Combat Block 7-8)
+      modifiers: new ArrayField(new SchemaField({
+        active: new BooleanField({initial: true}),
+        target: new StringField({required: true, choices: MODIFIER_TARGETS, initial: "attack"}),
+        value: text(),
+        name: text(),
+        type: text()
+      }), {initial: () => Array.from({length: MODIFIER_ROWS}, blankModifier)}),
+
       // Inventory block: coins carried (Requirements: Inventory Block 2-3)
       coins: new SchemaField({
         cp: integer(0, {min: 0}),
@@ -104,6 +155,10 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     }
     this.initiative.total = derived.initiative.total;
     Object.assign(this.speed, derived.speed);
+    this.ac.total = derived.ac.total;
+    this.attacks.forEach((attack, i) => { attack.derived = derived.attacks[i]; });
+    this.modifiers.forEach((modifier, i) => { modifier.invalid = derived.invalidModifiers.includes(i); });
+    this.saveDcs = derived.saveDcs;
     this.spellcasting = derived.spellcasting;
   }
 }

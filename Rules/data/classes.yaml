@@ -34,6 +34,13 @@
 
 spellcasting-abilities: { Arcane: int, Divine: wis, Primal: wis }
 
+# The DC a creature saves against a spell: base + the casting class's
+# proficiency + the spellcasting ability modifier. The spells (from the SRD)
+# refer to a "spell save DC", but the magic chapter does not define one.
+spell-save-dc:
+  base: 8
+  guess: the magic chapter defines no spell save DC; uses 5e's 8 + proficiency + spellcasting modifier
+
 classes:
   - name: Assassin
     optional: true

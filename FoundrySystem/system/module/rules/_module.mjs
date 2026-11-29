@@ -1,4 +1,5 @@
 export * from "./abilities.mjs";
+export * from "./attacks.mjs";
 export * from "./character.mjs";
 export * from "./checks.mjs";
 export * from "./encumbrance.mjs";

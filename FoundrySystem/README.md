@@ -73,7 +73,8 @@ npm test
 | `sheet` | Every template and translation the sheet uses exists. |
 | `sheet-render` | Each tab renders, with Foundry's copy of Handlebars in strict mode, from the context the sheet really prepares, and the Core tab shows Black Dougal as the mockup does. A misspelled property fails here rather than showing blank in Foundry, and a form field whose name is not in the character's data fails here rather than silently not saving. |
 | `theme` | Every text and border color pairing in `mfa.css` meets WCAG AA contrast in both the light and dark themes. |
-| `dice` | Each check rolls the right formula for the sheet's toggles, posts for the right audience, and says what happened; death saves and good rests change the character as the rules say. Uses stand-ins for Foundry's dice and chat. |
+| `dice` | Each check and attack rolls the right formula for the sheet's toggles, posts for the right audience, and says what happened; criticals double the dice; death saves, good rests and applied damage change the character as the rules say. Uses stand-ins for Foundry's dice and chat, and renders attack cards from the real template. |
+| `attacks` | Attack and global modifier rules: reading modifiers, attack bonuses, damage formulas, save DCs, and filling an attack in from a weapon. |
 
 ## Rolling from a macro
 
@@ -85,6 +86,7 @@ actor.rollSave("dex");
 actor.rollSkill("lock-picking", "int");   // the attribute is optional
 actor.rollDeathSave();
 actor.rollGoodRest({arrangement: "own-bed", disadvantage: ["Combat occurs during rest period"]});
+actor.rollAttack("Rapier");               // an attack line, by name or id
 ```
 
 [`test/fixtures/black-dougal.json`](test/fixtures/black-dougal.json) is the

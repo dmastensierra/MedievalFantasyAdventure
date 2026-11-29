@@ -11,6 +11,7 @@ import {before, beforeEach, describe, test} from "node:test";
 import assert from "node:assert/strict";
 import {existsSync} from "node:fs";
 import {readFile} from "node:fs/promises";
+import {createRequire} from "node:module";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 
@@ -44,10 +45,18 @@ class ScriptedRoll {
   async toMessage(data, options) {
     posted.push({formula: this.formula, flavor: data.flavor, speaker: data.speaker, ...options});
   }
+
+  async render({flavor}={}) {
+    return `<div class="dice-roll">${flavor}: ${this.formula} = ${this.total}</div>`;
+  }
 }
+
+/** Chat messages created directly, as attack cards are. */
+let created = [];
 
 describe("rolling checks", {skip}, () => {
   let checks;
+  let attacks;
   let CharacterData;
   let dougal;
 
@@ -58,10 +67,22 @@ describe("rolling checks", {skip}, () => {
     const format = (key, data) => localize(key).replace(/\{(\w+)\}/g, (_, name) => data[name]);
     globalThis.game = {i18n: {localize, format}};
     globalThis.Roll = ScriptedRoll;
-    globalThis.ChatMessage = {getSpeaker: ({actor}) => ({alias: actor.name})};
+    globalThis.ChatMessage = {
+      getSpeaker: ({actor}) => ({alias: actor.name}),
+      create: async (data, options) => { created.push({data, options}); return data; }
+    };
     globalThis.ui = {notifications: {warn: message => warnings.push(message)}};
+    globalThis.CONFIG = {sounds: {dice: "sounds/dice.wav"}};
+
+    // Attack cards render through the real template, in strict mode.
+    const Handlebars = createRequire(path.join(FOUNDRY_APP, "package.json"))("handlebars");
+    foundry.applications = {handlebars: {renderTemplate: async (template, context) => {
+      const source = await readFile(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length)), "utf8");
+      return Handlebars.compile(source, {strict: true})(context);
+    }}};
 
     checks = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/dice/checks.mjs")).href);
+    attacks = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/dice/attacks.mjs")).href);
     ({CharacterData} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href));
     dougal = JSON.parse(await readFile(new URL("./fixtures/black-dougal.json", import.meta.url), "utf8")).system;
   });
@@ -70,6 +91,7 @@ describe("rolling checks", {skip}, () => {
     dice = [];
     posted = [];
     warnings = [];
+    created = [];
   });
 
   /** Black Dougal as an actor, with some of his data replaced. */
@@ -224,6 +246,120 @@ describe("rolling checks", {skip}, () => {
       const result = await checks.rollGoodRest(actor(), {arrangement: "wilderness-with-inadequate-or-a-wet-bedroll"});
       assert.deepEqual([result.goodRest, result.exposure], [false, true]);
       assert.match(message().flavor, /DC 21 · Failure · not a good rest.* · made the exposure DC 15: exhaustion staved off$/);
+    });
+  });
+
+  describe("attacks", () => {
+    const RAPIER = "dougalRapier0001";
+
+    /** Black Dougal's rapier as a flame tongue: a second damage of 2d6 fire. */
+    function flameTongue() {
+      const attacks = structuredClone(dougal.attacks);
+      attacks[0].damage2 = {enabled: true, formula: "2d6", ability: "", bonus: 0, type: "fire"};
+      return attacks;
+    }
+
+    /** Black Dougal's global modifiers with Sneak attack switched on. */
+    function sneakAttack() {
+      const modifiers = structuredClone(dougal.modifiers);
+      modifiers[0].active = true;
+      return modifiers;
+    }
+
+    /** The one attack card created: its rolls' formulas, its content, and who sees it. */
+    function card() {
+      assert.equal(created.length, 1, "created one chat card");
+      const {data, options} = created[0];
+      return {formulas: data.rolls.map(r => r.formula), content: data.content.replace(/\s+/g, " "), data, options};
+    }
+
+    test("an attack roll and its damage in one card, posted as the sheet's toggles say", async () => {
+      dice = [12, 5];
+      await attacks.rollAttack(actor(), RAPIER);
+      const {formulas, content, data, options} = card();
+      assert.deepEqual(formulas, ["1d20 + 6", "1d8 + 3"]);
+      assert.equal(data.flavor, "Rapier");
+      assert.equal(options.messageMode, "public");
+      assert.match(content, /Attack roll: 1d20 \+ 6 = 18/);
+      assert.match(content, /piercing damage: 1d8 \+ 3 = 8/);
+      assert.match(content, /data-amount="8"/, "the apply buttons carry the damage");
+    });
+
+    test("advantage and To Judge apply to attacks too", async () => {
+      await attacks.rollAttack(actor({rollOptions: {audience: "judge", advantage: "advantage"}}), RAPIER);
+      assert.equal(card().formulas[0], "2d20kh + 6");
+      assert.equal(card().options.messageMode, "gm");
+      assert.match(card().content, /Attack roll · Advantage/);
+    });
+
+    test("sneak attack is added once, on top of the weapon's damage", async () => {
+      dice = [12];
+      await attacks.rollAttack(actor({attacks: flameTongue(), modifiers: sneakAttack()}), RAPIER);
+      assert.deepEqual(card().formulas, ["1d20 + 6", "1d8 + 3 + 3d6[Sneak attack]", "2d6"]);
+      assert.match(card().content, /piercing damage · with Sneak attack:/);
+      assert.match(card().content, /fire damage: 2d6/, "the second damage has no sneak attack");
+    });
+
+    test("a natural 20 is a critical hit: every damage die doubled, sneak attack and the second damage too", async () => {
+      dice = [20];
+      await attacks.rollAttack(actor({attacks: flameTongue(), modifiers: sneakAttack()}), RAPIER);
+      assert.deepEqual(card().formulas, ["1d20 + 6", "2d8 + 3 + 6d6[Sneak attack]", "4d6"]);
+      assert.match(card().content, /Natural 20: a critical hit/);
+      assert.match(card().content, /piercing damage · Critical · with Sneak attack/);
+    });
+
+    test("a natural 1 misses, and its damage is not doubled", async () => {
+      dice = [1];
+      await attacks.rollAttack(actor(), RAPIER);
+      assert.deepEqual(card().formulas, ["1d20 + 6", "1d8 + 3"]);
+      assert.match(card().content, /Natural 1: a miss/);
+    });
+
+    test("Improved Critical: a 19 is a critical, if it hits", async () => {
+      const fighter = structuredClone(dougal.attacks);
+      fighter[0].toHit.critical = 19;
+      dice = [19];
+      await attacks.rollAttack(actor({attacks: fighter}), RAPIER);
+      assert.deepEqual(card().formulas, ["1d20 + 6", "2d8 + 3"]);
+      assert.match(card().content, /A critical hit, if it hits/);
+    });
+
+    test("global modifiers: Bless on the attack, a flaming weapon's fire on the damage", async () => {
+      const modifiers = [
+        {active: true, target: "attack", value: "+1d4", name: "Bless", type: ""},
+        {active: true, target: "damage", value: "1d6", name: "Flame tongue", type: "fire"}
+      ];
+      dice = [20];
+      await attacks.rollAttack(actor({modifiers}), RAPIER);
+      assert.deepEqual(card().formulas, ["1d20 + 6 + 1d4[Bless]", "2d8 + 3 + 2d6[Flame tongue]"]);
+      assert.match(card().content, /Attack roll · with Bless:/);
+    });
+
+    test("a saving throw line instead of an attack roll", async () => {
+      const fireball = [{
+        id: "fireball00000001", name: "Fireball", range: "150 ft.",
+        toHit: {enabled: false},
+        damage: {enabled: true, formula: "8d6", ability: "", bonus: 0, type: "fire"},
+        save: {enabled: true, ability: "dex", dcSource: "fixed", dc: 14, effect: "half damage"},
+        description: ""
+      }];
+      await attacks.rollAttack(actor({attacks: fireball}), "fireball00000001");
+      assert.deepEqual(card().formulas, ["8d6"]);
+      assert.match(card().content, /<strong>DC 14 Dexterity save<\/strong>: half damage/);
+      assert.match(card().content, /150 ft\./);
+    });
+
+    test("damage taken: halved rounding down, doubled, never below 0", async () => {
+      assert.equal(attacks.damageTaken(9, 0.5), 4);
+      assert.equal(attacks.damageTaken(9, 2), 18);
+      assert.equal(attacks.damageTaken(-3), 0);
+      const target = actor();
+      assert.equal(await attacks.applyDamage(target, 9, 0.5), 4);
+      assert.deepEqual(target.updates, [{"system.hp.value": 24}]);
+    });
+
+    test("an unknown attack is an error", async () => {
+      await assert.rejects(attacks.rollAttack(actor(), "nope"), /no attack nope/);
     });
   });
 });

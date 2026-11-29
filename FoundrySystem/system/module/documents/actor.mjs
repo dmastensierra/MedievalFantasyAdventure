@@ -1,3 +1,4 @@
+import * as attacks from "../dice/attacks.mjs";
 import * as checks from "../dice/checks.mjs";
 
 /**
@@ -30,5 +31,15 @@ export default class MFAActor extends foundry.documents.Actor {
   /** @param {{arrangement: string, disadvantage?: string[]}} options */
   rollGoodRest(options) {
     return checks.rollGoodRest(this, options);
+  }
+
+  /**
+   * Roll an attack line: its attack roll, damage and saving throw, in one chat card.
+   * @param {string} attackId  an attack's id, or its name
+   */
+  rollAttack(attackId) {
+    const attack = this.system.attacks.find(a => (a.id === attackId) || (a.name === attackId));
+    if ( !attack ) throw new Error(`${this.name} has no attack "${attackId}"`);
+    return attacks.rollAttack(this, attack.id);
   }
 }

@@ -1,0 +1,98 @@
+<div class="mfa-config">
+  <div class="mfa-config-row">
+    <label class="mfa-field mfa-grow">
+      <span class="mfa-label">{{localize "MFA.Attack.Name"}}</span>
+      <input type="text" name="name" value="{{attack.name}}">
+    </label>
+    <label class="mfa-field">
+      <span class="mfa-label">{{localize "MFA.Attack.Range"}}</span>
+      <input type="text" name="range" value="{{attack.range}}">
+    </label>
+  </div>
+
+  <div class="mfa-config-row mfa-config-weapon">
+    <label class="mfa-field mfa-grow">
+      <span class="mfa-label">{{localize "MFA.Attack.FillFromWeapon"}}</span>
+      <select data-weapon-choice>
+        <option value="">{{localize "MFA.Attack.ChooseWeapon"}}</option>
+        {{#each weaponGroups}}<optgroup label="{{label}}">{{#each weapons}}<option value="{{value}}">{{label}}</option>{{/each}}</optgroup>{{/each}}
+      </select>
+    </label>
+    <button type="button" data-action="fillFromWeapon">{{localize "MFA.Attack.Fill"}}</button>
+  </div>
+
+  {{#if preview.globals}}<p class="mfa-config-preview">{{preview.globals}}</p>{{/if}}
+
+  <fieldset>
+    <legend><label><input type="checkbox" name="toHit.enabled"{{#if attack.toHit.enabled}} checked{{/if}}> {{localize "MFA.Attack.AttackRoll"}}</label></legend>
+    <div class="mfa-config-row">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Ability"}}</span>
+        <select name="{{toHitAbility.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" toHitAbility}}</select></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.ProficiencyLabel"}}</span>
+        <select name="{{proficiency.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" proficiency}}</select></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Other"}}</span>
+        <input type="number" name="toHit.bonus" value="{{attack.toHit.bonus}}" step="1" inputmode="numeric"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.CriticalOn"}}</span>
+        <input type="number" name="toHit.critical" value="{{attack.toHit.critical}}" min="2" max="20" step="1" inputmode="numeric"></label>
+    </div>
+    {{#if preview.toHit}}<p class="mfa-config-preview">{{preview.toHit}}</p>{{/if}}
+  </fieldset>
+
+  <fieldset>
+    <legend><label><input type="checkbox" name="damage.enabled"{{#if attack.damage.enabled}} checked{{/if}}> {{localize "MFA.Attack.Damage"}}</label></legend>
+    <div class="mfa-config-row">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Dice"}}</span>
+        <input type="text" name="damage.formula" value="{{attack.damage.formula}}" placeholder="1d8"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Ability"}}</span>
+        <select name="{{damageAbility.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" damageAbility}}</select></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Other"}}</span>
+        <input type="number" name="damage.bonus" value="{{attack.damage.bonus}}" step="1" inputmode="numeric"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Type"}}</span>
+        <input type="text" name="damage.type" value="{{attack.damage.type}}" list="mfa-damage-types"></label>
+    </div>
+    {{#if preview.damage}}<p class="mfa-config-preview{{#unless preview.damage.valid}} mfa-invalid{{/unless}}">{{preview.damage.text}}</p>{{/if}}
+  </fieldset>
+
+  <fieldset>
+    <legend><label><input type="checkbox" name="damage2.enabled"{{#if attack.damage2.enabled}} checked{{/if}}> {{localize "MFA.Attack.SecondDamage"}}</label></legend>
+    <div class="mfa-config-row">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Dice"}}</span>
+        <input type="text" name="damage2.formula" value="{{attack.damage2.formula}}" placeholder="3d6"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Ability"}}</span>
+        <select name="{{damage2Ability.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" damage2Ability}}</select></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Other"}}</span>
+        <input type="number" name="damage2.bonus" value="{{attack.damage2.bonus}}" step="1" inputmode="numeric"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Type"}}</span>
+        <input type="text" name="damage2.type" value="{{attack.damage2.type}}" list="mfa-damage-types"></label>
+    </div>
+    {{#if preview.damage2}}<p class="mfa-config-preview{{#unless preview.damage2.valid}} mfa-invalid{{/unless}}">{{preview.damage2.text}}</p>{{/if}}
+  </fieldset>
+
+  <fieldset>
+    <legend><label><input type="checkbox" name="save.enabled"{{#if attack.save.enabled}} checked{{/if}}> {{localize "MFA.Attack.SavingThrow"}}</label></legend>
+    <div class="mfa-config-row">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.SaveAbility"}}</span>
+        <select name="{{saveAbility.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" saveAbility}}</select></label>
+      <label class="mfa-field mfa-grow"><span class="mfa-label">{{localize "MFA.Attack.DCFrom"}}</span>
+        <select name="{{dcSource.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" dcSource}}</select></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.FixedDC"}}</span>
+        <input type="number" name="save.dc" value="{{attack.save.dc}}" min="0" step="1" inputmode="numeric"></label>
+    </div>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.SaveEffect"}}</span>
+      <input type="text" name="save.effect" value="{{attack.save.effect}}"></label>
+    {{#if preview.save}}<p class="mfa-config-preview">{{preview.save}}</p>{{/if}}
+  </fieldset>
+
+  <label class="mfa-field">
+    <span class="mfa-label">{{localize "MFA.Attack.Description"}}</span>
+    <textarea name="description" rows="3">{{attack.description}}</textarea>
+  </label>
+
+  <datalist id="mfa-damage-types">{{#each damageTypes}}<option value="{{this}}"></option>{{/each}}</datalist>
+
+  <footer class="mfa-config-footer">
+    <button type="button" class="mfa-danger" data-action="deleteAttack">
+      <i class="fa-solid fa-trash" inert></i> {{localize "MFA.Attack.Delete"}}
+    </button>
+  </footer>
+</div>

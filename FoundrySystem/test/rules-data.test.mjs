@@ -13,8 +13,8 @@ import assert from "node:assert/strict";
 import {loadRulesData} from "../tools/lib/rules-data.mjs";
 import {abilityModifier} from "../system/module/rules/abilities.mjs";
 import {
-  parseAbilityModifierTable, parseAlignments, parseClassesChapter, parseProficiencyTable, parseRaceSpeeds,
-  parseRestTable, parseSkillsChapter, readChapter
+  parseAbilityModifierTable, parseAlignments, parseClassesChapter, parseDamageTypes, parseProficiencyTable,
+  parseRaceSpeeds, parseRestTable, parseSkillsChapter, readChapter
 } from "./helpers/chapters.mjs";
 
 const data = await loadRulesData();
@@ -152,6 +152,15 @@ describe("rest.yaml and src/11-adventuring.md", async () => {
 
   test("the same circumstances give disadvantage", () => {
     assert.deepEqual(data.rest.disadvantage, chapter.disadvantage);
+  });
+});
+
+describe("damage-types.yaml and src/12-encounters-and-combat.md", async () => {
+  const chapter = parseDamageTypes(await readChapter("12-encounters-and-combat.md"));
+
+  test("the same damage types", () => {
+    assert.ok(chapter.length >= 10, `found ${chapter.length} types; has the chapter's format changed?`);
+    assert.deepEqual([...data.damageTypes].sort(), [...chapter].sort());
   });
 });
 

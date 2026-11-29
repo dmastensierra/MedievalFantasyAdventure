@@ -6,6 +6,7 @@
  * so the templates only lay things out.
  */
 import {ABILITY_KEYS, formatModifier} from "../rules/abilities.mjs";
+import {MODIFIER_TARGETS} from "../rules/attacks.mjs";
 
 /** Coins on the Inventory block, in display order. */
 export const COIN_KEYS = Object.freeze(["cp", "sp", "gp"]);
@@ -17,9 +18,11 @@ export const COIN_KEYS = Object.freeze(["cp", "sp", "gp"]);
  * @param {string} name                              form field name
  * @param {string} value                             current value
  * @param {{value: string, label: string}[]} choices
+ * @param {object} [options]
+ * @param {string|null} [options.blank=""]  label for an empty first choice, or null for none
  */
-export function dropdown(name, value, choices) {
-  const options = [{value: "", label: ""}, ...choices];
+export function dropdown(name, value, choices, {blank=""}={}) {
+  const options = blank === null ? [...choices] : [{value: "", label: blank}, ...choices];
   if ( value && !choices.some(c => c.value === value) ) options.push({value, label: value});
   return {name, value, options: options.map(o => ({...o, selected: o.value === (value ?? "")}))};
 }
@@ -118,8 +121,33 @@ export function prepareCoreContext(actor, rules, i18n) {
       initiativeLabel: localize("MFA.Check.Initiative"),
       combatSpeed: system.speed.combat,
       movementSpeed: system.speed.movement,
-      ac: system.ac.value,
+      acTotal: system.ac.total,
+      acBase: system.ac.value,
       hp: {value: system.hp.value, max: system.hp.max},
+      attacks: system.attacks.map(attack => {
+        const name = attack.name || localize("MFA.Attack.Unnamed");
+        const {toHit, damage} = attack.derived;
+        return {
+          id: attack.id,
+          name,
+          bonus: toHit?.label ?? "",
+          damage: damage.map(d => [d.label, d.type].filter(Boolean).join(" ")).join(", "),
+          invalid: damage.some(d => !d.valid),
+          rollLabel: format("MFA.Attack.RollLabel", {name}),
+          setupLabel: format("MFA.Attack.SetupLabel", {name})
+        };
+      }),
+      modifiers: system.modifiers.map((modifier, i) => ({
+        prefix: `system.modifiers.${i}`,
+        active: modifier.active,
+        value: modifier.value,
+        name: modifier.name,
+        type: modifier.type,
+        invalid: modifier.invalid,
+        target: dropdown(`system.modifiers.${i}.target`, modifier.target,
+          MODIFIER_TARGETS.map(t => ({value: t, label: localize(`MFA.Modifier.${t}`)})), {blank: null})
+      })),
+      damageTypes: rules.damageTypes,
       initiativeBonus: system.initiative.bonus,
       speedBonus: system.speed.bonus,
       exhaustion: system.exhaustion,
