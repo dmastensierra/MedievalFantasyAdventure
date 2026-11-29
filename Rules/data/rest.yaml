@@ -1,0 +1,21 @@
+# The good rest check: a Constitution check after a night's rest, against a
+# DC set by where the character slept (src/11-adventuring.md, "Resting").
+# FoundrySystem/test checks this against the chapter's table.
+#
+#   arrangements   where the character slept, and the DC
+#                  exposure-dc: a second, lower DC checked by the same roll
+#                  when exposure is an issue. Making it staves off
+#                  exhaustion; making the higher DC is still what makes the
+#                  rest a good one.
+#   disadvantage   circumstances that give the check disadvantage
+
+arrangements:
+  - { name: Own bed, dc: 5 }
+  - { name: Another bed of similar or better quality, dc: 10 }
+  - { name: Another bed of lesser quality (inc. bedroll indoors), dc: 15 }
+  - { name: "Wilderness with adequate, dry bedroll", dc: 18 }
+  - { name: Wilderness with inadequate or a wet bedroll, dc: 21, exposure-dc: 15 }
+
+disadvantage:
+  - Less than 12 hours since last rest
+  - Combat occurs during rest period

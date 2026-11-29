@@ -64,7 +64,41 @@
       "CurrentHP": "Current Hit Points",
       "InitiativeBonus": "Initiative bonus",
       "SpeedBonus": "Speed bonus",
-      "Exhaustion": "Exhaustion"
+      "Exhaustion": "Exhaustion",
+      "GoodRest": "Good rest",
+      "GoodRestHint": "Roll the Constitution check after a night's rest",
+      "DeathSave": "Death save",
+      "DeathSaveHint": "At 0 hit points or fewer: DC 10, Constitution modifier only. A failure costs 3 hit points."
+    },
+    "Check": {
+      "Ability": "{ability} check",
+      "Save": "{ability} save",
+      "SaveProficiency": "Proficient in {ability} saves",
+      "Skill": "{skill} ({ability})",
+      "Initiative": "Initiative",
+      "DeathSave": "Death save",
+      "GoodRest": "Good rest check: {arrangement}",
+      "VsDC": "DC {dc}",
+      "Success": "Success",
+      "Failure": "Failure",
+      "Natural20": "Natural 20",
+      "Natural1": "Natural 1",
+      "NotProficient": "not proficient"
+    },
+    "Death": {
+      "NotDying": "{name} is above 0 hit points, so makes no death saves.",
+      "LosesHP": "loses {lost} hit points, now at {hp}",
+      "Dies": "{name} dies"
+    },
+    "Rest": {
+      "Title": "Good rest check",
+      "Arrangement": "Where did the character sleep?",
+      "Disadvantage": "Disadvantage if any of these apply",
+      "Roll": "Roll Constitution check",
+      "Good": "a good rest: wounds heal and spells can be prepared",
+      "NotGood": "not a good rest: no healing or spell preparation",
+      "ExposureMade": "made the exposure DC {dc}: exhaustion staved off",
+      "ExposureMissed": "missed the exposure DC {dc}: check for exhaustion after the rest"
     },
     "Coin": {
       "cp": "CP",

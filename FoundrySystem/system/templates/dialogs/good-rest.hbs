@@ -1,0 +1,12 @@
+<div class="form-group">
+  <label for="mfa-rest-arrangement">{{localize "MFA.Rest.Arrangement"}}</label>
+  <select id="mfa-rest-arrangement" name="arrangement">
+    {{#each arrangements}}<option value="{{value}}">{{label}}</option>{{/each}}
+  </select>
+</div>
+<fieldset>
+  <legend>{{localize "MFA.Rest.Disadvantage"}}</legend>
+  {{#each conditions}}
+  <label class="checkbox"><input type="checkbox" name="{{name}}"> {{label}}</label>
+  {{/each}}
+</fieldset>

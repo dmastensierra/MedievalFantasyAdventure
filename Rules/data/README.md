@@ -27,6 +27,7 @@ the source for wording; each file's header lists its fields.
 | `gear.yaml` | adventuring gear and tools, with light sources, containers and bundles | |
 | `encumbrance.yaml` | carrying capacity and encumbrance levels | |
 | `alignments.yaml` | the nine alignments a character can take | `src/08-alignment.md` |
+| `rest.yaml` | the good rest check: DCs by sleeping arrangement, and what gives disadvantage | the table in `src/11-adventuring.md` |
 
 `npm test` in `FoundrySystem/` compares each file with its chapter wherever
 both state a value, so a change to one without the other is caught.

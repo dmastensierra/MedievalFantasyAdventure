@@ -32,10 +32,12 @@ function radios(name, value, choices) {
 /**
  * @param {{name: string, img: string, system: object}} actor  with derived data prepared
  * @param {object} rules                                       CONFIG.MFA
- * @param {(key: string) => string} localize
+ * @param {{localize: Function, format: Function}} i18n        game.i18n
  */
-export function prepareCoreContext(actor, rules, localize) {
+export function prepareCoreContext(actor, rules, i18n) {
   const system = actor.system;
+  const localize = key => i18n.localize(key);
+  const format = (key, data) => i18n.format(key, data);
   const abbreviation = key => localize(rules.abilities[key].abbreviation);
   const abilityName = key => localize(rules.abilities[key].label);
 
@@ -50,7 +52,12 @@ export function prepareCoreContext(actor, rules, localize) {
     const prefix = `system.skills.${list}.${i}`;
     const cells = [0, 1].map(j => {
       const value = row.values?.[j];
-      return value ? {label: abbreviation(value.ability), total: value.total} : {label: "-", total: ""};
+      if ( !value ) return {label: "-", total: "", rollable: false};
+      const label = abbreviation(value.ability);
+      return {
+        label, total: value.total, rollable: true, skill: row.key, ability: value.ability,
+        rollLabel: format("MFA.Check.Skill", {skill: row.name, ability: label})
+      };
     });
     return {
       prefix, classSkill: row.classSkill, expertise: row.expertise, cells,
@@ -90,7 +97,8 @@ export function prepareCoreContext(actor, rules, localize) {
       label: abilityName(key),
       mod: formatModifier(system.abilities[key].mod),
       name: `system.abilities.${key}.value`,
-      score: system.abilities[key].value
+      score: system.abilities[key].value,
+      rollLabel: format("MFA.Check.Ability", {ability: abilityName(key)})
     })),
 
     saves: ABILITY_KEYS.map(key => ({
@@ -98,20 +106,25 @@ export function prepareCoreContext(actor, rules, localize) {
       label: abilityName(key),
       name: `system.abilities.${key}.saveProficient`,
       proficient: system.abilities[key].saveProficient,
-      total: system.abilities[key].save
+      proficiencyLabel: format("MFA.Check.SaveProficiency", {ability: abilityName(key)}),
+      total: system.abilities[key].save,
+      rollLabel: format("MFA.Check.Save", {ability: abilityName(key)})
     })),
 
     skills: {core: skillRows("core"), ancillary: skillRows("ancillary")},
 
     combat: {
       initiative: system.initiative.total,
+      initiativeLabel: localize("MFA.Check.Initiative"),
       combatSpeed: system.speed.combat,
       movementSpeed: system.speed.movement,
       ac: system.ac.value,
       hp: {value: system.hp.value, max: system.hp.max},
       initiativeBonus: system.initiative.bonus,
       speedBonus: system.speed.bonus,
-      exhaustion: system.exhaustion
+      exhaustion: system.exhaustion,
+      // 12-encounters-and-combat.md: death saves start at 0 hit points or fewer.
+      deathSaveDisabled: system.hp.value > 0
     },
 
     coins: COIN_KEYS.map(key => ({

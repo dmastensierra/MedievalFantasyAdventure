@@ -14,7 +14,7 @@ import {loadRulesData} from "../tools/lib/rules-data.mjs";
 import {abilityModifier} from "../system/module/rules/abilities.mjs";
 import {
   parseAbilityModifierTable, parseAlignments, parseClassesChapter, parseProficiencyTable, parseRaceSpeeds,
-  parseSkillsChapter, readChapter
+  parseRestTable, parseSkillsChapter, readChapter
 } from "./helpers/chapters.mjs";
 
 const data = await loadRulesData();
@@ -138,6 +138,20 @@ describe("alignments.yaml and src/08-alignment.md", async () => {
     assert.ok(chapter.length >= 9, `found ${chapter.length} alignments; has the chapter's format changed?`);
     const yaml = Object.values(data.alignments).map(a => `${a.name.toLowerCase()} (${a.abbreviation})`).sort();
     assert.deepEqual(yaml, chapter.map(a => `${a.name.toLowerCase()} (${a.abbreviation})`).sort());
+  });
+});
+
+describe("rest.yaml and src/11-adventuring.md", async () => {
+  const chapter = parseRestTable(await readChapter("11-adventuring.md"));
+
+  test("the same sleeping arrangements and DCs", () => {
+    assert.ok(chapter.arrangements.length >= 4, `found ${chapter.arrangements.length} rows; has the table's format changed?`);
+    const yaml = Object.values(data.rest.arrangements).map(({name, dc, exposureDc}) => ({name, dc, exposureDc}));
+    assert.deepEqual(yaml, chapter.arrangements);
+  });
+
+  test("the same circumstances give disadvantage", () => {
+    assert.deepEqual(data.rest.disadvantage, chapter.disadvantage);
   });
 });
 

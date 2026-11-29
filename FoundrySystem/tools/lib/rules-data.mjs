@@ -323,6 +323,26 @@ function buildAlignments(doc, problems) {
   return alignments;
 }
 
+function buildRest(doc, problems) {
+  const file = "rest.yaml";
+  const arrangements = {};
+  for ( const entry of camelKeys(doc?.arrangements ?? []) ) {
+    if ( !problems.check(entry.name, file, "arrangements", "an entry has no name") ) continue;
+    const key = slugify(entry.name);
+    problems.check(!arrangements[key], file, entry.name, "listed twice");
+    problems.check(isInt(entry.dc), file, entry.name, "dc must be a whole number");
+    if ( entry.exposureDc !== undefined ) {
+      problems.check(isInt(entry.exposureDc) && (entry.exposureDc < entry.dc), file, entry.name,
+        "exposure-dc must be a whole number below dc");
+    }
+    arrangements[key] = {key, name: entry.name, dc: entry.dc, exposureDc: entry.exposureDc ?? null};
+  }
+  problems.check(Object.keys(arrangements).length, file, "arrangements", "no entries");
+  const disadvantage = doc?.disadvantage ?? [];
+  problems.check(disadvantage.every(d => typeof d === "string"), file, "disadvantage", "must be a list of text");
+  return {arrangements, disadvantage};
+}
+
 /* -------------------------------------------- */
 
 /** The YAML files read, by the key they load into. */
@@ -335,7 +355,8 @@ export const DATA_FILES = Object.freeze({
   equipment: "equipment.yaml",
   gear: "gear.yaml",
   encumbrance: "encumbrance.yaml",
-  alignments: "alignments.yaml"
+  alignments: "alignments.yaml",
+  rest: "rest.yaml"
 });
 
 /**
@@ -363,10 +384,12 @@ export async function loadRulesData(dir=DATA_DIR) {
   const equipment = buildEquipment(docs.equipment, docs.gear, problems);
   const encumbrance = buildEncumbrance(docs.encumbrance, problems);
   const alignments = buildAlignments(docs.alignments, problems);
+  const rest = buildRest(docs.rest, problems);
   problems.throwIfAny();
 
   return {
-    abilityModifiers, proficiency, skills, spellcastingAbilities, classes, races, alignments, equipment, encumbrance
+    abilityModifiers, proficiency, skills, spellcastingAbilities, classes, races, alignments, equipment, encumbrance,
+    rest
   };
 }
 

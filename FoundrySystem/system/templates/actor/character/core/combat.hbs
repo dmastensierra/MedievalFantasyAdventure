@@ -2,7 +2,8 @@
   <div class="mfa-combat-top">
     <div class="mfa-initiative">
       <div class="mfa-initiative-shape">
-        <output class="mfa-initiative-value">{{initiative}}</output>
+        <button type="button" class="mfa-initiative-value mfa-roll" data-action="roll" data-check="initiative"
+                data-tooltip="{{initiativeLabel}}" aria-label="{{initiativeLabel}}">{{initiative}}</button>
         <span class="mfa-label">{{localize "MFA.Combat.Initiative"}}</span>
       </div>
     </div>
@@ -46,6 +47,16 @@
       <span class="mfa-label">{{localize "MFA.Combat.SpeedBonus"}}</span></label>
     <label><input type="number" name="system.exhaustion" value="{{exhaustion}}" min="0" max="6" step="1" inputmode="numeric">
       <span class="mfa-label">{{localize "MFA.Combat.Exhaustion"}}</span></label>
+  </div>
+
+  <div class="mfa-roll-buttons">
+    <button type="button" data-action="goodRest" data-tooltip="{{localize "MFA.Combat.GoodRestHint"}}">
+      <i class="fa-solid fa-bed" inert></i> {{localize "MFA.Combat.GoodRest"}}
+    </button>
+    <button type="button" data-action="roll" data-check="death"{{#if deathSaveDisabled}} disabled{{/if}}
+            data-tooltip="{{localize "MFA.Combat.DeathSaveHint"}}">
+      <i class="fa-solid fa-skull" inert></i> {{localize "MFA.Combat.DeathSave"}}
+    </button>
   </div>
 
   <p class="mfa-later">Attacks, spellcasting and global modifiers arrive in Phase 5.</p>

@@ -1,3 +1,5 @@
+import {rollInitiative} from "../dice/checks.mjs";
+import {promptGoodRest} from "../dice/good-rest-prompt.mjs";
 import {prepareCoreContext} from "./core-context.mjs";
 import {fitAll, fitText} from "./fit-text.mjs";
 
@@ -7,7 +9,7 @@ const {ActorSheetV2} = foundry.applications.sheets;
 const TEMPLATES = "systems/mfa/templates/actor/character";
 
 /** The Core tab's blocks, rendered as partials from core.hbs. */
-const CORE_PARTIALS = ["options", "identity", "selection", "attributes", "saves-skills", "combat", "inventory"]
+const CORE_PARTIALS = ["options", "identity", "selection", "attributes", "saves-skills", "skill-cells", "combat", "inventory"]
   .map(name => `${TEMPLATES}/core/${name}.hbs`);
 
 /**
@@ -24,11 +26,17 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     window: {resizable: true},
     form: {submitOnChange: true},
     actions: {
-      addSkillRow: CharacterSheet.#onAddSkillRow
+      addSkillRow: CharacterSheet.#onAddSkillRow,
+      roll: CharacterSheet.#onRoll,
+      goodRest: CharacterSheet.#onGoodRest
     }
   };
 
-  /** @override */
+  /**
+   * The Core tab's values roll when clicked: ability modifiers, saves, skill
+   * boxes and initiative, plus the death save and good rest buttons.
+   * @override
+   */
   static PARTS = {
     tabs: {template: "templates/generic/tab-navigation.hbs"},
     core: {template: `${TEMPLATES}/core.hbs`, templates: CORE_PARTIALS, scrollable: [""]},
@@ -50,7 +58,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     context.actor = this.actor;
-    context.core = prepareCoreContext(this.actor, CONFIG.MFA, key => game.i18n.localize(key));
+    context.core = prepareCoreContext(this.actor, CONFIG.MFA, game.i18n);
     return context;
   }
 
@@ -81,6 +89,34 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     super.changeTab(tab, group, options);
     // Values on a tab that was hidden could not be measured until now.
     fitAll(this.element);
+  }
+
+  /**
+   * Roll the check a clicked value stands for.
+   * @this {CharacterSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target  data-check is ability, save, skill, initiative or death;
+   *                              data-ability and data-skill say which
+   */
+  static async #onRoll(event, target) {
+    const {check, ability, skill} = target.dataset;
+    switch ( check ) {
+      case "ability": return this.actor.rollAbilityCheck(ability);
+      case "save": return this.actor.rollSave(ability);
+      case "skill": return this.actor.rollSkill(skill, ability);
+      case "initiative": return rollInitiative(this.actor);
+      case "death": return this.actor.rollDeathSave();
+      default: throw new Error(`Unknown check "${check}"`);
+    }
+  }
+
+  /**
+   * Ask where the character slept, then roll the good rest check.
+   * @this {CharacterSheet}
+   */
+  static async #onGoodRest() {
+    const choice = await promptGoodRest();
+    if ( choice ) await this.actor.rollGoodRest(choice);
   }
 
   /**

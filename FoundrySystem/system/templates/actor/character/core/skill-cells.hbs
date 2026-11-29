@@ -1,0 +1,1 @@
+{{#each cells}}<span class="mfa-skill-ability">{{label}}</span>{{#if rollable}}<button type="button" class="mfa-box mfa-roll" data-action="roll" data-check="skill" data-skill="{{skill}}" data-ability="{{ability}}" data-tooltip="{{rollLabel}}" aria-label="{{rollLabel}}">{{total}}</button>{{else}}<output class="mfa-box"></output>{{/if}}{{/each}}

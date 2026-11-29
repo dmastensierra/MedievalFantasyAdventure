@@ -73,7 +73,13 @@ Each phase ends with something to try in Foundry.
     5. ~~alignment list~~ — [alignments.yaml](Rules/data/alignments.yaml)
     6. Not in the mockup but needed: a row in the combat block for initiative bonus, speed bonus and exhaustion, and a + under each skill list to add rows
     7. Check in Foundry: press F5, re-import Black Dougal (the fixture now has his coins), and compare with the mockup
-4. Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.), plus initiative, death saves and good rest checks
+4. ~~Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.), plus initiative, death saves and good rest checks~~ — done, see [checks.mjs](FoundrySystem/system/module/dice/checks.mjs)
+    1. ~~click an attribute's modifier for an ability check, a save's total for a saving throw, a skill's box for that skill with that attribute, initiative for initiative~~
+    2. ~~every roll follows the sheet's Advantage / Normal / Disadvantage (2d20 keep highest, 1d20, 2d20 keep lowest) and Public / To Judge toggles; chat says what was rolled, natural 20s and 1s, and success or failure against a known DC~~
+    3. ~~Death save button, enabled at 0 hit points or fewer: DC 10, Constitution modifier only; a failure takes off 3 hit points and calls death at -10~~
+    4. ~~Good rest button: asks where the character slept and what disturbed the rest, then rolls the Constitution check against the DC from [rest.yaml](Rules/data/rest.yaml), including the exposure DC for a wet bedroll~~
+    5. ~~macros: `actor.rollSave("dex")`, `actor.rollSkill("lock-picking", "int")`, `actor.rollAbilityCheck("str")`, `actor.rollDeathSave()`~~
+    6. Check in Foundry: press F5 and click around Black Dougal's Core tab
 5. Create code to add and roll attacks: setup dialog, global modifiers, damage, critical hits
 6. Compendiums built from Rules/data: spells, armor, weapons, gear
 7. Spells tab: casting checks, prepared counts, spellbooks
@@ -92,7 +98,11 @@ Settled:
 - **Monster attack bonuses** are recomputed from MFA modifiers rather than taken from the SRD text. The printed stat blocks still show the SRD numbers.
 
 How the calculations read the rules (say if any is wrong):
-- **Exhaustion** is already taken off the skill and save totals the sheet shows, 2 per level, so the number shown is the number rolled. Initiative is not affected.
+- **Exhaustion** is already taken off the skill and save totals the sheet shows, 2 per level, so the number shown is the number rolled. It also comes off plain ability checks (clicking an attribute), including the good rest check. Initiative and death saves are not affected.
+- **Jack of All Trades** (bard) adds half the proficiency bonus, rounded down, to ability checks and to skills the bard does not have on the sheet.
+- **Skills not on the sheet** can still be rolled, from a macro, as a check without proficiency.
+- **Advantage and disadvantage cancel out**, as in 5e: the sheet set to Advantage plus a disturbed rest rolls one d20.
+- **Initiative in a combat** goes to Foundry's combat tracker, as a d20 plus the sheet's initiative. The Advantage toggle does not apply there yet; Phase 9 reworks initiative for re-rolling every round and casting times.
 - **A skill marked Class that none of the character's classes lists** uses the highest class level.
 - **Expertise** uses the level of the highest class that lists the skill.
 - **Class skills for multiclass characters** use class level, as written, even when that is lower than the total-level proficiency the same skill would get as a general skill. A fighter 1 / thief 9 with Athletics as a fighter class skill gets +2, but +4 with the Class box unchecked.

@@ -1,11 +1,12 @@
 <section class="mfa-block mfa-saves-skills">
   <div class="mfa-saves">
     {{#each saves}}
-    <label class="mfa-save">
-      <input type="checkbox" name="{{name}}"{{#if proficient}} checked{{/if}}>
-      <output class="mfa-save-total">{{total}}</output>
+    <div class="mfa-save">
+      <input type="checkbox" name="{{name}}"{{#if proficient}} checked{{/if}} aria-label="{{proficiencyLabel}}">
+      <button type="button" class="mfa-save-total mfa-roll" data-action="roll" data-check="save" data-ability="{{key}}"
+              data-tooltip="{{rollLabel}}" aria-label="{{rollLabel}}">{{total}}</button>
       <span>{{label}}</span>
-    </label>
+    </div>
     {{/each}}
     <span class="mfa-subtitle">{{localize "MFA.Block.SavingThrows"}}</span>
   </div>
@@ -23,7 +24,7 @@
       <input type="checkbox" name="{{prefix}}.classSkill"{{#if classSkill}} checked{{/if}} aria-label="{{localize "MFA.Skill.Class"}}">
       <input type="checkbox" name="{{prefix}}.expertise"{{#if expertise}} checked{{/if}} aria-label="{{localize "MFA.Skill.Expert"}}">
       <select class="mfa-fit" name="{{name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" this}}</select>
-      {{#each cells}}<span class="mfa-skill-ability">{{label}}</span><output class="mfa-box">{{total}}</output>{{/each}}
+      {{> "systems/mfa/templates/actor/character/core/skill-cells.hbs" this}}
     </li>
     {{/each}}
   </ol>
@@ -37,7 +38,7 @@
     {{#each skills.ancillary}}
     <li class="mfa-skill">
       <select class="mfa-fit" name="{{name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" this}}</select>
-      {{#each cells}}<span class="mfa-skill-ability">{{label}}</span><output class="mfa-box">{{total}}</output>{{/each}}
+      {{> "systems/mfa/templates/actor/character/core/skill-cells.hbs" this}}
     </li>
     {{/each}}
   </ol>

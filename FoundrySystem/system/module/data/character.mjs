@@ -28,7 +28,7 @@ const text = () => new StringField({required: true, blank: true});
  *
  * Derived values, added to the stored structure:
  *   level, proficiency                      total level and its proficiency bonus
- *   abilities.<key>.mod, .save              modifier and saving throw total
+ *   abilities.<key>.mod, .check, .save      modifier, ability check total, saving throw total
  *   skills.core[i] / skills.ancillary[i]:   name, category, bonus, values: [{ability, total}]
  *   initiative.total
  *   speed.combat, speed.movement            feet per round and per minute

@@ -1,7 +1,8 @@
 <section class="mfa-block mfa-attributes">
   {{#each abilities}}
   <div class="mfa-attribute">
-    <output class="mfa-attribute-mod">{{mod}}</output>
+    <button type="button" class="mfa-attribute-mod mfa-roll" data-action="roll" data-check="ability" data-ability="{{key}}"
+            data-tooltip="{{rollLabel}}" aria-label="{{rollLabel}}">{{mod}}</button>
     <input class="mfa-attribute-score" type="number" name="{{name}}" value="{{score}}" min="1" max="25" step="1"
            inputmode="numeric" aria-label="{{label}}">
     <span class="mfa-label">{{label}}</span>

@@ -111,11 +111,27 @@ describe("multiclass proficiency", () => {
   });
 });
 
+describe("ability checks", () => {
+  test("are the modifier for most characters", () => {
+    const d = deriveCharacter(dougal, rules);
+    assert.deepEqual(Object.fromEntries(Object.entries(d.abilities).map(([k, a]) => [k, a.check])),
+      {str: 0, dex: 3, con: 0, int: 2, wis: 0, cha: 2});
+  });
+
+  test("add half proficiency, rounded down, for a bard (Jack of All Trades)", () => {
+    // Bard 5 / thief 0: proficiency +3, so +1.
+    const d = deriveCharacter(character({classes: [{key: "bard", level: 5}]}), rules);
+    assert.equal(d.abilities.dex.check, 3 + 1);
+    assert.equal(d.abilities.dex.save, 6, "saves are unchanged");
+  });
+});
+
 describe("exhaustion", () => {
   const d = deriveCharacter(character({exhaustion: 2}), rules);
 
-  test("costs 2 per level on skill checks and saving throws", () => {
+  test("costs 2 per level on skill checks, ability checks and saving throws", () => {
     assert.equal(d.abilities.dex.save, 6 - 4);
+    assert.equal(d.abilities.dex.check, 3 - 4);
     assert.deepEqual(totals(d.skills.core[0]), {dex: 8 - 4});
   });
 

@@ -20,6 +20,13 @@ export const EXHAUSTION_SPEED_PENALTY = 5;
 export const MOVEMENT_MULTIPLIER = 4;
 
 /**
+ * The class with Jack of All Trades (05-classes.md, Bard): half the
+ * proficiency bonus, rounded down, on any ability check that does not
+ * already include proficiency.
+ */
+export const JACK_OF_ALL_TRADES_CLASS = "bard";
+
+/**
  * The class slots that hold a known class with at least one level, each with
  * its class data attached.
  * @param {{key: string, level: number}[]} classes
@@ -91,7 +98,7 @@ export function skillBonus(row, skill, active, totalLevel, table) {
  * @param {object} rules   CONFIG.MFA
  * @returns {{
  *   level: number, proficiency: number,
- *   abilities: Record<string, {mod: number|null, save: number}>,
+ *   abilities: Record<string, {mod: number|null, check: number, save: number}>,
  *   skills: {core: object[], ancillary: object[]},
  *   initiative: {total: number},
  *   speed: {combat: number, movement: number},
@@ -104,12 +111,19 @@ export function deriveCharacter(system, rules) {
   const {proficiency} = bonusesAtLevel(level, rules.proficiency);
   const checkPenalty = (system.exhaustion ?? 0) * EXHAUSTION_CHECK_PENALTY;
 
-  // Saving throw proficiency uses total level.
+  // Saving throw proficiency uses total level. An ability check (a raw
+  // ability check, or a skill the character is not proficient in) gets Jack
+  // of All Trades instead of proficiency.
+  const jackOfAllTrades = active.some(c => c.key === JACK_OF_ALL_TRADES_CLASS) ? Math.floor(proficiency / 2) : 0;
   const abilities = {};
   for ( const key of ABILITY_KEYS ) {
     const {value, saveProficient} = system.abilities[key];
     const mod = abilityModifier(value, rules.abilityModifiers);
-    abilities[key] = {mod, save: (mod ?? 0) + (saveProficient ? proficiency : 0) - checkPenalty};
+    abilities[key] = {
+      mod,
+      check: (mod ?? 0) + jackOfAllTrades - checkPenalty,
+      save: (mod ?? 0) + (saveProficient ? proficiency : 0) - checkPenalty
+    };
   }
 
   const deriveSkill = row => {

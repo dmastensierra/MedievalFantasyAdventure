@@ -51,7 +51,8 @@ describe("character sheet templates", {skip}, () => {
     foundry.applications = {api: {HandlebarsApplicationMixin: Base => class extends Base {}}, sheets: {ActorSheetV2}};
     const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
     const translate = key => key.split(".").reduce((node, part) => node?.[part], lang) ?? key;
-    globalThis.game = {i18n: {localize: translate}};
+    const format = (key, data) => translate(key).replace(/\{(\w+)\}/g, (_, name) => data[name]);
+    globalThis.game = {i18n: {localize: translate, format}};
     const {MFA} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/config.mjs")).href);
     globalThis.CONFIG = {MFA};
 
@@ -84,6 +85,15 @@ describe("character sheet templates", {skip}, () => {
     const file = CharacterSheet.PARTS[tabId].template.slice("systems/mfa/".length);
     const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
     return Handlebars.compile(source, {strict: true})(context).replace(/\s+/g, " ");
+  }
+
+  /** The buttons that roll a check: what each rolls, and the text it shows. */
+  function rollButtons(html) {
+    return [...html.matchAll(/<button([^>]*data-action="roll"[^>]*)>(.*?)<\/button>/g)].map(([, attributes, content]) => ({
+      ...Object.fromEntries([...attributes.matchAll(/data-(check|ability|skill)="([^"]*)"/g)].map(m => [m[1], m[2]])),
+      disabled: / disabled\b/.test(attributes),
+      text: content.replace(/<[^>]*>/g, "").trim()
+    }));
   }
 
   test("every tab renders for Black Dougal", async () => {
@@ -131,20 +141,27 @@ describe("character sheet templates", {skip}, () => {
       'value="public" checked><span>Public</span>',
       'value="normal" checked><span>Normal</span>');
 
-    expect("attributes",
-      '<output class="mfa-attribute-mod">+3</output> <input class="mfa-attribute-score" type="number" name="system.abilities.dex.value" value="18"',
-      '<output class="mfa-attribute-mod">0</output> <input class="mfa-attribute-score" type="number" name="system.abilities.str.value" value="9"');
+    test("attributes: scores to edit, modifiers that roll ability checks", () => {
+      for ( const fragment of ['name="system.abilities.dex.value" value="18"', 'name="system.abilities.str.value" value="9"'] ) {
+        assert.ok(html.includes(fragment), `missing: ${fragment}`);
+      }
+      const shown = rollButtons(html).filter(b => b.check === "ability").map(b => `${b.ability} ${b.text}`);
+      assert.deepEqual(shown, ["str 0", "dex +3", "con 0", "int +2", "wis 0", "cha +2"]);
+    });
 
-    expect("saving throws",
-      'name="system.abilities.dex.saveProficient" checked> <output class="mfa-save-total">6</output> <span>Dexterity</span>',
-      'name="system.abilities.cha.saveProficient"> <output class="mfa-save-total">2</output> <span>Charisma</span>');
+    test("saving throws: proficiency boxes, totals that roll saves", () => {
+      assert.ok(html.includes('name="system.abilities.dex.saveProficient" checked'));
+      assert.ok(html.includes('name="system.abilities.cha.saveProficient" aria-label'), "Charisma is not ticked");
+      const shown = rollButtons(html).filter(b => b.check === "save").map(b => `${b.ability} ${b.text}`);
+      assert.deepEqual(shown, ["str 0", "dex 6", "con 0", "int 5", "wis 0", "cha 2"]);
+    });
 
     test("skills", () => {
       // Each filled row as "<Class/Expert boxes ticked> <skill>: <attribute> <total>, ..."
       const rows = [...html.matchAll(/<li class="mfa-skill">(.*?)<\/li>/g)].map(([, row]) => {
         const skill = row.match(/<option value="[^"]*" selected>([^<]*)<\/option>/)?.[1];
         const ticked = (/classSkill" checked/.test(row) ? "C" : "") + (/expertise" checked/.test(row) ? "E" : "");
-        const cells = [...row.matchAll(/<span class="mfa-skill-ability">([^<]*)<\/span><output class="mfa-box">([^<]*)<\/output>/g)]
+        const cells = [...row.matchAll(/<span class="mfa-skill-ability">([^<]*)<\/span><(?:button|output) [^>]*>([^<]*)<\/(?:button|output)>/g)]
           .map(([, label, total]) => `${label} ${total}`.trim());
         return skill ? `${ticked} ${skill}: ${cells.join(", ")}`.trim() : null;
       }).filter(Boolean);
@@ -159,8 +176,13 @@ describe("character sheet templates", {skip}, () => {
       ]);
     });
 
+    test("initiative rolls, and death saves wait for 0 hit points", () => {
+      const buttons = rollButtons(html);
+      assert.deepEqual(buttons.filter(b => b.check === "initiative").map(b => b.text), ["3"]);
+      assert.deepEqual(buttons.filter(b => b.check === "death").map(b => b.disabled), [true], "28 hit points: no death saves");
+    });
+
     expect("combat",
-      '<output class="mfa-initiative-value">3</output>',
       "<output class=\"mfa-box mfa-speed-value\">30'</output>",
       "<output class=\"mfa-box mfa-speed-value\">120'</output>",
       'name="system.ac.value" value="13"',
@@ -182,5 +204,41 @@ describe("character sheet templates", {skip}, () => {
     const html = await renderTab("core", dougal.system);
     assert.ok(!html.includes('value="sorcerer"'));
     assert.ok(html.includes('value="knight"'), "draft classes are offered");
+  });
+
+  test("every roll button names a check this character can make", async () => {
+    const {MFA} = globalThis.CONFIG;
+    const html = await renderTab("core", dougal.system);
+    const buttons = rollButtons(html);
+    const rows = [...dougal.system.skills.core, ...dougal.system.skills.ancillary].map(r => r.key);
+    const problems = buttons.flatMap(b => {
+      if ( !["ability", "save", "skill", "initiative", "death"].includes(b.check) ) return [`unknown check "${b.check}"`];
+      if ( ["ability", "save"].includes(b.check) && !(b.ability in MFA.abilities) ) return [`${b.check}: no ability "${b.ability}"`];
+      if ( b.check !== "skill" ) return [];
+      const skill = MFA.skills[b.skill];
+      if ( !skill ) return [`no skill "${b.skill}"`];
+      if ( !skill.abilities.includes(b.ability) ) return [`${skill.name} does not use ${b.ability}`];
+      return rows.includes(b.skill) ? [] : [`${skill.name} is not on the sheet`];
+    });
+    assert.deepEqual(problems, []);
+    assert.equal(buttons.filter(b => b.check === "skill").length, 11, "one per filled skill box");
+  });
+
+  test("the death save button is enabled at 0 hit points or fewer", async () => {
+    const html = await renderTab("core", {...structuredClone(dougal.system), hp: {value: 0, max: 33}});
+    assert.deepEqual(rollButtons(html).filter(b => b.check === "death").map(b => b.disabled), [false]);
+  });
+
+  test("the good rest dialog offers every sleeping arrangement and circumstance", async () => {
+    const {MFA} = globalThis.CONFIG;
+    const {goodRestContext, goodRestChoice, GOOD_REST_TEMPLATE} = await import(
+      pathToFileURL(path.join(SYSTEM_DIR, "module/dice/good-rest-prompt.mjs")).href);
+    const source = await readFile(path.join(SYSTEM_DIR, GOOD_REST_TEMPLATE.slice("systems/mfa/".length)), "utf8");
+    const html = Handlebars.compile(source, {strict: true})(goodRestContext(MFA.rest));
+    assert.equal([...html.matchAll(/<option /g)].length, Object.keys(MFA.rest.arrangements).length);
+    assert.ok(html.includes("Wilderness with inadequate or a wet bedroll (DC 21, exposure 15)"));
+    assert.equal([...html.matchAll(/type="checkbox" name="condition\d"/g)].length, MFA.rest.disadvantage.length);
+    assert.deepEqual(goodRestChoice({arrangement: "own-bed", condition0: false, condition1: true}, MFA.rest),
+      {arrangement: "own-bed", disadvantage: ["Combat occurs during rest period"]});
   });
 });

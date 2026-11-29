@@ -6,8 +6,8 @@ import {describe, test} from "node:test";
 import assert from "node:assert/strict";
 import {loadRulesData} from "../tools/lib/rules-data.mjs";
 import {
-  abilityModifier, bonusesAtLevel, cantripCount, coinWeight, encumbrance, formatModifier, maxSpellTier,
-  parseCost, parseDuration, parseWeight, preparedSpellCount
+  abilityModifier, bonusesAtLevel, cantripCount, checkFormula, coinWeight, combineAdvantage, deathSaveResult,
+  encumbrance, formatModifier, goodRestResult, maxSpellTier, parseCost, parseDuration, parseWeight, preparedSpellCount
 } from "../system/module/rules/_module.mjs";
 
 const data = await loadRulesData();
@@ -104,6 +104,36 @@ describe("money, weight and time", () => {
     assert.equal(gear.torch.light.burnsMinutes, 60);
     assert.equal(gear.lamp.light.burnsMinutes, 360);
     assert.equal(gear.lamp.light.fuel, "oil-flask");
+  });
+});
+
+describe("d20 checks", () => {
+  test("the formula for each advantage setting", () => {
+    assert.equal(checkFormula("normal", 6), "1d20 + 6");
+    assert.equal(checkFormula("advantage", -1), "2d20kh - 1");
+    assert.equal(checkFormula("disadvantage", 0), "2d20kl");
+    assert.equal(checkFormula(undefined, 2), "1d20 + 2", "an unknown setting rolls normally");
+  });
+
+  test("advantage and disadvantage cancel out", () => {
+    assert.equal(combineAdvantage("advantage", "normal"), "advantage");
+    assert.equal(combineAdvantage("normal", "disadvantage"), "disadvantage");
+    assert.equal(combineAdvantage("advantage", "disadvantage"), "normal");
+    assert.equal(combineAdvantage("advantage", "disadvantage", "disadvantage"), "normal");
+  });
+
+  test("death saves: a failure costs 3 hit points, and -10 is death", () => {
+    assert.deepEqual(deathSaveResult(0, true), {hp: 0, lost: 0, dead: false});
+    assert.deepEqual(deathSaveResult(0, false), {hp: -3, lost: 3, dead: false});
+    assert.deepEqual(deathSaveResult(-7, false), {hp: -10, lost: 3, dead: true});
+  });
+
+  test("good rest: the DC makes it good; the exposure DC staves off exhaustion", () => {
+    const wet = data.rest.arrangements["wilderness-with-inadequate-or-a-wet-bedroll"];
+    assert.deepEqual(goodRestResult(21, wet), {goodRest: true, exposure: true});
+    assert.deepEqual(goodRestResult(15, wet), {goodRest: false, exposure: true});
+    assert.deepEqual(goodRestResult(14, wet), {goodRest: false, exposure: false});
+    assert.deepEqual(goodRestResult(5, data.rest.arrangements["own-bed"]), {goodRest: true, exposure: null});
   });
 });
 

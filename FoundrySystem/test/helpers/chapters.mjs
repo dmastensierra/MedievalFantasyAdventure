@@ -105,6 +105,27 @@ export function parseAlignments(text) {
 }
 
 /**
+ * 11-adventuring.md: the good rest table in "Resting".
+ * Rows look like `| Own bed | 5 |`, `| ... wet bedroll\* | 21 (15) |` or
+ * `| Combat occurs during rest period | Disadvantage |`.
+ * @returns {{arrangements: {name: string, dc: number, exposureDc: number|null}[], disadvantage: string[]}}
+ */
+export function parseRestTable(text) {
+  const section = text.split(/^## /m).find(s => s.startsWith("Resting")) ?? "";
+  const arrangements = [];
+  const disadvantage = [];
+  for ( const line of lines(section) ) {
+    const m = line.match(/^\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$/);
+    if ( !m || m[1].startsWith("**") ) continue;
+    const name = m[1].replace(/\\?\*/g, "").trim();
+    const dc = m[2].match(/^(\d+)(?:\s*\((\d+)\))?$/);
+    if ( dc ) arrangements.push({name, dc: Number(dc[1]), exposureDc: dc[2] ? Number(dc[2]) : null});
+    else if ( /disadvantage/i.test(m[2]) ) disadvantage.push(name);
+  }
+  return {arrangements, disadvantage};
+}
+
+/**
  * 03-races.md: base movement speed by race heading.
  * @returns {Record<string, number>}  keyed by race name
  */

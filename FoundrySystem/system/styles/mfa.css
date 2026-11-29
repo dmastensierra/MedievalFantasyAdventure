@@ -226,6 +226,33 @@
   font-size: var(--mfa-value-size);
 }
 
+/*
+ * Values that roll when clicked are buttons, dressed as the box or text they
+ * replace. :where() keeps this reset low, so each box's own rules apply.
+ */
+.mfa.sheet :where(button.mfa-roll) {
+  appearance: none;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mfa-text);
+  font-family: inherit;
+  font-weight: normal;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.mfa.sheet button.mfa-roll:hover {
+  background: var(--mfa-accent);
+  color: var(--mfa-on-accent);
+}
+
 .mfa.sheet .mfa-subtitle {
   display: flex;
   align-items: center;
@@ -462,6 +489,7 @@
 }
 
 .mfa.sheet .mfa-save-total {
+  border-radius: 4px;
   font-size: var(--mfa-value-size);
   text-align: center;
 }
@@ -550,6 +578,8 @@
 }
 
 .mfa.sheet .mfa-initiative-value {
+  padding: 0 6px;
+  border-radius: 4px;
   font-size: var(--mfa-big-value-size);
 }
 
@@ -668,6 +698,38 @@
 
 .mfa.sheet .mfa-adjustments input {
   width: 44px;
+}
+
+.mfa.sheet .mfa-roll-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mfa.sheet .mfa-roll-buttons button {
+  flex: 0 1 auto;
+  width: auto;
+  height: var(--mfa-field-height);
+  min-height: 0;
+  padding: 0 10px;
+  border: 1px solid var(--mfa-border-strong);
+  border-radius: 6px;
+  background: var(--mfa-surface);
+  box-shadow: none;
+  color: var(--mfa-text);
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-roll-buttons button:not(:disabled):hover {
+  background: var(--mfa-accent);
+  border-color: var(--mfa-accent);
+  color: var(--mfa-on-accent);
+}
+
+.mfa.sheet .mfa-roll-buttons button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Inventory */

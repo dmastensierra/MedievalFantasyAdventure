@@ -72,10 +72,34 @@ test("every label in the templates is translated", async () => {
   assert.deepEqual(keys.filter(k => typeof translate(k) !== "string"), []);
 });
 
+test("clicking a value rolls the check it stands for", async () => {
+  const calls = [];
+  const actor = {
+    inCombat: true,
+    rollAbilityCheck: ability => calls.push(`ability ${ability}`),
+    rollSave: ability => calls.push(`save ${ability}`),
+    rollSkill: (skill, ability) => calls.push(`skill ${skill} ${ability}`),
+    rollDeathSave: () => calls.push("death"),
+    rollInitiative: options => calls.push(`initiative ${JSON.stringify(options)}`)
+  };
+  const roll = CharacterSheet.DEFAULT_OPTIONS.actions.roll;
+  for ( const dataset of [
+    {check: "ability", ability: "dex"},
+    {check: "save", ability: "int"},
+    {check: "skill", skill: "traps", ability: "int"},
+    {check: "initiative"},
+    {check: "death"}
+  ] ) await roll.call({actor}, new Event("click"), {dataset});
+  assert.deepEqual(calls, [
+    "ability dex", "save int", "skill traps int", 'initiative {"rerollInitiative":true}', "death"
+  ]);
+  await assert.rejects(roll.call({actor}, new Event("click"), {dataset: {check: "attack"}}), /Unknown check/);
+});
+
 test("every label in the code is translated", async () => {
   const keys = Object.values(MFA.abilities).flatMap(a => [a.label, a.abbreviation]);
   keys.push(...COIN_KEYS.map(k => `MFA.Coin.${k}`));
-  for ( const file of ["mfa.mjs", "module/sheets/core-context.mjs"] ) {
+  for ( const file of ["mfa.mjs", "module/sheets/core-context.mjs", "module/dice/checks.mjs", "module/dice/good-rest-prompt.mjs"] ) {
     const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
     keys.push(...[...source.matchAll(/"(MFA\.[\w.]+)"/g)].map(m => m[1]));
   }
