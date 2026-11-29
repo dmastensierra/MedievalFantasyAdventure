@@ -18,6 +18,7 @@ import {readFile, readdir} from "node:fs/promises";
 import {createRequire} from "node:module";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
+import {makeCharacter} from "./helpers/actors.mjs";
 
 const FOUNDRY_APP = process.env.FOUNDRY_APP ?? "C:/Program Files/Foundry Virtual Tabletop/resources/app";
 const COMMON = path.join(FOUNDRY_APP, "common", "server.mjs");
@@ -30,7 +31,9 @@ describe("character sheet templates", {skip}, () => {
   let Handlebars;
   let CharacterSheet;
   let CharacterData;
+  let models;
   let dougal;
+  let izin;
 
   before(async () => {
     await import(pathToFileURL(COMMON).href);
@@ -69,8 +72,10 @@ describe("character sheet templates", {skip}, () => {
     }
 
     ({CharacterSheet} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/_module.mjs")).href));
-    ({CharacterData} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href));
+    models = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href);
+    ({CharacterData} = models);
     dougal = JSON.parse(await readFile(new URL("./fixtures/black-dougal.json", import.meta.url), "utf8"));
+    izin = JSON.parse(await readFile(new URL("./fixtures/izin.json", import.meta.url), "utf8"));
   });
 
   /** Build a character's data model with its derived values. */
@@ -80,14 +85,37 @@ describe("character sheet templates", {skip}, () => {
     return model;
   }
 
-  /** Render one tab for a character, the way the sheet would. */
-  async function renderTab(tabId, system) {
-    const actor = {name: "Black Dougal", img: "icons/svg/mystery-man.svg", system: characterData(system)};
+  /** Elements that have no closing tag. */
+  const VOID_ELEMENTS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+
+  /**
+   * Foundry refuses to render a window part whose template is not exactly one
+   * element ("Template part ... must render a single HTML element"), and the
+   * window then never opens. Check a rendered part the same way.
+   */
+  function assertOneElement(html, part) {
+    let depth = 0;
+    let elements = 0;
+    for ( const [, closing, name, selfClosing] of html.replace(/<!--.*?-->/gs, "").matchAll(/<(\/?)([a-zA-Z][\w-]*)[^>]*?(\/?)>/g) ) {
+      if ( closing ) {
+        depth--;
+        continue;
+      }
+      if ( depth === 0 ) elements++;
+      if ( !VOID_ELEMENTS.has(name.toLowerCase()) && !selfClosing ) depth++;
+    }
+    assert.equal(elements, 1, `${part} must render a single HTML element, as Foundry requires of a window part`);
+    return html;
+  }
+
+  /** Render one tab for a character, the way the sheet would: Black Dougal's name, unless the items are someone else's. */
+  async function renderTab(tabId, system, {name="Black Dougal", items=[]}={}) {
+    const actor = makeCharacter(models, {name, system, items});
     const sheet = new CharacterSheet(actor);
     const context = await sheet._preparePartContext(tabId, await sheet._prepareContext({}), {});
     const file = CharacterSheet.PARTS[tabId].template.slice("systems/mfa/".length);
     const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
-    return Handlebars.compile(source, {strict: true})(context).replace(/\s+/g, " ");
+    return assertOneElement(Handlebars.compile(source, {strict: true})(context), file).replace(/\s+/g, " ");
   }
 
   /** The buttons that roll a check: what each rolls, and the text it shows. */
@@ -105,6 +133,134 @@ describe("character sheet templates", {skip}, () => {
 
   test("every tab renders for a brand new character", async () => {
     for ( const id of TAB_IDS ) await assert.doesNotReject(renderTab(id, {}), id);
+  });
+
+  test("every tab renders for Izin, a wizard with a spellbook", async () => {
+    for ( const id of TAB_IDS ) await assert.doesNotReject(renderTab(id, izin.system, izin), id);
+  });
+
+  describe("the Spells tab", () => {
+    let html;
+    before(async () => { html = await renderTab("spells", izin.system, izin); });
+
+    /** Each spell line: its item, name, whether it can be cast, and its tags. */
+    const spellLines = page => [...page.matchAll(/<li class="mfa-spell([^"]*)" data-item-id="([^"]+)">(.*?)<\/li>/g)]
+      .map(([, classes, id, row]) => ({
+        id,
+        name: row.match(/data-action="castSpell"[^>]*>([^<]*)</)[1],
+        castable: !classes.includes("mfa-unprepared"),
+        prepared: Number(row.match(/class="mfa-spell-prepared"[^>]*value="(\d+)"/)[1]),
+        tags: [...row.matchAll(/<span class="mfa-tag( mfa-tag-on)?"[^>]*>(\w)<\/span>/g)].map(m => m[2] + (m[1] ? "*" : ""))
+      }));
+
+    test("Izin's casting: Intelligence, DC 13, +5, and his limits", () => {
+      assert.ok(html.includes('<h3 class="mfa-casting-class">Wizard 5</h3>'));
+      for ( const value of ["Int", "13", "+5", "3", "6 / 6", "4 / 4"] ) {
+        assert.ok(html.includes(`<output class="mfa-box">${value}</output>`), value);
+      }
+      assert.ok(html.includes('data-action="prepareSpells"'), "a button to prepare spells");
+      assert.ok(!html.includes("mfa-over"), "nothing over its limit");
+      assert.ok(!html.includes('data-action="openSpellList"'), "wizards prepare from their book, not the list");
+    });
+
+    test("one line per spell, for its own item, with what it needs to be cast", () => {
+      const lines = spellLines(html);
+      const spellIds = izin.items.filter(i => i.type === "spell").map(i => i._id);
+      assert.deepEqual(lines.map(l => l.id).sort(), [...spellIds].sort());
+      const line = name => lines.find(l => l.name === name);
+      assert.deepEqual(line("Magic Missile"), {id: "izinMagicMissile", name: "Magic Missile", castable: true, prepared: 2, tags: []});
+      assert.deepEqual(line("Detect Magic").tags, ["R*", "C"], "a ritual in his book, cast with concentration");
+      assert.equal(line("Detect Magic").castable, true);
+      assert.deepEqual(line("Alarm").tags, ["R"], "a ritual, but not written in his book");
+      assert.deepEqual(lines.filter(l => !l.castable).map(l => l.name).sort(), ["Alarm", "Scorching Ray", "Sleep"]);
+    });
+
+    test("preparing a spell changes the spell, not the character: no field here is the character's", () => {
+      assert.deepEqual([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]), []);
+      assert.equal([...html.matchAll(/class="mfa-spell-prepared"[^>]*data-item-id="izin\w+"/g)].length, 14);
+    });
+
+    test("over the limit is flagged", async () => {
+      const items = structuredClone(izin.items);
+      items.find(i => i.name === "Sleep").system.prepared = 1;
+      const over = await renderTab("spells", izin.system, {name: izin.name, items});
+      assert.ok(over.includes('<div class="mfa-field mfa-over"><output class="mfa-box">7 / 6</output>'));
+    });
+
+    test("a cleric gets a button to the spell list; a thief is told he casts nothing", async () => {
+      const cleric = await renderTab("spells", {...structuredClone(izin.system), classes: [{key: "cleric", level: 3}]});
+      assert.ok(cleric.includes('data-action="openSpellList"'));
+      const thief = await renderTab("spells", dougal.system);
+      assert.ok(thief.includes("This character has no spellcasting class."));
+      assert.ok(!thief.includes("mfa-spell-columns"));
+      assert.ok(!thief.includes('data-action="prepareSpells"'));
+    });
+  });
+
+  describe("the spell preparation window", () => {
+    /** The window for Izin, with some spells' counts planned: {name: count}. */
+    async function renderPreparation(counts={}) {
+      const {preparePreparationContext} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/apps/spell-preparation-context.mjs")).href);
+      const actor = makeCharacter(models, izin);
+      const planned = Object.fromEntries(Object.entries(counts).map(([name, count]) => [actor.items.find(i => i.name === name).id, count]));
+      const context = preparePreparationContext(actor, planned, CONFIG.MFA, game.i18n);
+      const source = await readFile(path.join(SYSTEM_DIR, "templates/apps/spell-preparation.hbs"), "utf8");
+      return assertOneElement(Handlebars.compile(source, {strict: true})(context), "spell-preparation.hbs").replace(/\s+/g, " ");
+    }
+
+    /** Each row: its spell, count, change, and which of its buttons work. */
+    const rows = page => [...page.matchAll(/<li class="mfa-prep-spell([^"]*)" data-spell-id="([^"]+)">(.*?)<\/li>/g)]
+      .map(([, classes, id, row]) => ({
+        id,
+        name: row.match(/<span class="mfa-prep-name">([^<]*)/)[1].trim(),
+        count: Number(row.match(/<output class="mfa-prep-count"[^>]*>(\d+)</)[1]),
+        change: row.match(/<span class="mfa-prep-change">(.*?)<\/span>/)[1].replace(/<[^>]*>/g, "").trim(),
+        add: !/data-action="addPreparation"[^>]*disabled/.test(row),
+        remove: !/data-action="removePreparation"[^>]*disabled/.test(row),
+        added: classes.includes("mfa-prep-added")
+      }));
+
+    test("one row per spell; with every preparation in use, nothing can be added", async () => {
+      const html = await renderPreparation();
+      const list = rows(html);
+      assert.equal(list.length, 14);
+      assert.deepEqual(list.filter(r => r.add), []);
+      assert.deepEqual(list.find(r => r.name === "Magic Missile"),
+        {id: "izinMagicMissile", name: "Magic Missile", count: 2, change: "", add: false, remove: true, added: false});
+      assert.equal(list.find(r => r.name === "Alarm").change, "not in a spellbook");
+      assert.ok(html.includes("<output>6 / 6</output>"));
+      assert.ok(html.includes("<strong>0 min</strong>"));
+      assert.ok(!/<button type="submit"[^>]* disabled/.test(html));
+      assert.deepEqual([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]), [], "nothing saves until Prepare");
+    });
+
+    test("a swap shows what changes and the time; going over a limit stops Prepare", async () => {
+      const swap = rows(await renderPreparation({"Burning Hands": 0, "Sleep": 1}));
+      assert.deepEqual(swap.find(r => r.name === "Sleep"),
+        {id: "izinSleep0000000", name: "Sleep", count: 1, change: "+1 · 30 min", add: false, remove: true, added: true});
+      const over = await renderPreparation({"Light": 2});
+      assert.ok(over.includes('<span class="mfa-prep-limit mfa-over">'));
+      assert.ok(over.includes('<p class="mfa-prep-over">'));
+      assert.ok(/<button type="submit"[^>]* disabled/.test(over));
+    });
+  });
+
+  test("the cast dialog asks about melee only for a ritual", async () => {
+    const spells = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/dice/spells.mjs")).href);
+    const source = await readFile(path.join(SYSTEM_DIR, "templates/dialogs/cast-spell.hbs"), "utf8");
+    const rendered = [];
+    foundry.applications.handlebars = {renderTemplate: async (template, context) => {
+      rendered.push(Handlebars.compile(source, {strict: true})(context));
+      return rendered.at(-1);
+    }};
+    foundry.applications.api.DialogV2.input = async () => null;
+    const actor = makeCharacter(models, izin);
+    for ( const name of ["Detect Magic", "Shield"] ) await spells.promptCastSpell(actor, actor.items.find(i => i.name === name));
+    const [ritual, plain] = rendered;
+    assert.ok(ritual.includes('name="melee"'));
+    assert.ok(ritual.includes('name="ritual" checked disabled'), "not prepared: only as a ritual, from the book");
+    assert.ok(!plain.includes('name="melee"'));
+    assert.ok(plain.includes('name="damaged"'));
   });
 
   test("every Core tab field saves to a real place in the character's data", async () => {
@@ -252,9 +408,10 @@ describe("character sheet templates", {skip}, () => {
     });
 
     /** Render the window for one of a character's attacks. */
-    function renderConfig(system, attackId) {
-      const context = prepareAttackConfigContext({system: characterData(system)}, attackId, globalThis.CONFIG.MFA, globalThis.game.i18n);
-      return Handlebars.compile(source, {strict: true})(context).replace(/\s+/g, " ");
+    function renderConfig(system, attackId, items=[]) {
+      const actor = makeCharacter(models, {system, items});
+      const context = prepareAttackConfigContext(actor, attackId, globalThis.CONFIG.MFA, globalThis.game.i18n);
+      return assertOneElement(Handlebars.compile(source, {strict: true})(context), "attack-config.hbs").replace(/\s+/g, " ");
     }
 
     test("renders for each of Black Dougal's attacks, with what it adds up to", () => {
@@ -291,6 +448,19 @@ describe("character sheet templates", {skip}, () => {
       const html = renderConfig(wizard, "dougalRapier0001");
       assert.ok(html.includes('<option value="spell:wizard:Arcane">Wizard spells (DC 13)</option>'));
       assert.ok(html.includes('<option value="ability:dex">Dexterity (DC 14)</option>'));
+    });
+
+    test("an attack can cast one of the character's spells", () => {
+      const html = renderConfig(izin.system, "izinMissiles0001", izin.items);
+      const spellSelect = html.match(/<select name="spellId">(.*?)<\/select>/)[1];
+      assert.ok(spellSelect.startsWith('<option value="">None</option>'));
+      assert.ok(spellSelect.includes('<option value="izinMagicMissile" selected>Magic Missile</option>'));
+      assert.equal([...spellSelect.matchAll(/<option /g)].length, 15, "None and his 14 spells");
+      const dagger = renderConfig(izin.system, "izinDaggerAtk001", izin.items);
+      assert.ok(dagger.includes('<select name="spellId"><option value="" selected>None</option>'));
+      const dougalsRapier = renderConfig(dougal.system, "dougalRapier0001");
+      assert.equal(dougalsRapier.match(/<select name="spellId">(.*?)<\/select>/)[1].trim(), '<option value="" selected>None</option>',
+        "a character with no spells has only None");
     });
 
     test("weapons are offered by category, to fill the attack in", () => {
@@ -361,11 +531,12 @@ describe("character sheet templates", {skip}, () => {
     let ItemSheet;
     let ITEM_MODELS;
     let prepareItemContext;
+    let itemFormChanges;
     let packItems;
     before(async () => {
       ({ItemSheet} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/_module.mjs")).href));
       ({ITEM_MODELS} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href));
-      ({prepareItemContext} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/item-context.mjs")).href));
+      ({prepareItemContext, itemFormChanges} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/item-context.mjs")).href));
       const {buildPackDocuments, loadGearDescriptions} = await import("../tools/lib/packs.mjs");
       const {loadRulesData} = await import("../tools/lib/rules-data.mjs");
       const {loadSpells} = await import("../tools/lib/spells.mjs");
@@ -390,12 +561,22 @@ describe("character sheet templates", {skip}, () => {
       let html = "";
       for ( const template of templates ) {
         const source = await readFile(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length)), "utf8");
-        html += Handlebars.compile(source, {strict: true})(context);
+        html += assertOneElement(Handlebars.compile(source, {strict: true})(context), template);
       }
       return {html: html.replace(/\s+/g, " "), stored: {name: doc.name, img: doc.img, system: item.system.toObject()}};
     }
 
-    for ( const name of ["Rapier", "Leather", "Lantern, hooded", "Arrows", "Command"] ) {
+    /** Render the details of one of Izin's own spells. */
+    async function renderOwnedSpell(name) {
+      const actor = makeCharacter(models, izin);
+      const item = actor.items.find(i => i.name === name);
+      const context = {...prepareItemContext(item, globalThis.CONFIG.MFA, globalThis.game.i18n), editable: true};
+      const source = await readFile(path.join(SYSTEM_DIR, ItemSheet.DETAILS.spell.slice("systems/mfa/".length)), "utf8");
+      const html = assertOneElement(Handlebars.compile(source, {strict: true})(context), ItemSheet.DETAILS.spell);
+      return {html: html.replace(/\s+/g, " "), stored: {system: item.system.toObject()}};
+    }
+
+    for ( const name of ["Rapier", "Leather", "Lantern, hooded", "Arrows", "Spellbook", "Command"] ) {
       test(`${name}: renders, editable and read-only, and every field saves to a real place`, async () => {
         await assert.doesNotReject(renderItem(name, {editable: false}));
         const {html, stored} = await renderItem(name, {editable: true});
@@ -421,6 +602,37 @@ describe("character sheet templates", {skip}, () => {
       assert.ok(html.includes("2 gp, 1 lb."));
       const arrows = await renderItem("Arrows", {editable: true});
       assert.ok(arrows.html.includes("5 cp, 0.05 lb."));
+    });
+
+    test("a spellbook says it is one", async () => {
+      const {html} = await renderItem("Spellbook", {editable: true});
+      assert.ok(html.includes('name="system.spellbook" checked>'));
+      const lantern = await renderItem("Lantern, hooded", {editable: true});
+      assert.ok(lantern.html.includes('name="system.spellbook">'));
+    });
+
+    test("a character's own spell: times prepared, the class that casts it, the books it is written in", async () => {
+      const {html, stored} = await renderOwnedSpell("Magic Missile");
+      assert.ok(html.includes('name="system.prepared" value="2"'));
+      assert.ok(html.includes('<select name="system.castingClass"><option value="" selected>Whichever class can</option>' +
+        '<option value="wizard">Wizard</option> </select>'));
+      assert.ok(html.includes('name="system.spellbooks.izinSpellbook000" checked> Spellbook</label>'));
+      const names = [...new Set([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]))];
+      const unknown = names.filter(n => !/^system\.(lists|spellbooks)\./.test(n) && (foundry.utils.getProperty(stored, n) === undefined));
+      assert.deepEqual(unknown, []);
+      const alarm = await renderOwnedSpell("Alarm");
+      assert.ok(alarm.html.includes('name="system.spellbooks.izinSpellbook000"> Spellbook</label>'), "not written in it");
+    });
+
+    test("a compendium spell is on no character, so has none of that", async () => {
+      const {html} = await renderItem("Command", {editable: true});
+      assert.ok(!html.includes("system.prepared") && !html.includes("system.spellbooks"));
+    });
+
+    test("ticked lists and books are saved as lists of the ticked ones", () => {
+      const data = itemFormChanges({system: {lists: {Arcane: true, Divine: false}, spellbooks: {book1: false, book2: true}}});
+      assert.deepEqual(data.system.lists, ["Arcane"]);
+      assert.deepEqual(data.system.spellbooks, ["book2"]);
     });
 
     test("spell tiers and lists", async () => {

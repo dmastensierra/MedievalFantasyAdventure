@@ -15,7 +15,7 @@ Each spell to be prepared requires ½ hour per spell tier and must be done immed
 For clerics this is time in prayer; for druids, time meditating in nature; and for wizards, time studying their spell book.
 The spell caster must remain relatively motionless in a comfortable position and be uninterrupted while preparing their spells.
 
-***Note:** The time for spell preparation is long enough that spell casters will only be able to recover a few spells at a time when travelling or adventuring.
+***Note:** The time for spell preparation is long enough that spell casters will only be able to recover a few spells at a time when traveling or adventuring.
 **This is an intentional part of the game.**
 Time and resource management are critical to keeping wizards from dominating play at higher levels.*
 
@@ -40,8 +40,9 @@ Certain spells have a special tag: ritual.
 Such a spell can be cast following the normal rules for spellcasting, or the spell can be cast as a ritual.
 The ritual version of a spell takes 10 minutes longer to cast than normal.
 A spell cast as a ritual gets advantage.
-Clerics and druids must have the spell prepared to cast it.
+Clerics and druids may either have the spell prepared, or if they have the spell in their prayerbook they may cast it from the prayerbook without preparation.
 Wizards may either prepare the spell or cast it from their spellbook.
+A ritual casting automatically fails if the caster becomes engaged in melee combat or takes damage during the casting.
 
 ## Casting a Spell at a Higher Tier
 

@@ -57,8 +57,11 @@ export function prepareAttackConfigContext(actor, attackId, rules, i18n) {
   const globals = actor.system.modifiers
     .filter(m => m.active && !m.invalid && m.value.trim() && (m.target !== "ac"))
     .map(m => `${m.name.trim() || m.type.trim() || localize(`MFA.Modifier.${m.target}`)} ${m.value.trim()}`);
+  const spells = [...(actor.items ?? [])].filter(i => i.type === "spell").sort((a, b) => a.name.localeCompare(b.name));
+
   return {
     attack,
+    spell: dropdown("spellId", attack.spellId, spells.map(s => ({value: s.id, label: s.name})), {blank: none}),
     toHitAbility: dropdown("toHit.ability", attack.toHit.ability, abilityChoices, {blank: none}),
     proficiency: dropdown("toHit.proficiency", attack.toHit.proficiency,
       ATTACK_PROFICIENCY.map(p => ({value: p, label: localize(`MFA.Attack.Proficiency.${p}`)})), {blank: null}),

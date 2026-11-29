@@ -36,4 +36,23 @@
     <label class="mfa-check"><input type="checkbox" name="system.ritual"{{#if system.ritual}} checked{{/if}}>
       {{localize "MFA.Item.Ritual"}}</label>
   </div>
+
+  {{#if owned}}
+  <fieldset>
+    <legend>{{localize "MFA.Spell.OnCharacter"}}</legend>
+    <div class="mfa-item-row">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Spell.Prepared"}}</span>
+        <input type="number" name="system.prepared" value="{{system.prepared}}" min="0" step="1" inputmode="numeric"></label>
+      <label class="mfa-field mfa-grow"><span class="mfa-label">{{localize "MFA.Spell.CastAs"}}</span>
+        <select name="{{castingClass.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" castingClass}}</select></label>
+    </div>
+    {{#if books.length}}
+    <div class="mfa-field"><span class="mfa-label">{{localize "MFA.Spell.WrittenIn"}}</span>
+      <div class="mfa-checks">
+        {{#each books}}<label class="mfa-check"><input type="checkbox" name="{{name}}"{{#if checked}} checked{{/if}}> {{label}}</label>{{/each}}
+      </div>
+    </div>
+    {{/if}}
+  </fieldset>
+  {{/if}}
 </section>

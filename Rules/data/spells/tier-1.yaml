@@ -692,6 +692,23 @@ spells:
     text: |
       All nonmagical food and drink within a 5-foot-radius sphere centered on a point of your choice within range is purified and rendered free of poison and disease.
 
+  - name: Read Magic
+    tier: 1
+    school: divination
+    lists: [Arcane]
+    ritual: true
+    casting-time: 1 minute
+    range: 10 feet
+    components:
+      letters: [V, S, M]
+      material: a small crystal or mineral prism
+    duration: 10 minutes
+    text: |
+      You gain the ability to read and understand any magical writing within range, including spells, runes, and other arcane symbols.
+      Once you cast this spell, you can read and understand any magical writing within range for the duration.
+      This includes deciphering ancient texts, understanding complex magical formulas, and interpreting arcane symbols.
+      Once magical text is read, you can continue to understand it forever.
+
   - name: Sanctuary
     tier: 1
     school: abjuration

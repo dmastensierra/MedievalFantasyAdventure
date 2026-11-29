@@ -65,6 +65,8 @@ export class GearData extends foundry.abstract.TypeDataModel {
       group: text(),
       bundle: integer(1, {min: 1}),  // how many are sold together
       uses: new SchemaField({value: integer(0, {min: 0}), max: integer(0, {min: 0})}),
+      // A spellbook or prayer book: spells can be written in it (Requirements: Inventory Block 12).
+      spellbook: new BooleanField(),
       light: new SchemaField({
         source: new BooleanField(),
         bright: integer(0, {min: 0}),
@@ -98,7 +100,14 @@ export class SpellData extends foundry.abstract.TypeDataModel {
       duration: text(),
       concentration: new BooleanField(),
       ritual: new BooleanField(),
-      higherTiers: html()
+      higherTiers: html(),
+
+      // On a character: how many times the spell is prepared (a caster may prepare
+      // the same spell more than once), which of their classes casts it ("" works it
+      // out from the spell lists), and the ids of the spellbooks it is written in.
+      prepared: integer(0, {min: 0}),
+      castingClass: text(),
+      spellbooks: new ArrayField(new StringField({required: true, blank: false}))
     };
   }
 }

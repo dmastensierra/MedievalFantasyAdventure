@@ -106,6 +106,7 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
         id: new StringField({required: true, blank: false, initial: () => foundry.utils.randomID()}),
         name: text(),
         range: text(),
+        spellId: text(),  // a spell item the attack casts: it must be prepared, and the casting check comes first
         toHit: new SchemaField({
           enabled: new BooleanField({initial: true}),
           ability: text("str"),
@@ -146,7 +147,8 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
-    const derived = deriveCharacter(this, MFA);
+    const spells = this.parent?.items?.filter(i => i.type === "spell") ?? [];
+    const derived = deriveCharacter(this, MFA, {spells});
     this.level = derived.level;
     this.proficiency = derived.proficiency;
     for ( const key of ABILITY_KEYS ) Object.assign(this.abilities[key], derived.abilities[key]);

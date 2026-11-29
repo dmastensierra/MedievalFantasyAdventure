@@ -11,6 +11,9 @@
       <input type="number" name="system.uses.max" value="{{system.uses.max}}" min="0" step="1" inputmode="numeric"></label>
   </div>
 
+  <label class="mfa-check"><input type="checkbox" name="system.spellbook"{{#if system.spellbook}} checked{{/if}}>
+    {{localize "MFA.Item.Spellbook"}}</label>
+
   <fieldset>
     <legend><label><input type="checkbox" name="system.light.source"{{#if system.light.source}} checked{{/if}}>
       {{localize "MFA.Item.LightSource"}}</label></legend>

@@ -122,7 +122,9 @@ export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
     system: {
       description: s.description, tier: s.tier, school: s.school, lists: s.lists,
       castingTime: s.castingTime, segments: s.segments, range: s.range, components: s.components,
-      duration: s.duration, concentration: s.concentration, ritual: s.ritual, higherTiers: s.higherTiers
+      duration: s.duration, concentration: s.concentration, ritual: s.ritual, higherTiers: s.higherTiers,
+      // Set once the spell is on a character.
+      prepared: 0, castingClass: "", spellbooks: []
     }
   }));
 
@@ -157,13 +159,13 @@ export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
   const gearFolders = foldersBy("gear", gear, "category");
   const gearDocs = gear.map(g => {
     const bundle = g.bundle ?? 1;
-    const img = g.light ? ICONS.light : (g.container ? ICONS.container : ICONS.gear);
+    const img = g.spellbook ? ICONS.spell : (g.light ? ICONS.light : (g.container ? ICONS.container : ICONS.gear));
     return item("gear", g.key, {
       name: g.name, type: "gear", img, folder: gearFolders[g.category]._id,
       system: {
         description: descriptionsFor(g, gearDescriptions).map(d => d.html).join("\n"),
         quantity: bundle, cost: g.costCp / bundle, weight: g.weightLb / bundle, category: g.category,
-        group: g.group ?? "", bundle,
+        group: g.group ?? "", bundle, spellbook: Boolean(g.spellbook),
         uses: {value: g.uses ?? 0, max: g.uses ?? 0},
         light: {
           source: Boolean(g.light), bright: g.light?.bright ?? 0, dim: g.light?.dim ?? 0,

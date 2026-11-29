@@ -21,7 +21,10 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   /** The details part's template is chosen by item type; see _configureRenderParts. */
   static PARTS = {
     header: {template: `${TEMPLATES}/header.hbs`},
-    details: {template: `${TEMPLATES}/gear.hbs`, templates: [`${TEMPLATES}/carried.hbs`]},
+    details: {
+      template: `${TEMPLATES}/gear.hbs`,
+      templates: [`${TEMPLATES}/carried.hbs`, "systems/mfa/templates/actor/character/core/options.hbs"]
+    },
     description: {template: `${TEMPLATES}/description.hbs`, scrollable: [""]}
   };
 

@@ -10,6 +10,7 @@ import {ABILITY_KEYS, abilityModifier} from "./abilities.mjs";
 import {deriveAttack, saveDcSources, sumModifiers} from "./attacks.mjs";
 import {bonusesAtLevel} from "./proficiency.mjs";
 import {cantripCount, maxSpellTier, preparedSpellCount} from "./spellcasting.mjs";
+import {spellCaster} from "./spells.mjs";
 
 /** Penalty to skill checks and saving throws per level of exhaustion (13-conditions.md). */
 export const EXHAUSTION_CHECK_PENALTY = 2;
@@ -97,6 +98,9 @@ export function skillBonus(row, skill, active, totalLevel, table) {
  * Calculate a character's derived values.
  * @param {object} system  the character's system data, as stored
  * @param {object} rules   CONFIG.MFA
+ * @param {object} [options]
+ * @param {{id: string, system: object}[]} [options.spells]  the character's spell items, for
+ *   attacks that cast a spell: those use the casting class's level for proficiency
  * @returns {{
  *   level: number, proficiency: number,
  *   abilities: Record<string, {mod: number|null, check: number, save: number}>,
@@ -106,7 +110,7 @@ export function skillBonus(row, skill, active, totalLevel, table) {
  *   spellcasting: object[]
  * }}  Skill rows line up with system.skills, one for one.
  */
-export function deriveCharacter(system, rules) {
+export function deriveCharacter(system, rules, {spells=[]}={}) {
   const active = activeClasses(system.classes, rules);
   const level = active.reduce((sum, c) => sum + c.level, 0);
   const {proficiency} = bonusesAtLevel(level, rules.proficiency);
@@ -165,9 +169,15 @@ export function deriveCharacter(system, rules) {
   const modifiers = sumModifiers(system.modifiers);
   const saveDcs = saveDcSources(spellcasting, abilities, proficiency, rules.spellSaveDc.base);
   const highestClassLevel = Math.max(0, ...active.map(c => c.level));
-  const attacks = (system.attacks ?? []).map(attack => deriveAttack(attack, {
-    abilities, totalLevel: level, highestClassLevel, table: rules.proficiency, modifiers, saveDcs
-  }));
+  const attacks = (system.attacks ?? []).map(attack => {
+    // An attack that casts a spell takes proficiency from the casting class's level.
+    const spell = attack.spellId ? spells.find(s => s.id === attack.spellId) : null;
+    const caster = spell ? spellCaster(spell.system, spellcasting) : null;
+    const levels = caster
+      ? {totalLevel: caster.entry.level, highestClassLevel: caster.entry.level}
+      : {totalLevel: level, highestClassLevel};
+    return deriveAttack(attack, {abilities, ...levels, table: rules.proficiency, modifiers, saveDcs});
+  });
 
   return {
     level,

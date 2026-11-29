@@ -1,0 +1,48 @@
+<div class="mfa-prep">
+  <p class="mfa-prep-hint">{{localize "MFA.Prepare.Hint"}}</p>
+
+  <div class="mfa-prep-classes">
+    {{#each classes}}
+    <div class="mfa-prep-class">
+      <strong class="mfa-prep-class-name">{{name}} {{level}}</strong>
+      <span class="mfa-prep-limit{{#if overSpells}} mfa-over{{/if}}">
+        <span class="mfa-label">{{localize "MFA.Spell.SpellsPrepared"}}</span> <output>{{spells}}</output></span>
+      <span class="mfa-prep-limit{{#if overCantrips}} mfa-over{{/if}}">
+        <span class="mfa-label">{{localize "MFA.Spell.CantripsPrepared"}}</span> <output>{{cantrips}}</output></span>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="mfa-prep-tiers">
+    {{#each tiers}}
+    <section class="mfa-prep-tier">
+      <h3 class="mfa-prep-tier-name">{{label}}</h3>
+      <ol class="mfa-prep-list">
+        {{#each spells}}
+        <li class="mfa-prep-spell{{#if added}} mfa-prep-added{{/if}}{{#if removed}} mfa-prep-removed{{/if}}" data-spell-id="{{id}}">
+          <span class="mfa-prep-name">{{name}}{{#if className}} <span class="mfa-prep-caster">{{className}}</span>{{/if}}</span>
+          <button type="button" class="mfa-icon" data-action="removePreparation" aria-label="{{removeLabel}}"
+                  data-tooltip="{{removeLabel}}"{{#unless canRemove}} disabled{{/unless}}><i class="fa-solid fa-minus" inert></i></button>
+          <output class="mfa-prep-count" aria-label="{{countLabel}}">{{count}}</output>
+          <button type="button" class="mfa-icon" data-action="addPreparation" aria-label="{{addLabel}}"
+                  data-tooltip="{{addLabel}}"{{#unless canAdd}} disabled{{/unless}}><i class="fa-solid fa-plus" inert></i></button>
+          <span class="mfa-prep-change">{{#if cannot}}<em>{{cannot}}</em>{{else}}{{change}}{{/if}}</span>
+        </li>
+        {{/each}}
+      </ol>
+    </section>
+    {{/each}}
+    {{#if empty}}<p class="mfa-later">{{localize "MFA.Prepare.None"}}</p>{{/if}}
+  </div>
+
+  <p class="mfa-prep-time">
+    <span class="mfa-label">{{localize "MFA.Spell.PreparationTime"}}</span> <strong>{{time}}</strong>
+  </p>
+  {{#if over}}<p class="mfa-prep-over">{{localize "MFA.Prepare.Over"}}</p>{{/if}}
+
+  <footer class="form-footer">
+    <button type="button" data-action="close"><i class="fa-solid fa-xmark" inert></i> <span>{{localize "MFA.Prepare.Cancel"}}</span></button>
+    <button type="submit"{{#if over}} disabled{{/if}}><i class="fa-solid fa-book-open-reader" inert></i>
+      <span>{{localize "MFA.Prepare.Confirm"}}</span></button>
+  </footer>
+</div>

@@ -1,0 +1,794 @@
+{
+  "name": "Izin",
+  "type": "character",
+  "system": {
+    "race": "high-elf",
+    "alignment": "neutral-good",
+    "xp": 7200,
+    "classes": [
+      {
+        "key": "wizard",
+        "level": 5
+      },
+      {
+        "key": "",
+        "level": 0
+      },
+      {
+        "key": "",
+        "level": 0
+      }
+    ],
+    "rollOptions": {
+      "audience": "public",
+      "advantage": "normal"
+    },
+    "abilities": {
+      "str": {
+        "value": 8,
+        "saveProficient": false
+      },
+      "dex": {
+        "value": 14,
+        "saveProficient": false
+      },
+      "con": {
+        "value": 13,
+        "saveProficient": false
+      },
+      "int": {
+        "value": 16,
+        "saveProficient": true
+      },
+      "wis": {
+        "value": 12,
+        "saveProficient": true
+      },
+      "cha": {
+        "value": 10,
+        "saveProficient": false
+      }
+    },
+    "skills": {
+      "core": [
+        {
+          "key": "arcana",
+          "classSkill": true,
+          "expertise": false
+        },
+        {
+          "key": "calligraphy",
+          "classSkill": true,
+          "expertise": false
+        },
+        {
+          "key": "history",
+          "classSkill": true,
+          "expertise": false
+        },
+        {
+          "key": "investigation",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        }
+      ],
+      "ancillary": [
+        {
+          "key": "painting",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        }
+      ]
+    },
+    "hp": {
+      "value": 17,
+      "max": 17
+    },
+    "ac": {
+      "value": 12
+    },
+    "initiative": {
+      "bonus": 0
+    },
+    "speed": {
+      "bonus": 0
+    },
+    "exhaustion": 0,
+    "attacks": [
+      {
+        "id": "izinMissiles0001",
+        "name": "Magic Missile",
+        "range": "120 ft.",
+        "spellId": "izinMagicMissile",
+        "toHit": {
+          "enabled": false,
+          "ability": "",
+          "proficiency": "proficient",
+          "bonus": 0,
+          "critical": 20
+        },
+        "damage": {
+          "enabled": true,
+          "formula": "3d4+3",
+          "ability": "",
+          "bonus": 0,
+          "type": "force"
+        },
+        "damage2": {
+          "enabled": false,
+          "formula": "",
+          "ability": "",
+          "bonus": 0,
+          "type": ""
+        },
+        "save": {
+          "enabled": false,
+          "ability": "dex",
+          "dcSource": "fixed",
+          "dc": 10,
+          "effect": ""
+        },
+        "description": "Three darts, each striking a creature Izin can see"
+      },
+      {
+        "id": "izinBurning00001",
+        "name": "Burning Hands",
+        "range": "15 ft. cone",
+        "spellId": "izinBurningHands",
+        "toHit": {
+          "enabled": false,
+          "ability": "",
+          "proficiency": "proficient",
+          "bonus": 0,
+          "critical": 20
+        },
+        "damage": {
+          "enabled": true,
+          "formula": "3d6",
+          "ability": "",
+          "bonus": 0,
+          "type": "fire"
+        },
+        "damage2": {
+          "enabled": false,
+          "formula": "",
+          "ability": "",
+          "bonus": 0,
+          "type": ""
+        },
+        "save": {
+          "enabled": true,
+          "ability": "dex",
+          "dcSource": "spell:wizard:Arcane",
+          "dc": 10,
+          "effect": "half damage"
+        },
+        "description": ""
+      },
+      {
+        "id": "izinDaggerAtk001",
+        "name": "Dagger",
+        "range": "Melee or 20/60 ft.",
+        "spellId": "",
+        "toHit": {
+          "enabled": true,
+          "ability": "dex",
+          "proficiency": "none",
+          "bonus": 0,
+          "critical": 20
+        },
+        "damage": {
+          "enabled": true,
+          "formula": "1d4",
+          "ability": "dex",
+          "bonus": 0,
+          "type": "piercing"
+        },
+        "damage2": {
+          "enabled": false,
+          "formula": "",
+          "ability": "",
+          "bonus": 0,
+          "type": ""
+        },
+        "save": {
+          "enabled": false,
+          "ability": "dex",
+          "dcSource": "fixed",
+          "dc": 10,
+          "effect": ""
+        },
+        "description": ""
+      }
+    ],
+    "modifiers": [
+      {
+        "active": false,
+        "target": "attack",
+        "value": "",
+        "name": "",
+        "type": ""
+      },
+      {
+        "active": false,
+        "target": "attack",
+        "value": "",
+        "name": "",
+        "type": ""
+      },
+      {
+        "active": false,
+        "target": "attack",
+        "value": "",
+        "name": "",
+        "type": ""
+      }
+    ],
+    "coins": {
+      "cp": 12,
+      "sp": 40,
+      "gp": 85
+    }
+  },
+  "items": [
+    {
+      "_id": "izinSpellbook000",
+      "name": "Spellbook",
+      "type": "gear",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells.</p>",
+        "quantity": 1,
+        "cost": 5000,
+        "weight": 3,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": true,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": ""
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        }
+      }
+    },
+    {
+      "_id": "izinDagger000000",
+      "name": "Dagger",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 200,
+        "weight": 1,
+        "category": "Simple Weapons",
+        "damage": {
+          "formula": "1d4",
+          "type": "piercing"
+        },
+        "properties": [
+          "Finesse",
+          "light",
+          "thrown (range 20/60)"
+        ],
+        "range": "20/60 ft."
+      }
+    },
+    {
+      "_id": "izinLight0000000",
+      "name": "Light",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>You touch one object that is no larger than 10 feet in any dimension. Until the spell ends, the object sheds bright light in a 20-foot radius and dim light for an additional 20 feet. The light can be colored as you like. Completely covering the object with something opaque blocks the light. The spell ends if you cast it again or dismiss it as an action.</p>\n<p>If you target an object held or worn by a hostile creature, that creature must succeed on a Dexterity saving throw to avoid the spell.</p>",
+        "tier": 0,
+        "school": "evocation",
+        "lists": [
+          "Divine",
+          "Arcane"
+        ],
+        "castingTime": "2",
+        "segments": 2,
+        "range": "Touch",
+        "components": {
+          "verbal": true,
+          "somatic": false,
+          "material": true,
+          "materials": "a firefly or phosphorescent moss"
+        },
+        "duration": "1 hour",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinMageHand0000",
+      "name": "Mage Hand",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration or until you dismiss it as an action. The hand vanishes if it is ever more than 30 feet away from you or if you cast this spell again.</p>\n<p>You can use your action to control the hand. You can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial. You can move the hand up to 30 feet each time you use it.</p>\n<p>The hand can't attack, activate magic items, or carry more than 10 pounds.</p>",
+        "tier": 0,
+        "school": "conjuration",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "2",
+        "segments": 2,
+        "range": "30 feet",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "1 minute",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinMinorIllusio",
+      "name": "Minor Illusion",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>You create a sound or an image of an object within range that lasts for the duration. The illusion also ends if you dismiss it as an action or cast this spell again.</p>\n<p>If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else's voice, a lion's roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.</p>\n<p>If you create an image of an object---such as a chair, muddy footprints, or a small chest---it must be no larger than a 5-foot cube. The image can't create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, because things can pass through it.</p>\n<p>If a creature uses its action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.</p>",
+        "tier": 0,
+        "school": "illusion",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "2",
+        "segments": 2,
+        "range": "30 feet",
+        "components": {
+          "verbal": false,
+          "somatic": true,
+          "material": true,
+          "materials": "a bit of fleece"
+        },
+        "duration": "1 minute",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinPrestidigita",
+      "name": "Prestidigitation",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>This spell is a minor magical trick that novice spellcasters use for practice. You create one of the following magical effects within range:</p>\n<ul><li>You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor.</li><li>You instantaneously light or snuff out a candle, a torch, or a small campfire.</li><li>You instantaneously clean or soil an object no larger than 1 cubic foot.</li><li>You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour.</li><li>You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour.</li><li>You create a nonmagical trinket or an illusory image that can fit in your hand and that lasts until the end of your next turn. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action.</li></ul>",
+        "tier": 0,
+        "school": "transmutation",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "2",
+        "segments": 2,
+        "range": "10 feet",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "Up to 1 hour",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinMagicMissile",
+      "name": "Magic Missile",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>You create three glowing darts of magical force. Each dart hits a creature of your choice that you can see within range. A dart deals 1d4 + 1 force damage to its target. The darts all strike simultaneously, and you can direct them to hit one creature or several.</p>",
+        "tier": 1,
+        "school": "evocation",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "3",
+        "segments": 3,
+        "range": "120 feet",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "Instantaneous",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "<p>When you cast this spell at 2nd tier or higher, the spell creates one more dart for each tier above 1st.</p>",
+        "prepared": 2,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinBurningHands",
+      "name": "Burning Hands",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>As you hold your hands with thumbs touching and fingers spread, a thin sheet of flames shoots forth from your outstretched fingertips. Each creature in a 15-foot cone must make a Dexterity saving throw. A creature takes 3d6 fire damage on a failed save, or half as much damage on a successful one.</p>\n<p>The fire ignites any flammable objects in the area that aren't being worn or carried.</p>",
+        "tier": 1,
+        "school": "evocation",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "3",
+        "segments": 3,
+        "range": "Self (15-foot cone)",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "Instantaneous",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "<p>When you cast this spell at 2nd tier or higher, the damage increases by 1d6 for each tier above 1st.</p>",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinShield000000",
+      "name": "Shield",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>An invisible barrier of magical force appears and protects you. For the duration, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from magic missile.</p>",
+        "tier": 1,
+        "school": "abjuration",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "3",
+        "segments": 3,
+        "range": "Self",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "1 minute",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinSleep0000000",
+      "name": "Sleep",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>This spell sends creatures into a magical slumber. Roll 5d8; the total is how many hit points of creatures this spell can affect. Creatures within 20 feet of a point you choose within range are affected in ascending order of their current hit points (ignoring unconscious creatures).</p>\n<p>Starting with the creature that has the lowest current hit points, each creature affected by this spell falls unconscious until the spell ends, the sleeper takes damage, or someone uses an action to shake or slap the sleeper awake. Subtract each creature's hit points from the total before moving on to the creature with the next lowest hit points. A creature's hit points must be equal to or less than the remaining total for that creature to be affected.</p>\n<p>Undead and creatures immune to being charmed aren't affected by this spell.</p>",
+        "tier": 1,
+        "school": "enchantment",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "3",
+        "segments": 3,
+        "range": "90 feet",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": true,
+          "materials": "a pinch of fine sand, rose petals, or a cricket"
+        },
+        "duration": "1 minute",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "<p>When you cast this spell at 2nd tier or higher, roll an additional 2d8 for each tier above 1st.</p>",
+        "prepared": 0,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinDetectMagic0",
+      "name": "Detect Magic",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>For the duration, you sense the presence of magic within 30 feet of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its school of magic, if any.</p>\n<p>The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.</p>",
+        "tier": 1,
+        "school": "divination",
+        "lists": [
+          "Divine",
+          "Primal",
+          "Arcane"
+        ],
+        "castingTime": "3",
+        "segments": 3,
+        "range": "Self",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "up to 10 minutes",
+        "concentration": true,
+        "ritual": true,
+        "higherTiers": "",
+        "prepared": 0,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinIdentify0000",
+      "name": "Identify",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>You choose one object that you must touch throughout the casting of the spell. If it is a magic item or some other magic-imbued object, you learn its properties and how to use them, whether it requires attunement to use, and how many charges it has, if any. You learn whether any spells are affecting the item and what they are. If the item was created by a spell, you learn which spell created it.</p>\n<p>If you instead touch a creature throughout the casting, you learn what spells, if any, are currently affecting it.</p>",
+        "tier": 1,
+        "school": "divination",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "1 minute",
+        "segments": null,
+        "range": "Touch",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": true,
+          "materials": "a pearl worth at least 100 gp and an owl feather"
+        },
+        "duration": "Instantaneous",
+        "concentration": false,
+        "ritual": true,
+        "higherTiers": "",
+        "prepared": 0,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinAlarm0000000",
+      "name": "Alarm",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>You set an alarm against unwanted intrusion. Choose a door, a window, or an area within range that is no larger than a 20-foot cube. Until the spell ends, an alarm alerts you whenever a Tiny or larger creature touches or enters the warded area. When you cast the spell, you can designate creatures that won't set off the alarm. You also choose whether the alarm is mental or audible.</p>\n<p>A mental alarm alerts you with a ping in your mind if you are within 1 mile of the warded area. This ping awakens you if you are sleeping.</p>\n<p>An audible alarm produces the sound of a hand bell for 10 seconds within 60 feet.</p>",
+        "tier": 1,
+        "school": "abjuration",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "1 minute",
+        "segments": null,
+        "range": "30 feet",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": true,
+          "materials": "a tiny bell and a piece of fine silver wire"
+        },
+        "duration": "8 hours",
+        "concentration": false,
+        "ritual": true,
+        "higherTiers": "",
+        "prepared": 0,
+        "castingClass": "",
+        "spellbooks": []
+      }
+    },
+    {
+      "_id": "izinMistyStep000",
+      "name": "Misty Step",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see.</p>",
+        "tier": 2,
+        "school": "conjuration",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "4",
+        "segments": 4,
+        "range": "Self",
+        "components": {
+          "verbal": true,
+          "somatic": false,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "Instantaneous",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinScorchingRay",
+      "name": "Scorching Ray",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>You create three rays of fire and hurl them at targets within range. You can hurl them at one target or several.</p>\n<p>Make a ranged spell attack for each ray. On a hit, the target takes 2d6 fire damage.</p>",
+        "tier": 2,
+        "school": "evocation",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "4",
+        "segments": 4,
+        "range": "120 feet",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": false,
+          "materials": ""
+        },
+        "duration": "Instantaneous",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "<p>When you cast this spell at 3rd tier or higher, you create one additional ray for each tier above 2nd.</p>",
+        "prepared": 0,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    },
+    {
+      "_id": "izinFireball0000",
+      "name": "Fireball",
+      "type": "spell",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 fire damage on a failed save, or half as much damage on a successful one.</p>\n<p>The fire spreads around corners. It ignites flammable objects in the area that aren't being worn or carried.</p>",
+        "tier": 3,
+        "school": "evocation",
+        "lists": [
+          "Arcane"
+        ],
+        "castingTime": "5",
+        "segments": 5,
+        "range": "150 feet",
+        "components": {
+          "verbal": true,
+          "somatic": true,
+          "material": true,
+          "materials": "a tiny ball of bat guano and sulfur"
+        },
+        "duration": "Instantaneous",
+        "concentration": false,
+        "ritual": false,
+        "higherTiers": "<p>When you cast this spell at 4th tier or higher, the damage increases by 1d6 for each tier above 3rd.</p>",
+        "prepared": 1,
+        "castingClass": "",
+        "spellbooks": [
+          "izinSpellbook000"
+        ]
+      }
+    }
+  ]
+}

@@ -8,6 +8,10 @@
       <span class="mfa-label">{{localize "MFA.Attack.Range"}}</span>
       <input type="text" name="range" value="{{attack.range}}">
     </label>
+    <label class="mfa-field" data-tooltip="{{localize "MFA.Attack.CastsSpellHint"}}">
+      <span class="mfa-label">{{localize "MFA.Attack.CastsSpell"}}</span>
+      <select name="{{spell.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" spell}}</select>
+    </label>
   </div>
 
   <div class="mfa-config-row mfa-config-weapon">

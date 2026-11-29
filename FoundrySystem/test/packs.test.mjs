@@ -53,7 +53,7 @@ describe("converting the rules' text to HTML", () => {
 
 describe("spells", () => {
   test("all of them, by tier", () => {
-    assert.equal(spells.length, 306);
+    assert.equal(spells.length, 307);
     assert.equal(spells.filter(s => s.tier === 0).length, 16);
   });
 

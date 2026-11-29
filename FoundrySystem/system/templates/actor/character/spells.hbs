@@ -1,3 +1,65 @@
-<section class="tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
-  <p class="mfa-placeholder">Spells arrive in Phase 7, once the spell compendium exists (Phase 6).</p>
+<section class="tab mfa-spells {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  {{#each spells.classes}}
+  <section class="mfa-block mfa-casting">
+    <h3 class="mfa-casting-class">{{name}} {{level}}</h3>
+    {{#each lists}}
+    <div class="mfa-casting-list">
+      {{#if showList}}<span class="mfa-label mfa-casting-list-name">{{list}}</span>{{/if}}
+      <div class="mfa-field"><output class="mfa-box">{{ability}}</output><span class="mfa-label">{{localize "MFA.Spell.Ability"}}</span></div>
+      <div class="mfa-field"><output class="mfa-box">{{saveDc}}</output><span class="mfa-label">{{localize "MFA.Spell.SaveDC"}}</span></div>
+      <div class="mfa-field"><output class="mfa-box">{{bonus}}</output><span class="mfa-label">{{localize "MFA.Spell.Bonus"}}</span></div>
+    </div>
+    {{/each}}
+    <div class="mfa-casting-limits">
+      <div class="mfa-field"><output class="mfa-box">{{maxTier}}</output><span class="mfa-label">{{localize "MFA.Spell.HighestTier"}}</span></div>
+      <div class="mfa-field{{#if overPrepared}} mfa-over{{/if}}"><output class="mfa-box">{{prepared}} / {{preparedLimit}}</output>
+        <span class="mfa-label">{{localize "MFA.Spell.SpellsPrepared"}}</span></div>
+      <div class="mfa-field{{#if overCantrips}} mfa-over{{/if}}"><output class="mfa-box">{{cantrips}} / {{cantripLimit}}</output>
+        <span class="mfa-label">{{localize "MFA.Spell.CantripsPrepared"}}</span></div>
+      <button type="button" class="mfa-spell-list-button" data-action="prepareSpells"
+              data-tooltip="{{localize "MFA.Prepare.ButtonHint"}}">
+        <i class="fa-solid fa-book-open-reader" inert></i> {{localize "MFA.Prepare.Button"}}
+      </button>
+      {{#if fromList}}
+      <button type="button" class="mfa-spell-list-button" data-action="openSpellList">
+        <i class="fa-solid fa-book-atlas" inert></i> {{localize "MFA.Spell.OpenList"}}
+      </button>
+      {{/if}}
+    </div>
+  </section>
+  {{else}}
+  <p class="mfa-later">{{localize "MFA.Spell.NoCasting"}}</p>
+  {{/each}}
+
+  {{#if spells.hasSpells}}
+  <div class="mfa-spell-columns">
+    {{#each spells.tiers}}
+    <section class="mfa-spell-tier">
+      <h3 class="mfa-spell-tier-name">{{label}}</h3>
+      <ol class="mfa-spell-list">
+        {{#each spells}}
+        <li class="mfa-spell{{#unless castable}} mfa-unprepared{{/unless}}" data-item-id="{{id}}">
+          <input class="mfa-spell-prepared" type="number" value="{{prepared}}" min="0" step="1" inputmode="numeric"
+                 data-item-id="{{id}}" aria-label="{{preparedLabel}}" data-tooltip="{{preparedLabel}}">
+          <button type="button" class="mfa-roll mfa-spell-name mfa-fit" data-action="castSpell"
+                  data-tooltip="{{castLabel}}" aria-label="{{castLabel}}">{{name}}</button>
+          <span class="mfa-spell-tags">
+            {{#if ritual}}<span class="mfa-tag{{#if fromBook}} mfa-tag-on{{/if}}" data-tooltip="{{localize "MFA.Item.Ritual"}}">R</span>{{/if}}
+            {{#if concentration}}<span class="mfa-tag" data-tooltip="{{localize "MFA.Item.Concentration"}}">C</span>{{/if}}
+          </span>
+          <span class="mfa-spell-components" data-tooltip="{{localize "MFA.Item.Components"}}">{{components}}</span>
+          <button type="button" class="mfa-icon" data-action="spellToChat"
+                  data-tooltip="{{localize "MFA.Spell.ToChat"}}" aria-label="{{localize "MFA.Spell.ToChat"}}">
+            <i class="fa-solid fa-comment" inert></i></button>
+          <button type="button" class="mfa-icon" data-action="showSpell"
+                  data-tooltip="{{localize "MFA.Spell.Show"}}" aria-label="{{localize "MFA.Spell.Show"}}">
+            <i class="fa-solid fa-book-open" inert></i></button>
+        </li>
+        {{/each}}
+      </ol>
+    </section>
+    {{/each}}
+  </div>
+  {{/if}}
+  <p class="mfa-later">{{localize "MFA.Spell.DropHint"}}</p>
 </section>

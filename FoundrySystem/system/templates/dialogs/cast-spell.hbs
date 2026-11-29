@@ -1,0 +1,17 @@
+<div class="form-group">
+  <label for="mfa-cast-tier">{{localize "MFA.Spell.CastAt"}}</label>
+  <select id="mfa-cast-tier" name="tier">
+    {{#each tiers}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+  </select>
+</div>
+{{#if ritual}}
+<label class="checkbox"><input type="checkbox" name="ritual"{{#if ritual.checked}} checked{{/if}}{{#if ritual.required}} disabled{{/if}}>
+  {{#if ritual.required}}{{localize "MFA.Spell.RitualRequired"}}{{else}}{{localize "MFA.Spell.AsRitual"}}{{/if}}</label>
+{{/if}}
+<label class="checkbox"><input type="checkbox" name="damaged"> {{localize "MFA.Spell.Damaged"}}</label>
+{{#if ritual}}
+<label class="checkbox"><input type="checkbox" name="melee"> {{localize "MFA.Spell.Melee"}}</label>
+{{/if}}
+{{#if arcane}}
+<label class="checkbox"><input type="checkbox" name="armored"> {{localize "MFA.Spell.Armored"}}</label>
+{{/if}}

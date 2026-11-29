@@ -23,6 +23,7 @@ globalThis.foundry = {
 };
 const {CharacterSheet, ItemSheet} = await import("../system/module/sheets/_module.mjs");
 const {default: AttackConfig} = await import("../system/module/apps/attack-config.mjs");
+const {default: SpellPreparation} = await import("../system/module/apps/spell-preparation.mjs");
 const {COIN_KEYS} = await import("../system/module/sheets/core-context.mjs");
 const {MFA} = await import("../system/module/config.mjs");
 const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
@@ -37,7 +38,7 @@ async function filesUnder(folder) {
 }
 
 /** The windows the system renders with Handlebars. */
-const WINDOWS = {CharacterSheet, ItemSheet, AttackConfig};
+const WINDOWS = {CharacterSheet, ItemSheet, AttackConfig, SpellPreparation};
 
 /** A window's own templates (its parts, and the item sheet's per-type details) and the partials it loads. */
 function templatesOf(Window) {
@@ -117,18 +118,133 @@ test("clicking a value rolls the check it stands for", async () => {
   await assert.rejects(roll.call({actor}, new Event("click"), {dataset: {check: "attack"}}), /Unknown check/);
 });
 
+/** An actor's items, as Foundry's Collection offers them to the sheet. */
+function itemsOf(items) {
+  const collection = new Map(items.map(i => [i.id, i]));
+  collection.filter = condition => [...collection.values()].filter(condition);
+  collection.find = condition => [...collection.values()].find(condition);
+  return collection;
+}
+
+/** A wizard's prepared Shield, and the wizard, as far as the sheet's spell buttons need them. */
+function wizardWithShield(calls) {
+  const spell = {
+    id: "spell1", name: "Shield",
+    system: {tier: 1, lists: ["Arcane"], castingClass: "", prepared: 1, ritual: false, spellbooks: []},
+    sheet: {render: force => calls.push(`show ${force}`)}
+  };
+  return {
+    id: "actor1", name: "Izin",
+    system: {
+      spellcasting: [{class: "wizard", level: 5, maxTier: 3, lists: [{list: "Arcane", bonus: 5}]}],
+      attacks: [{id: "rapier", spellId: ""}, {id: "shieldAttack", spellId: "spell1"}]
+    },
+    items: itemsOf([spell]),
+    castSpell: (id, options) => calls.push(`cast ${id} ${JSON.stringify(options)}`),
+    rollAttack: (id, options) => calls.push(`roll ${id} ${JSON.stringify(options)}`)
+  };
+}
+
+/** The cast dialog: what it was asked with, and the answer it gives. */
+function castDialog(calls, answer) {
+  globalThis.game = {i18n: {localize: key => key, format: key => key}};
+  foundry.applications.handlebars = {renderTemplate: async (template, context) => {
+    calls.push(`dialog: ${context.tiers.length} tiers`);
+    return "";
+  }};
+  foundry.applications.api.DialogV2.input = async () => answer;
+}
+
 test("clicking an attack rolls it; its gear opens its setup window", async () => {
   const calls = [];
-  const actor = {id: "actor1", rollAttack: id => calls.push(`roll ${id}`)};
-  const line = {closest: () => ({dataset: {attackId: "dougalRapier0001"}}), dataset: {}};
+  const actor = wizardWithShield(calls);
+  const line = {closest: () => ({dataset: {attackId: "rapier"}}), dataset: {}};
   // An open setup window for that attack is brought forward rather than opened twice.
   foundry.applications.instances = new Map([
-    ["mfa-attack-actor1-dougalRapier0001", {render: options => calls.push(`open ${JSON.stringify(options)}`)}]
+    ["mfa-attack-actor1-rapier", {render: options => calls.push(`open ${JSON.stringify(options)}`)}]
   ]);
   const {rollAttack, editAttack} = CharacterSheet.DEFAULT_OPTIONS.actions;
   await rollAttack.call({actor}, new Event("click"), line);
   await editAttack.call({actor}, new Event("click"), line);
-  assert.deepEqual(calls, ["roll dougalRapier0001", 'open {"force":true}']);
+  assert.deepEqual(calls, ['roll rapier {"cast":{}}', 'open {"force":true}']);
+});
+
+test("an attack that casts a spell asks how to cast it first, unless Shift is held", async () => {
+  const calls = [];
+  const actor = wizardWithShield(calls);
+  const line = {closest: () => ({dataset: {attackId: "shieldAttack"}}), dataset: {}};
+  const {rollAttack} = CharacterSheet.DEFAULT_OPTIONS.actions;
+  castDialog(calls, {tier: "2"});
+  await rollAttack.call({actor}, new Event("click"), line);
+  await rollAttack.call({actor}, {shiftKey: true}, line);
+  castDialog(calls, null);
+  await rollAttack.call({actor}, new Event("click"), line);
+  assert.deepEqual(calls, [
+    "dialog: 9 tiers", 'roll shieldAttack {"cast":{"tier":2,"ritual":false,"damaged":false,"melee":false,"armored":false}}',
+    'roll shieldAttack {"cast":{}}',
+    "dialog: 9 tiers"
+  ], "dismissing the dialog rolls nothing");
+});
+
+test("clicking a spell asks how to cast it, then casts it; Shift casts it at once; the book opens it", async () => {
+  const calls = [];
+  const actor = wizardWithShield(calls);
+  const row = {closest: () => ({dataset: {itemId: "spell1"}}), dataset: {}};
+  const {castSpell, showSpell, spellToChat, openSpellList} = CharacterSheet.DEFAULT_OPTIONS.actions;
+  castDialog(calls, {tier: "3", damaged: true});
+  await castSpell.call({actor}, new Event("click"), row);
+  await castSpell.call({actor}, {shiftKey: true}, row);
+  castDialog(calls, null);
+  await castSpell.call({actor}, new Event("click"), row);
+  await showSpell.call({actor}, new Event("click"), row);
+  assert.deepEqual(calls, [
+    "dialog: 9 tiers", 'cast spell1 {"tier":3,"ritual":false,"damaged":true,"melee":false,"armored":false}',
+    "cast spell1 {}",
+    "dialog: 9 tiers",
+    "show true"
+  ]);
+  assert.equal(typeof spellToChat, "function");
+  assert.equal(typeof openSpellList, "function");
+});
+
+test("a spell that cannot be cast is not asked about: casting it says why", async () => {
+  const calls = [];
+  const actor = wizardWithShield(calls);
+  actor.items.get("spell1").system.prepared = 0;
+  const row = {closest: () => ({dataset: {itemId: "spell1"}}), dataset: {}};
+  castDialog(calls, {tier: "1"});
+  await CharacterSheet.DEFAULT_OPTIONS.actions.castSpell.call({actor}, new Event("click"), row);
+  assert.deepEqual(calls, ["cast spell1 {}"]);
+});
+
+test("Prepare spells opens the preparation window; so does a good rest, for a spellcaster", async () => {
+  const calls = [];
+  const actor = wizardWithShield(calls);
+  // An open window for the character is brought forward rather than opened twice.
+  foundry.applications.instances = new Map([
+    ["mfa-prepare-actor1", {render: options => calls.push(`prepare ${JSON.stringify(options)}`)}]
+  ]);
+  globalThis.game = {i18n: {localize: key => key, format: key => key}};
+  foundry.applications.handlebars = {renderTemplate: async () => ""};
+  foundry.applications.api.DialogV2.input = async () => ({arrangement: "own-bed"});
+  const {prepareSpells, goodRest} = CharacterSheet.DEFAULT_OPTIONS.actions;
+
+  await prepareSpells.call({actor}, new Event("click"), {dataset: {}});
+  for ( const restful of [true, false] ) {
+    actor.rollGoodRest = async choice => {
+      calls.push(`rest ${choice.arrangement}`);
+      return {goodRest: restful};
+    };
+    await goodRest.call({actor}, new Event("click"), {dataset: {}});
+  }
+  const thief = {...actor, system: {...actor.system, spellcasting: []}};
+  thief.rollGoodRest = async () => ({goodRest: true});
+  await goodRest.call({actor: thief}, new Event("click"), {dataset: {}});
+  assert.deepEqual(calls, [
+    'prepare {"force":true}',
+    "rest own-bed", 'prepare {"force":true}',
+    "rest own-bed"
+  ], "not after a poor rest, nor for a character who casts nothing");
 });
 
 test("every label in the code is translated", async () => {
@@ -137,10 +253,14 @@ test("every label in the code is translated", async () => {
   keys.push(...["attack", "damage", "ac"].map(t => `MFA.Modifier.${t}`));
   keys.push(...["none", "proficient", "expert"].map(p => `MFA.Attack.Proficiency.${p}`));
   keys.push(...["critical", "critical-if-hit", "miss"].map(o => `MFA.Attack.Outcome.${o}`));
+  keys.push(...["CriticalSuccess", "Success", "Failure"].map(r => `MFA.Spell.${r}`));
+  keys.push(...["book", "intelligence"].map(r => `MFA.Prepare.Cannot.${r}`));
   for ( const file of [
     "mfa.mjs", "module/sheets/core-context.mjs", "module/sheets/character-sheet.mjs", "module/dice/checks.mjs",
     "module/dice/good-rest-prompt.mjs", "module/dice/attacks.mjs", "module/apps/attack-config.mjs",
-    "module/apps/attack-config-context.mjs"
+    "module/apps/attack-config-context.mjs", "module/dice/spells.mjs", "module/sheets/spells-context.mjs",
+    "module/sheets/item-context.mjs", "module/documents/actor.mjs", "module/apps/spell-preparation.mjs",
+    "module/apps/spell-preparation-context.mjs"
   ] ) {
     const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
     keys.push(...[...source.matchAll(/"(MFA\.[\w.]+)"/g)].map(m => m[1]));

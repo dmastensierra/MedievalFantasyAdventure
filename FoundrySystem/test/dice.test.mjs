@@ -14,6 +14,7 @@ import {readFile} from "node:fs/promises";
 import {createRequire} from "node:module";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
+import {makeCharacter} from "./helpers/actors.mjs";
 
 const FOUNDRY_APP = process.env.FOUNDRY_APP ?? "C:/Program Files/Foundry Virtual Tabletop/resources/app";
 const COMMON = path.join(FOUNDRY_APP, "common", "server.mjs");
@@ -57,8 +58,12 @@ let created = [];
 describe("rolling checks", {skip}, () => {
   let checks;
   let attacks;
+  let spells;
+  let config;
   let CharacterData;
+  let models;
   let dougal;
+  let izin;
 
   before(async () => {
     await import(pathToFileURL(COMMON).href);
@@ -83,7 +88,11 @@ describe("rolling checks", {skip}, () => {
 
     checks = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/dice/checks.mjs")).href);
     attacks = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/dice/attacks.mjs")).href);
-    ({CharacterData} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href));
+    spells = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/dice/spells.mjs")).href);
+    config = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/config.mjs")).href);
+    models = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href);
+    ({CharacterData} = models);
+    izin = JSON.parse(await readFile(new URL("./fixtures/izin.json", import.meta.url), "utf8"));
     dougal = JSON.parse(await readFile(new URL("./fixtures/black-dougal.json", import.meta.url), "utf8")).system;
   });
 
@@ -270,7 +279,7 @@ describe("rolling checks", {skip}, () => {
     function card() {
       assert.equal(created.length, 1, "created one chat card");
       const {data, options} = created[0];
-      return {formulas: data.rolls.map(r => r.formula), content: data.content.replace(/\s+/g, " "), data, options};
+      return {formulas: (data.rolls ?? []).map(r => r.formula), content: data.content.replace(/\s+/g, " "), data, options};
     }
 
     test("an attack roll and its damage in one card, posted as the sheet's toggles say", async () => {
@@ -360,6 +369,274 @@ describe("rolling checks", {skip}, () => {
 
     test("an unknown attack is an error", async () => {
       await assert.rejects(attacks.rollAttack(actor(), "nope"), /no attack nope/);
+    });
+  });
+
+  describe("casting spells", () => {
+    /** Izin, a 5th level wizard: Intelligence +2 and proficiency +3, highest tier 3. */
+    const wizard = (changes={}) => makeCharacter(models, izin, changes);
+    const spellOf = (character, name) => character.items.find(i => i.name === name);
+
+    /** The one spell card posted: its roll's formula, its content, and its flavor. */
+    function spellCard() {
+      assert.equal(created.length, 1, "posted one spell card");
+      const {data, options} = created[0];
+      return {formulas: (data.rolls ?? []).map(r => r.formula), content: data.content.replace(/\s+/g, " "), flavor: data.flavor, options};
+    }
+
+    test("Magic Missile: DC 15 at +5; success keeps the preparation", async () => {
+      dice = [10];
+      const izinNow = wizard();
+      const missile = spellOf(izinNow, "Magic Missile");
+      const {outcome, lost} = await spells.castSpell(izinNow, missile);
+      assert.deepEqual({success: outcome.success, lost}, {success: true, lost: false});
+      const {formulas, content, flavor, options} = spellCard();
+      assert.deepEqual(formulas, ["1d20 + 5"]);
+      assert.equal(flavor, "Magic Missile");
+      assert.equal(options.messageMode, "public");
+      assert.match(content, /Casting check · DC 15: 1d20 \+ 5 = 15/);
+      assert.match(content, /<strong>Success<\/strong>/);
+      assert.match(content, /<dt>Casting time<\/dt><dd>3 segments<\/dd>/);
+      assert.match(content, /<dt>Range<\/dt><dd>120 feet<\/dd>/);
+      assert.ok(!content.includes("<details class=\"mfa-chat-details\" open>"), "the description is folded away");
+      assert.deepEqual(missile.updates, []);
+    });
+
+    test("failing by more than 4 loses one preparation", async () => {
+      dice = [5];
+      const izinNow = wizard();
+      const missile = spellOf(izinNow, "Magic Missile");
+      const {outcome, lost} = await spells.castSpell(izinNow, missile);
+      assert.deepEqual({success: outcome.success, lost}, {success: false, lost: true});
+      assert.deepEqual(missile.updates, [{"system.prepared": 1}]);
+      assert.match(spellCard().content, /<strong>Failure: the spell does not work<\/strong> · failed by more than 4: one preparation lost, 1 left/);
+    });
+
+    test("failing by 4 or less keeps it", async () => {
+      dice = [6];
+      const izinNow = wizard();
+      const {lost} = await spells.castSpell(izinNow, spellOf(izinNow, "Magic Missile"));
+      assert.equal(lost, false);
+      assert.deepEqual(spellOf(izinNow, "Magic Missile").updates, []);
+    });
+
+    test("a natural 1 is a mishap", async () => {
+      dice = [1];
+      const izinNow = wizard();
+      await spells.castSpell(izinNow, spellOf(izinNow, "Shield"));
+      assert.match(spellCard().content, /a mishap/);
+    });
+
+    test("a natural 20 is a critical success, but not for arcane magic in armor, which is also -3", async () => {
+      dice = [20];
+      const izinNow = wizard();
+      const critical = await spells.castSpell(izinNow, spellOf(izinNow, "Shield"));
+      assert.equal(critical.outcome.critical, true);
+      assert.match(spellCard().content, /Critical success/);
+      created = [];
+      dice = [20];
+      const armored = await spells.castSpell(izinNow, spellOf(izinNow, "Shield"), {armored: true});
+      assert.deepEqual(spellCard().formulas, ["1d20 + 2"]);
+      assert.deepEqual({success: armored.outcome.success, critical: armored.outcome.critical}, {success: true, critical: false});
+      assert.match(spellCard().content, /arcane magic in armor: -3, no critical success/);
+    });
+
+    test("cast above his highest tier: the higher DC, -2 a tier, and what the spell does at that tier", async () => {
+      dice = [18];
+      const izinNow = wizard();
+      await spells.castSpell(izinNow, spellOf(izinNow, "Fireball"), {tier: 5});
+      const {formulas, content} = spellCard();
+      assert.deepEqual(formulas, ["1d20 + 1"]);
+      assert.match(content, /<strong>Tier 3 · cast at tier 5 · Evocation<\/strong>/);
+      assert.match(content, /DC 19/);
+      assert.match(content, /above the highest tier: -4/);
+      assert.match(content, /At higher tiers/);
+    });
+
+    test("a tier below the spell's own is cast at its own", async () => {
+      const izinNow = wizard();
+      await spells.castSpell(izinNow, spellOf(izinNow, "Misty Step"), {tier: 1});
+      assert.match(spellCard().content, /DC 16/);
+    });
+
+    test("a ritual in his book, not prepared: cast as a ritual, with advantage, and no preparation to lose", async () => {
+      dice = [3];
+      const izinNow = wizard();
+      const detect = spellOf(izinNow, "Detect Magic");
+      const {outcome, lost} = await spells.castSpell(izinNow, detect);
+      assert.deepEqual({failedBadly: outcome.lost, lost}, {failedBadly: true, lost: false});
+      assert.deepEqual(detect.updates, []);
+      const {formulas, content} = spellCard();
+      assert.deepEqual(formulas, ["2d20kh + 5"]);
+      assert.match(content, /Casting check · DC 15 · Advantage/);
+      assert.match(content, /as a ritual, 10 minutes longer/);
+    });
+
+    test("taking damage while casting is disadvantage; melee does nothing to a spell cast the usual way", async () => {
+      const izinNow = wizard();
+      await spells.castSpell(izinNow, spellOf(izinNow, "Shield"), {damaged: true});
+      assert.deepEqual(spellCard().formulas, ["2d20kl + 5"]);
+      created = [];
+      await spells.castSpell(izinNow, spellOf(izinNow, "Shield"), {melee: true});
+      assert.deepEqual(spellCard().formulas, ["1d20 + 5"]);
+    });
+
+    test("a ritual fails, unrolled, if the caster takes damage or is engaged in melee during it", async () => {
+      const izinNow = wizard();
+      const identify = spellOf(izinNow, "Identify");
+      identify.system.updateSource({prepared: 1});
+      for ( const [options, why] of [
+        [{damaged: true}, "the caster took damage during it"],
+        [{melee: true}, "the caster was engaged in melee during it"],
+        [{damaged: true, melee: true}, "the caster was engaged in melee during it"]
+      ] ) {
+        created = [];
+        const {check, outcome, lost} = await spells.castSpell(izinNow, identify, {ritual: true, ...options});
+        assert.deepEqual({check, success: outcome.success, interrupted: outcome.interrupted, lost},
+          {check: null, success: false, interrupted: true, lost: false});
+        const {formulas, content} = spellCard();
+        assert.deepEqual(formulas, [], "nothing is rolled");
+        assert.match(content, new RegExp(`<strong>Failure: the ritual fails</strong> · ${why}`));
+      }
+      assert.deepEqual(identify.updates, [], "no preparation is lost");
+    });
+
+    test("a prepared ritual is cast the usual way unless asked", async () => {
+      const izinNow = wizard();
+      const identify = spellOf(izinNow, "Identify");
+      identify.system.updateSource({prepared: 1});
+      await spells.castSpell(izinNow, identify);
+      assert.deepEqual(spellCard().formulas, ["1d20 + 5"]);
+      created = [];
+      await spells.castSpell(izinNow, identify, {ritual: true});
+      assert.deepEqual(spellCard().formulas, ["2d20kh + 5"]);
+    });
+
+    test("a spell that is not prepared, nor a ritual in one of his books, is not cast", async () => {
+      const izinNow = wizard();
+      for ( const name of ["Sleep", "Alarm"] ) {
+        assert.equal(await spells.castSpell(izinNow, spellOf(izinNow, name)), null);
+        assert.equal(spells.cannotCast(izinNow, spellOf(izinNow, name)),
+          `${name} is not prepared, and is not a ritual in one of the character's books.`);
+      }
+      assert.deepEqual(warnings, [
+        "Sleep is not prepared, and is not a ritual in one of the character's books.",
+        "Alarm is not prepared, and is not a ritual in one of the character's books."
+      ]);
+      assert.deepEqual(created, []);
+    });
+
+    test("nor is a spell none of his classes casts", async () => {
+      const thief = wizard({classes: [{key: "thief", level: 5}, {key: "", level: 0}, {key: "", level: 0}]});
+      assert.equal(await spells.castSpell(thief, spellOf(thief, "Magic Missile")), null);
+      assert.deepEqual(warnings, ["None of Izin's classes casts Magic Missile."]);
+    });
+
+    test("To Judge applies to spells too", async () => {
+      const izinNow = wizard({rollOptions: {audience: "judge", advantage: "normal"}});
+      await spells.castSpell(izinNow, spellOf(izinNow, "Shield"));
+      assert.equal(spellCard().options.messageMode, "gm");
+    });
+
+    test("posting a spell to chat shows its description, unrolled", async () => {
+      const izinNow = wizard();
+      await spells.postSpell(izinNow, spellOf(izinNow, "Burning Hands"));
+      const {formulas, content} = spellCard();
+      assert.deepEqual(formulas, []);
+      assert.match(content, /<details class="mfa-chat-details" open>/);
+      assert.match(content, /<dt>Components<\/dt><dd>V, S<\/dd>/);
+      assert.ok(!content.includes("At higher tiers"), "only when cast higher");
+    });
+
+    test("the only book a new spell can be written in, for a character who prepares from one", () => {
+      const {spellcasting} = wizard().system;
+      const {MFA} = config;
+      assert.equal(spells.spellbookForNewSpell(spellcasting, MFA, ["book1"]), "book1");
+      assert.equal(spells.spellbookForNewSpell(spellcasting, MFA, ["book1", "book2"]), null, "which one is the player's choice");
+      assert.equal(spells.spellbookForNewSpell(spellcasting, MFA, []), null);
+      const cleric = wizard({classes: [{key: "cleric", level: 5}, {key: "", level: 0}, {key: "", level: 0}]});
+      assert.equal(spells.spellbookForNewSpell(cleric.system.spellcasting, MFA, ["book1"]), null, "clerics prepare from the list");
+    });
+
+    describe("preparing spells after a good rest", () => {
+      /** Planned counts by spell name, as ids. */
+      const plannedFor = (character, counts) => Object.fromEntries(Object.entries(counts)
+        .map(([name, count]) => [spellOf(character, name).id, count]));
+
+      test("sets each changed spell's count, and posts what changed and how long it took", async () => {
+        const izinNow = wizard();
+        const plan = await spells.prepareSpells(izinNow, plannedFor(izinNow,
+          {"Magic Missile": 0, "Burning Hands": 0, "Sleep": 2, "Scorching Ray": 1, "Fireball": 1}));
+        assert.equal(plan.minutes, 120);
+        assert.deepEqual(spellOf(izinNow, "Magic Missile").updates, [{"system.prepared": 0}]);
+        assert.deepEqual(spellOf(izinNow, "Sleep").updates, [{"system.prepared": 2}]);
+        assert.deepEqual(spellOf(izinNow, "Fireball").updates, [], "unchanged, so not updated");
+        const {formulas, content, flavor, options} = spellCard();
+        assert.deepEqual(formulas, []);
+        assert.equal(flavor, "Spell preparation");
+        assert.equal(options.messageMode, "public");
+        assert.match(content, /<strong>Spells prepared, taking 2 h<\/strong>/);
+        assert.match(content, /<strong>Prepared:<\/strong> Sleep ×2, Scorching Ray/);
+        assert.match(content, /<strong>Unprepared:<\/strong> Burning Hands, Magic Missile ×2/);
+      });
+
+      test("only adding: no Unprepared line; To Judge applies", async () => {
+        const izinNow = wizard({rollOptions: {audience: "judge", advantage: "normal"}});
+        // Burning Hands' preparation was lost to a bad cast: one is free.
+        spellOf(izinNow, "Burning Hands").system.updateSource({prepared: 0});
+        await spells.prepareSpells(izinNow, plannedFor(izinNow, {"Misty Step": 2}));
+        const {content, options} = spellCard();
+        assert.equal(options.messageMode, "gm");
+        assert.match(content, /Spells prepared, taking 1 h/);
+        assert.ok(!content.includes("Unprepared"));
+      });
+
+      test("more than his limits allow is refused", async () => {
+        const izinNow = wizard();
+        assert.equal(await spells.prepareSpells(izinNow, plannedFor(izinNow, {"Sleep": 1})), null);
+        assert.deepEqual(warnings, ["More spells are planned than the character's classes allow."]);
+        assert.deepEqual(spellOf(izinNow, "Sleep").updates, []);
+        assert.deepEqual(created, []);
+      });
+
+      test("no change posts nothing", async () => {
+        const izinNow = wizard();
+        const plan = await spells.prepareSpells(izinNow, plannedFor(izinNow, {"Magic Missile": 2}));
+        assert.equal(plan.changed, false);
+        assert.deepEqual(created, []);
+      });
+    });
+
+    describe("attacks that cast a spell", () => {
+      test("cast the spell first, then attack", async () => {
+        dice = [12, 7];
+        const message = await attacks.rollAttack(wizard(), "izinMissiles0001");
+        assert.ok(message);
+        assert.equal(created.length, 2, "a spell card, then an attack card");
+        assert.deepEqual(created.map(c => c.data.rolls.map(r => r.formula)), [["1d20 + 5"], ["3d4 + 3"]]);
+        assert.match(created[1].data.content, /force damage: 3d4 \+ 3 = 10/);
+      });
+
+      test("a failed cast is no attack", async () => {
+        dice = [6];
+        assert.equal(await attacks.rollAttack(wizard(), "izinMissiles0001"), null);
+        assert.equal(created.length, 1, "only the spell card");
+      });
+
+      test("how to cast it is passed on: Burning Hands at tier 2", async () => {
+        dice = [12];
+        await attacks.rollAttack(wizard(), "izinBurning00001", {cast: {tier: 2}});
+        assert.match(created[0].data.content, /DC 16/);
+        assert.match(created[1].data.content, /DC 13 Dexterity/);
+      });
+
+      test("a spell the character no longer has is no attack", async () => {
+        const forgetful = wizard();
+        forgetful.items.delete("izinMagicMissile");
+        assert.equal(await attacks.rollAttack(forgetful, "izinMissiles0001"), null);
+        assert.deepEqual(warnings, ["Magic Missile casts a spell this character no longer has."]);
+        assert.deepEqual(created, []);
+      });
     });
   });
 });

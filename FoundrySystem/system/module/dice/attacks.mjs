@@ -10,6 +10,7 @@ import {criticalFormula, formulaFrom} from "../rules/attacks.mjs";
 import {MESSAGE_MODES, checkFormula} from "../rules/checks.mjs";
 import {MFA} from "../config.mjs";
 import {naturalD20} from "./checks.mjs";
+import {castSpell} from "./spells.mjs";
 
 export const ATTACK_CARD = "systems/mfa/templates/chat/attack.hbs";
 
@@ -54,11 +55,25 @@ export function damageTaken(amount, multiplier=1) {
  * Roll an attack line and post it.
  * @param {Actor} actor
  * @param {string} attackId
- * @returns {Promise<ChatMessage>}
+ * @param {object} [options]
+ * @param {object} [options.cast]  how to cast the attack's spell, if it has one: see castSpell()
+ * @returns {Promise<ChatMessage|null>}  null if the attack's spell could not be cast
  */
-export async function rollAttack(actor, attackId) {
+export async function rollAttack(actor, attackId, {cast={}}={}) {
   const attack = actor.system.attacks.find(a => a.id === attackId);
   if ( !attack ) throw new Error(`${actor.name} has no attack ${attackId}`);
+
+  // An attack that casts a spell: the spell must be cast first, and the attack follows only if it works.
+  if ( attack.spellId ) {
+    const spell = actor.items.get(attack.spellId);
+    if ( !spell ) {
+      ui.notifications.warn(format("MFA.Attack.SpellMissing", {name: attack.name}));
+      return null;
+    }
+    const result = await castSpell(actor, spell, cast);
+    if ( !result?.outcome.success ) return null;
+  }
+
   const {toHit, damage, save} = attack.derived;
   const {advantage, audience} = actor.system.rollOptions;
   const rolls = [];

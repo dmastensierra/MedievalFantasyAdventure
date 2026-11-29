@@ -885,6 +885,168 @@
 .mfa.sheet .mfa-coin-gp input { background: var(--mfa-gp); border-color: var(--mfa-gp-edge); }
 
 /* ---------------------------------------------------------------- */
+/*  Spells tab                                                       */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet section.mfa-spells.active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* One block per spellcasting class: what it casts with, then its limits. */
+.mfa.sheet .mfa-casting {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 20px;
+}
+
+.mfa.sheet .mfa-casting-class {
+  flex: 1 0 100%;
+  margin: 0;
+  border: none;
+  font-family: inherit;
+  font-size: var(--mfa-value-size);
+}
+
+.mfa.sheet :is(.mfa-casting-list, .mfa-casting-limits) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.mfa.sheet .mfa-casting-list-name {
+  align-self: center;
+  min-width: 48px;
+  text-align: left;
+}
+
+.mfa.sheet .mfa-casting .mfa-box {
+  min-width: 56px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* More spells prepared than the class allows: allowed, but flagged. */
+.mfa.sheet .mfa-over .mfa-box,
+.mfa.sheet .mfa-over .mfa-label {
+  border-color: var(--mfa-danger);
+  color: var(--mfa-danger);
+}
+
+.mfa.sheet .mfa-spell-list-button {
+  flex: 0 0 auto;
+  width: auto;
+  height: var(--mfa-field-height);
+  min-height: 0;
+  padding: 0 8px;
+  line-height: normal;
+  font-size: var(--mfa-label-size);
+}
+
+/* Spells by tier, flowing down three columns; a tier stays in one column. */
+.mfa.sheet .mfa-spell-columns {
+  columns: 3 230px;
+  column-gap: 10px;
+}
+
+.mfa.sheet .mfa-spell-tier {
+  break-inside: avoid;
+  margin: 0 0 10px;
+  padding: 4px 8px 6px;
+  background: var(--mfa-surface);
+  border: 1.5px solid var(--mfa-border-strong);
+  border-radius: 8px;
+}
+
+.mfa.sheet .mfa-spell-tier-name {
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--mfa-border);
+  font-family: inherit;
+  font-size: var(--mfa-label-size);
+  font-weight: bold;
+  color: var(--mfa-muted);
+}
+
+.mfa.sheet .mfa-spell-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mfa.sheet .mfa-spell {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto auto 20px 20px;
+  gap: 4px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-spell-prepared {
+  width: 30px;
+  height: 22px;
+  padding: 0;
+}
+
+.mfa.sheet .mfa-spell-name {
+  display: block;
+  overflow: hidden;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: var(--mfa-value-size);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Neither prepared nor a ritual in one of the character's books. */
+.mfa.sheet .mfa-unprepared .mfa-spell-name {
+  color: var(--mfa-muted);
+  font-style: italic;
+}
+
+.mfa.sheet .mfa-spell-tags {
+  display: flex;
+  gap: 2px;
+}
+
+.mfa.sheet .mfa-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--mfa-border);
+  border-radius: 3px;
+  font-size: var(--mfa-label-size);
+  line-height: 1;
+  color: var(--mfa-muted);
+}
+
+/* A ritual written in one of the character's books: castable without preparing it. */
+.mfa.sheet .mfa-tag.mfa-tag-on {
+  border-color: var(--mfa-accent);
+  background: var(--mfa-accent);
+  color: var(--mfa-on-accent);
+}
+
+.mfa.sheet .mfa-spell-components {
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+  white-space: nowrap;
+}
+
+.mfa.sheet .mfa-spell .mfa-icon {
+  width: 20px;
+  height: 20px;
+  font-size: var(--mfa-label-size);
+}
+
+/* ---------------------------------------------------------------- */
 /*  Attack setup window                                              */
 /* ---------------------------------------------------------------- */
 
@@ -954,7 +1116,152 @@
 }
 
 /* ---------------------------------------------------------------- */
-/*  Attack cards in chat                                             */
+/*  Spell preparation window                                         */
+/* ---------------------------------------------------------------- */
+
+.application.mfa-preparation .mfa-prep {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.application.mfa-preparation .mfa-prep-hint {
+  margin: 0;
+  color: var(--mfa-muted);
+  font-size: var(--mfa-label-size);
+}
+
+.application.mfa-preparation .mfa-label {
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}
+
+/* Each class's limits, as planned. */
+.application.mfa-preparation .mfa-prep-class {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.application.mfa-preparation .mfa-prep-limit output {
+  font-weight: bold;
+}
+
+.application.mfa-preparation .mfa-over :is(.mfa-label, output) {
+  color: var(--mfa-danger);
+}
+
+/* A long list scrolls; the limits, time and buttons stay in view. */
+.application.mfa-preparation .mfa-prep-tiers {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.application.mfa-preparation .mfa-prep-tier {
+  margin: 0 0 8px;
+}
+
+.application.mfa-preparation .mfa-prep-tier-name {
+  margin: 0 0 2px;
+  border-bottom: 1px solid var(--mfa-border);
+  font-family: inherit;
+  font-size: var(--mfa-label-size);
+  font-weight: bold;
+  color: var(--mfa-muted);
+}
+
+.application.mfa-preparation .mfa-prep-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.application.mfa-preparation .mfa-prep-spell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px 24px 22px 120px;
+  gap: 4px;
+  align-items: center;
+  min-height: 24px;
+}
+
+.application.mfa-preparation .mfa-prep-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.application.mfa-preparation .mfa-prep-caster {
+  color: var(--mfa-muted);
+  font-size: var(--mfa-label-size);
+}
+
+.application.mfa-preparation .mfa-prep-count {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.application.mfa-preparation .mfa-icon {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mfa-muted);
+  font-size: var(--mfa-label-size);
+}
+
+.application.mfa-preparation .mfa-icon:hover:not(:disabled) {
+  color: var(--mfa-accent);
+}
+
+.application.mfa-preparation .mfa-icon:disabled {
+  opacity: 0.35;
+}
+
+.application.mfa-preparation .mfa-prep-change {
+  color: var(--mfa-muted);
+  font-size: var(--mfa-label-size);
+  white-space: nowrap;
+}
+
+/* What the plan changes: added in the accent color and bold, taken away in bold. */
+.application.mfa-preparation .mfa-prep-added :is(.mfa-prep-count, .mfa-prep-change) {
+  color: var(--mfa-accent);
+  font-weight: bold;
+}
+
+.application.mfa-preparation .mfa-prep-removed .mfa-prep-count {
+  font-weight: bold;
+}
+
+.application.mfa-preparation .mfa-prep-time {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--mfa-border);
+}
+
+.application.mfa-preparation .mfa-prep-over {
+  margin: 0;
+  color: var(--mfa-danger);
+}
+
+.application.mfa-preparation .form-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.application.mfa-preparation .form-footer > button {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Chat cards                                                       */
 /* ---------------------------------------------------------------- */
 
 .mfa-chat-card .mfa-chat-section {
@@ -982,6 +1289,35 @@
   padding: 2px 4px;
   line-height: normal;
   font-size: 12px;
+}
+
+/* Spell cards: the spell's particulars, then its text folded away. */
+.mfa-chat-card .mfa-chat-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1px 8px;
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+/* The message's own text color: Foundry gives lists the interface theme's, which can be light on parchment. */
+.mfa-chat-card .mfa-chat-facts :is(dt, dd) {
+  margin: 0;
+  color: inherit;
+  text-shadow: none;
+}
+
+.mfa-chat-card .mfa-chat-facts dt {
+  font-weight: bold;
+}
+
+.mfa-chat-card .mfa-chat-details {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.mfa-chat-card .mfa-chat-details summary {
+  cursor: pointer;
 }
 
 /* ---------------------------------------------------------------- */
@@ -1074,6 +1410,10 @@
   padding: 6px 8px;
   border: 1px solid var(--mfa-border);
   border-radius: 6px;
+}
+
+.mfa.sheet.item legend {
+  font-size: var(--mfa-label-size);
 }
 
 .mfa.sheet.item legend label {

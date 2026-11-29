@@ -1,9 +1,13 @@
 import AttackConfig from "../apps/attack-config.mjs";
+import SpellPreparation from "../apps/spell-preparation.mjs";
 import {blankModifier} from "../rules/attacks.mjs";
 import {rollInitiative} from "../dice/checks.mjs";
 import {promptGoodRest} from "../dice/good-rest-prompt.mjs";
+import {postSpell, promptCastSpell, spellbookForNewSpell} from "../dice/spells.mjs";
+import {spellbookIds} from "../rules/spells.mjs";
 import {prepareCoreContext} from "./core-context.mjs";
 import {fitAll, fitText} from "./fit-text.mjs";
+import {prepareSpellsContext} from "./spells-context.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
@@ -34,7 +38,12 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       rollAttack: CharacterSheet.#onRollAttack,
       editAttack: CharacterSheet.#onEditAttack,
       addAttack: CharacterSheet.#onAddAttack,
-      addModifier: CharacterSheet.#onAddModifier
+      addModifier: CharacterSheet.#onAddModifier,
+      castSpell: CharacterSheet.#onCastSpell,
+      spellToChat: CharacterSheet.#onSpellToChat,
+      showSpell: CharacterSheet.#onShowSpell,
+      openSpellList: CharacterSheet.#onOpenSpellList,
+      prepareSpells: CharacterSheet.#onPrepareSpells
     }
   };
 
@@ -65,6 +74,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const context = await super._prepareContext(options);
     context.actor = this.actor;
     context.core = prepareCoreContext(this.actor, CONFIG.MFA, game.i18n);
+    context.spells = prepareSpellsContext(this.actor, CONFIG.MFA, game.i18n);
     return context;
   }
 
@@ -82,6 +92,28 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     this.element.addEventListener("input", event => {
       if ( event.target.matches?.(".mfa-fit") ) fitText(event.target);
     });
+    // A spell's prepared count belongs to the spell item, not the character.
+    this.element.addEventListener("change", event => {
+      const input = event.target.closest?.(".mfa-spell-prepared");
+      if ( !input ) return;
+      const spell = this.actor.items.get(input.dataset.itemId);
+      spell?.update({"system.prepared": Math.max(0, Math.floor(Number(input.value) || 0))});
+    });
+  }
+
+  /**
+   * Add a dropped item. A spell dropped on a character who prepares from a
+   * spellbook, and has just one, is written into that book.
+   * @inheritDoc
+   */
+  async _onDropItem(event, item) {
+    const created = await super._onDropItem(event, item);
+    if ( (created?.type === "spell") && !created.system.spellbooks.length ) {
+      const books = [...spellbookIds(this.actor.items)];
+      const book = spellbookForNewSpell(this.actor.system.spellcasting, CONFIG.MFA, books);
+      if ( book ) await created.update({"system.spellbooks": [book]});
+    }
+    return created;
   }
 
   /** @inheritDoc */
@@ -117,12 +149,23 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   }
 
   /**
-   * Ask where the character slept, then roll the good rest check.
+   * Ask where the character slept, then roll the good rest check. A good
+   * rest lets a spellcaster prepare spells, so their preparation window opens.
    * @this {CharacterSheet}
    */
   static async #onGoodRest() {
     const choice = await promptGoodRest();
-    if ( choice ) await this.actor.rollGoodRest(choice);
+    if ( !choice ) return;
+    const result = await this.actor.rollGoodRest(choice);
+    if ( result?.goodRest && this.actor.system.spellcasting.length ) SpellPreparation.open(this.actor);
+  }
+
+  /**
+   * Open the spell preparation window.
+   * @this {CharacterSheet}
+   */
+  static #onPrepareSpells() {
+    SpellPreparation.open(this.actor);
   }
 
   /** The id of the attack line a clicked element belongs to. */
@@ -131,11 +174,16 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   }
 
   /**
-   * Roll an attack line.
+   * Roll an attack line. One that casts a spell asks how to cast it first,
+   * as the Spells tab does, unless Shift is held.
    * @this {CharacterSheet}
    */
   static async #onRollAttack(event, target) {
-    return this.actor.rollAttack(CharacterSheet.#attackId(target));
+    const attackId = CharacterSheet.#attackId(target);
+    const spellId = this.actor.system.attacks.find(a => a.id === attackId)?.spellId;
+    const spell = spellId ? this.actor.items.get(spellId) : null;
+    const cast = (spell && !event.shiftKey) ? await promptCastSpell(this.actor, spell) : {};
+    if ( cast ) return this.actor.rollAttack(attackId, {cast});
   }
 
   /**
@@ -164,6 +212,44 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   static async #onAddModifier() {
     const modifiers = [...foundry.utils.deepClone(this.actor._source.system.modifiers), {...blankModifier(), active: true}];
     await this.actor.update({"system.modifiers": modifiers});
+  }
+
+  /** The spell item a clicked element belongs to. */
+  static #spell(sheet, target) {
+    return sheet.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+  }
+
+  /**
+   * Cast a spell: ask how first, or cast it at its own tier with Shift held.
+   * @this {CharacterSheet}
+   */
+  static async #onCastSpell(event, target) {
+    const spell = CharacterSheet.#spell(this, target);
+    if ( !spell ) return;
+    const options = event.shiftKey ? {} : await promptCastSpell(this.actor, spell);
+    if ( options ) return this.actor.castSpell(spell.id, options);
+  }
+
+  /**
+   * Post a spell's description to chat.
+   * @this {CharacterSheet}
+   */
+  static #onSpellToChat(event, target) {
+    const spell = CharacterSheet.#spell(this, target);
+    if ( spell ) return postSpell(this.actor, spell);
+  }
+
+  /**
+   * Open a spell's sheet, to read or change it.
+   * @this {CharacterSheet}
+   */
+  static #onShowSpell(event, target) {
+    CharacterSheet.#spell(this, target)?.sheet.render(true);
+  }
+
+  /** Open the Spells compendium, to drag spells from. */
+  static #onOpenSpellList() {
+    game.packs.get("mfa.spells")?.render(true);
   }
 
   /** Show the setup window for one of an actor's attacks. */

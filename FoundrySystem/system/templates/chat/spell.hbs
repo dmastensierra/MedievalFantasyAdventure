@@ -1,0 +1,20 @@
+<div class="mfa-chat-card mfa-spell-card">
+  <p class="mfa-chat-line"><strong>{{heading}}</strong></p>
+
+  {{#if check}}
+  <section class="mfa-chat-section">
+    {{{check.html}}}
+    <p class="mfa-chat-note"><strong>{{check.result}}</strong>{{#each check.notes}} · {{this}}{{/each}}</p>
+  </section>
+  {{/if}}
+
+  <dl class="mfa-chat-facts">
+    {{#each facts}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}
+  </dl>
+
+  <details class="mfa-chat-details"{{#if open}} open{{/if}}>
+    <summary>{{labels.description}}</summary>
+    {{{description}}}
+    {{#if higherTiers}}<p><strong>{{labels.higherTiers}}</strong></p>{{{higherTiers}}}{{/if}}
+  </details>
+</div>

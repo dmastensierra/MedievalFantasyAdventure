@@ -23,6 +23,7 @@
 #                        src/09-equipment.md; the rest are the SRD's container
 #                        capacities, which the chapter does not repeat yet.
 #   uses                 uses before it is spent
+#   spellbook            true for a book that spells can be written in
 
 adventuring-gear:
   - { name: Abacus, cost: 2 gp, weight: 2 lb. }
@@ -155,7 +156,7 @@ adventuring-gear:
   - { name: Signal whistle, cost: 5 cp }
   - { name: Signet ring, cost: 5 gp }
   - { name: Soap, cost: 2 cp }
-  - { name: Spellbook, cost: 50 gp, weight: 3 lb. }
+  - { name: Spellbook, cost: 50 gp, weight: 3 lb., spellbook: true }
   - { name: "Spikes, iron", bundle: 10, cost: 1 gp, weight: 5 lb. }
   - { name: Spyglass, cost: "1,000 gp", weight: 1 lb. }
   - { name: "Tent, two-person", cost: 2 gp, weight: 20 lb. }
