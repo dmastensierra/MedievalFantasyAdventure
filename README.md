@@ -87,7 +87,13 @@ Each phase ends with something to try in Foundry.
     4. ~~attack card in chat: the attack roll (natural 20 a critical, natural 1 a miss), each damage roll with every die doubled on a critical, the saving throw, and Apply / Half / Double buttons that take the damage off the selected tokens~~
     5. ~~damage types list from the combat chapter, as [damage-types.yaml](Rules/data/damage-types.yaml)~~
     6. Check in Foundry: press F5, re-import Black Dougal (the fixture now has a rapier and a shortbow, and Sneak attack +3d6 as a global damage modifier to switch on), and roll them
-6. Compendiums built from Rules/data: spells, armor, weapons, gear
+6. ~~Compendiums built from Rules/data: spells, armor, weapons, gear~~ — done, `npm run packs`; see [packs.mjs](FoundrySystem/tools/lib/packs.mjs)
+    1. ~~item types: weapon, armor, gear (tools included) and spell, each with its own sheet~~
+    2. ~~Spells (306, in a folder per tier), Weapons (36), Armor (13) and Gear and Tools (134), in a "Medieval Fantasy Adventure" compendium folder~~
+    3. ~~spell descriptions converted from the Typst in `Rules/data/spells`; gear descriptions taken from the equipment chapter's "Adventuring Gear" section~~
+    4. ~~gear priced and weighed one at a time: Arrows come as 20 arrows at 5 cp and 0.05 lb. each; light sources carry their radius, burn time and fuel; containers what they hold; armor its AC as numbers (base, Dex, Dex cap, shield bonus)~~
+    5. Check in Foundry: quit and restart Foundry (system.json changed), then open the compendiums
+    6. Rules data noticed along the way: Plant Growth's casting time is still the SRD's "1 action or 8 hours"; Enthrall, Compulsion and Glibness have no spell list
 7. Spells tab: casting checks, prepared counts, spellbooks
     1. Link spell use from attacks to spell prep. (i.e. on a roll that causes the spell to become unprepped, unprep the spell in the sheet. Also check that the spell is prepped before rolling, alerting the user that it is unprepped instead of rolling)
 8. Possessions, inventory and Bio tabs: containers, storage locations, coins, ammunition, light sources, encumbrance
@@ -104,16 +110,16 @@ Settled:
 - **Monster attack bonuses** are recomputed from MFA modifiers rather than taken from the SRD text. The printed stat blocks still show the SRD numbers.
 
 How the calculations read the rules (say if any is wrong):
-- **Exhaustion** is already taken off the skill and save totals the sheet shows, 2 per level, so the number shown is the number rolled. It also comes off plain ability checks (clicking an attribute), including the good rest check. Initiative and death saves are not affected.
+- **Exhaustion** is already taken off the skill, save and initiative totals the sheet shows, 2 per level, so the number shown is the number rolled. It also comes off plain ability checks (clicking an attribute), including the good rest check. Death saves are not affected.
 - **Jack of All Trades** (bard) adds half the proficiency bonus, rounded down, to ability checks and to skills the bard does not have on the sheet.
-- **Skills not on the sheet** can still be rolled, from a macro, as a check without proficiency.
+- **Skills not on the sheet** are a straight attribute roll: the ability's modifier (plus Jack of All Trades for a bard). From a macro, `actor.rollSkill("athletics")` rolls one.
 - **Advantage and disadvantage cancel out**, as in 5e: the sheet set to Advantage plus a disturbed rest rolls one d20.
 - **Initiative in a combat** goes to Foundry's combat tracker, as a d20 plus the sheet's initiative. The Advantage toggle does not apply there yet; Phase 9 reworks initiative for re-rolling every round and casting times.
 - **Attack proficiency:** "proficient" adds proficiency for total level. "Expert" (weapon specialization) adds the expertise column for the highest class level, never less than proficient. Spell attacks use the same choices until Phase 7 ties spells to their casting class.
 - **Critical hits** double every damage die, including dice from global modifiers (12-encounters-and-combat.md: "If the attack involves other damage dice ... you roll those dice twice as well"). A lowered critical range (Improved Critical) doubles the dice and says "a critical hit, if it hits"; a natural 20 always hits.
 - **Applying damage:** Half rounds down, as in 5e; damage is never below 0. Resistances by damage type are left to the player choosing Half or Double.
 - **Save DCs** for attacks can come from a casting class's spell save DC (provisional, below), from an ability (8 + proficiency + that modifier, for class features), or be a fixed number.
-- **A skill marked Class that none of the character's classes lists** uses the highest class level.
+- **Open: which class a class skill came from, for multiclass characters.** A skill should be marked Class only if the character got it from one of their classes; which class that was, and so which level sets it, is not settled yet. Until it is, a skill marked Class that none of the character's classes lists uses the highest class level.
 - **Expertise** uses the level of the highest class that lists the skill.
 - **Class skills for multiclass characters** use class level, as written, even when that is lower than the total-level proficiency the same skill would get as a general skill. A fighter 1 / thief 9 with Athletics as a fighter class skill gets +2, but +4 with the Class box unchecked.
 - **Speed** comes from the race; a new character has 0' until a race is chosen.

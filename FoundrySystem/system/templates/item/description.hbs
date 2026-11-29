@@ -1,0 +1,20 @@
+<section class="mfa-item-description">
+  {{#if editable}}
+  <prose-mirror name="system.description" value="{{system.description}}" data-document-uuid="{{item.uuid}}" toggled>
+    {{{descriptionHTML}}}
+  </prose-mirror>
+  {{else}}
+  <div class="mfa-item-text">{{{descriptionHTML}}}</div>
+  {{/if}}
+
+  {{#if isSpell}}
+  <h4 class="mfa-item-subheading">{{localize "MFA.Item.HigherTiers"}}</h4>
+  {{#if editable}}
+  <prose-mirror name="system.higherTiers" value="{{system.higherTiers}}" data-document-uuid="{{item.uuid}}" toggled>
+    {{{higherTiersHTML}}}
+  </prose-mirror>
+  {{else}}
+  <div class="mfa-item-text">{{{higherTiersHTML}}}</div>
+  {{/if}}
+  {{/if}}
+</section>

@@ -50,7 +50,7 @@ describe("character sheet templates", {skip}, () => {
     }
     foundry.applications = {
       api: {HandlebarsApplicationMixin: Base => class extends Base {}, ApplicationV2: class {}, DialogV2: class {}},
-      sheets: {ActorSheetV2}
+      sheets: {ActorSheetV2, ItemSheetV2: class {}}
     };
     const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
     const translate = key => key.split(".").reduce((node, part) => node?.[part], lang) ?? key;
@@ -355,5 +355,79 @@ describe("character sheet templates", {skip}, () => {
     assert.equal([...html.matchAll(/type="checkbox" name="condition\d"/g)].length, MFA.rest.disadvantage.length);
     assert.deepEqual(goodRestChoice({arrangement: "own-bed", condition0: false, condition1: true}, MFA.rest),
       {arrangement: "own-bed", disadvantage: ["Combat occurs during rest period"]});
+  });
+
+  describe("the item sheet", () => {
+    let ItemSheet;
+    let ITEM_MODELS;
+    let prepareItemContext;
+    let packItems;
+    before(async () => {
+      ({ItemSheet} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/_module.mjs")).href));
+      ({ITEM_MODELS} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href));
+      ({prepareItemContext} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/item-context.mjs")).href));
+      const {buildPackDocuments, loadGearDescriptions} = await import("../tools/lib/packs.mjs");
+      const {loadRulesData} = await import("../tools/lib/rules-data.mjs");
+      const {loadSpells} = await import("../tools/lib/spells.mjs");
+      const documents = buildPackDocuments({
+        data: await loadRulesData(), spells: await loadSpells(), gearDescriptions: await loadGearDescriptions(),
+        versions: {coreVersion: "14", systemVersion: "0"}
+      });
+      packItems = Object.values(documents).flat().filter(d => d._key.startsWith("!items!"));
+    });
+
+    /** Render every part of the sheet for one compendium item. */
+    async function renderItem(name, {editable}) {
+      const doc = packItems.find(d => d.name === name);
+      const item = {...doc, uuid: `Compendium.mfa.test.Item.${doc._id}`, system: new ITEM_MODELS[doc.type](structuredClone(doc.system))};
+      const context = {
+        ...prepareItemContext(item, globalThis.CONFIG.MFA, globalThis.game.i18n),
+        editable,
+        descriptionHTML: doc.system.description,
+        higherTiersHTML: doc.system.higherTiers ?? ""
+      };
+      const templates = [ItemSheet.PARTS.header.template, ItemSheet.DETAILS[doc.type], ItemSheet.PARTS.description.template];
+      let html = "";
+      for ( const template of templates ) {
+        const source = await readFile(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length)), "utf8");
+        html += Handlebars.compile(source, {strict: true})(context);
+      }
+      return {html: html.replace(/\s+/g, " "), stored: {name: doc.name, img: doc.img, system: item.system.toObject()}};
+    }
+
+    for ( const name of ["Rapier", "Leather", "Lantern, hooded", "Arrows", "Command"] ) {
+      test(`${name}: renders, editable and read-only, and every field saves to a real place`, async () => {
+        await assert.doesNotReject(renderItem(name, {editable: false}));
+        const {html, stored} = await renderItem(name, {editable: true});
+        const names = [...new Set([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]))];
+        // The spell list checkboxes are turned into a list when the form is saved (itemFormChanges).
+        const unknown = names.filter(n => !n.startsWith("system.lists.") && (foundry.utils.getProperty(stored, n) === undefined));
+        assert.deepEqual(unknown, []);
+        assert.ok(html.includes("<prose-mirror"), "the description can be edited");
+      });
+    }
+
+    test("a compendium item shows its description, and spells their higher tiers", async () => {
+      const {html} = await renderItem("Command", {editable: false});
+      assert.ok(html.includes("<strong>Approach.</strong>"));
+      assert.ok(!html.includes("<prose-mirror"));
+      const fireball = await renderItem("Fireball", {editable: false});
+      assert.match(fireball.html, /At higher tiers.*1d6 for each tier/);
+    });
+
+    test("weapon properties and costs read naturally", async () => {
+      const {html} = await renderItem("Dagger", {editable: true});
+      assert.ok(html.includes('name="system.properties" value="Finesse, light, thrown (range 20/60)"'));
+      assert.ok(html.includes("2 gp, 1 lb."));
+      const arrows = await renderItem("Arrows", {editable: true});
+      assert.ok(arrows.html.includes("5 cp, 0.05 lb."));
+    });
+
+    test("spell tiers and lists", async () => {
+      const {html} = await renderItem("Command", {editable: true});
+      assert.ok(html.includes('<option value="1" selected>Tier 1</option>'));
+      assert.ok(html.includes('name="system.lists.Divine" checked'));
+      assert.ok(html.includes('name="system.lists.Arcane">'));
+    });
   });
 });

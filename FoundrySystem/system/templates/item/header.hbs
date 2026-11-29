@@ -1,0 +1,7 @@
+<header class="mfa-item-header">
+  <img class="mfa-item-img" src="{{item.img}}" alt="{{item.name}}" data-action="editImage" data-edit="img">
+  <div class="mfa-item-title">
+    <input class="mfa-item-name" type="text" name="name" value="{{item.name}}" aria-label="{{localize "MFA.Item.Name"}}">
+    <span class="mfa-label">{{typeLabel}}{{#if system.category}} · {{system.category}}{{/if}}</span>
+  </div>
+</header>

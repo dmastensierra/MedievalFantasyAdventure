@@ -165,8 +165,8 @@ describe("exhaustion", () => {
     assert.equal(deriveCharacter(character({exhaustion: 6, race: "dwarf"}), rules).speed.combat, 0);
   });
 
-  test("does not change initiative", () => {
-    assert.equal(d.initiative.total, 3);
+  test("costs 2 per level on initiative too", () => {
+    assert.equal(d.initiative.total, 3 - 4);
   });
 });
 

@@ -18,10 +18,11 @@ const SYSTEM_DIR = fileURLToPath(new URL("../system/", import.meta.url));
 globalThis.foundry = {
   applications: {
     api: {HandlebarsApplicationMixin: Base => class extends Base {}, ApplicationV2: class {}, DialogV2: class {}},
-    sheets: {ActorSheetV2: class {}}
+    sheets: {ActorSheetV2: class {}, ItemSheetV2: class {}}
   }
 };
-const {CharacterSheet} = await import("../system/module/sheets/_module.mjs");
+const {CharacterSheet, ItemSheet} = await import("../system/module/sheets/_module.mjs");
+const {default: AttackConfig} = await import("../system/module/apps/attack-config.mjs");
 const {COIN_KEYS} = await import("../system/module/sheets/core-context.mjs");
 const {MFA} = await import("../system/module/config.mjs");
 const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
@@ -35,22 +36,42 @@ async function filesUnder(folder) {
   return entries.filter(e => e.isFile()).map(e => path.relative(SYSTEM_DIR, path.join(e.parentPath, e.name)));
 }
 
-test("every template and partial the sheet loads exists", () => {
-  const templates = Object.values(CharacterSheet.PARTS).flatMap(part => [part.template, ...(part.templates ?? [])]);
-  const missing = templates
-    .filter(template => template.startsWith("systems/mfa/"))
-    .filter(template => !existsSync(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length))));
-  assert.deepEqual(missing, []);
+/** The windows the system renders with Handlebars. */
+const WINDOWS = {CharacterSheet, ItemSheet, AttackConfig};
+
+/** A window's own templates (its parts, and the item sheet's per-type details) and the partials it loads. */
+function templatesOf(Window) {
+  const parts = Object.values(Window.PARTS);
+  return {
+    main: [...parts.map(p => p.template), ...Object.values(Window.DETAILS ?? {})].filter(t => t.startsWith("systems/mfa/")),
+    partials: parts.flatMap(p => p.templates ?? [])
+  };
+}
+
+/** The file behind a template path. */
+const templateFile = template => path.join(SYSTEM_DIR, template.slice("systems/mfa/".length));
+
+test("every template and partial each window loads exists", () => {
+  for ( const [name, Window] of Object.entries(WINDOWS) ) {
+    const {main, partials} = templatesOf(Window);
+    assert.deepEqual([...main, ...partials].filter(t => !existsSync(templateFile(t))), [], name);
+  }
 });
 
-test("every partial a template includes is loaded by the sheet", async () => {
-  const loaded = new Set(Object.values(CharacterSheet.PARTS).flatMap(part => part.templates ?? []));
-  const included = new Set();
-  for ( const file of await filesUnder("templates") ) {
-    const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
-    for ( const m of source.matchAll(/\{\{>\s*"([^"]+)"/g) ) included.add(m[1]);
+test("every partial a window's templates include is loaded by that window", async () => {
+  for ( const [name, Window] of Object.entries(WINDOWS) ) {
+    const {main, partials} = templatesOf(Window);
+    const included = new Set();
+    const pending = [...main];
+    while ( pending.length ) {
+      const source = await readFile(templateFile(pending.pop()), "utf8");
+      for ( const [, partial] of source.matchAll(/\{\{>\s*"([^"]+)"/g) ) {
+        if ( !included.has(partial) ) pending.push(partial);
+        included.add(partial);
+      }
+    }
+    assert.deepEqual([...included].filter(p => !partials.includes(p)), [], `${name} renders partials it does not load`);
   }
-  assert.deepEqual([...included].filter(p => !loaded.has(p)), []);
 });
 
 test("every tab has a template part and a translated label", () => {

@@ -53,10 +53,22 @@ Needs Node 24 and Foundry v14.
 | `styles/`, `templates/`, `lang/` | Nothing: hot reload shows it. |
 | any `.mjs` file | Press F5 in Foundry (Ctrl+F5 if the browser cached the old file). Anything saved before the reload went through the old code, so redo it. |
 | `system.json` | Restart Foundry: the server reads the manifest only when it starts. |
-| `Rules/data/*.yaml` | `npm run build` (or leave `npm run watch` running), then F5. |
+| `Rules/data/*.yaml` | `npm run build` (or leave `npm run watch` running), then F5. For spells and equipment in the compendiums, also `npm run packs`; see below. |
 
 `npm run build` also lists every value in `Rules/data` that is still a
 guess; see [Rules/data/README.md](../Rules/data/README.md#guesses).
+
+## Compendiums
+
+`npm run packs` builds the Spells, Weapons, Armor, and Gear and Tools
+compendiums from `Rules/data` into `system/packs/` (not committed; run it
+after cloning). It writes each document as JSON under `build/packs/` too,
+which is the easiest way to see what went in.
+
+Foundry holds a compendium's database open while a world with this system is
+running, so **quit Foundry, or return to Setup, before `npm run packs`**; the
+build says so if it finds a pack in use. Each document's id is derived from
+its name, so rebuilding keeps every id and worlds keep their links to it.
 
 ## Tests
 
@@ -75,6 +87,7 @@ npm test
 | `theme` | Every text and border color pairing in `mfa.css` meets WCAG AA contrast in both the light and dark themes. |
 | `dice` | Each check and attack rolls the right formula for the sheet's toggles, posts for the right audience, and says what happened; criticals double the dice; death saves, good rests and applied damage change the character as the rules say. Uses stand-ins for Foundry's dice and chat, and renders attack cards from the real template. |
 | `attacks` | Attack and global modifier rules: reading modifiers, attack bonuses, damage formulas, save DCs, and filling an attack in from a weapon. |
+| `packs` | The compendium documents: text converted to HTML, stable unique ids, folders, armor class, per-item cost and weight, light sources, every chapter description used, every item valid for Foundry's schema with nothing dropped, and a compile and read-back with Foundry's CLI. |
 
 ## Rolling from a macro
 

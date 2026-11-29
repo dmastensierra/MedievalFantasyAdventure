@@ -1,0 +1,37 @@
+<section class="mfa-item-details">
+  {{> "systems/mfa/templates/item/carried.hbs"}}
+  <div class="mfa-item-row">
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Group"}}</span>
+      <input type="text" name="system.group" value="{{system.group}}"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Bundle"}}</span>
+      <input type="number" name="system.bundle" value="{{system.bundle}}" min="1" step="1" inputmode="numeric"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.UsesLeft"}}</span>
+      <input type="number" name="system.uses.value" value="{{system.uses.value}}" min="0" step="1" inputmode="numeric"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Uses"}}</span>
+      <input type="number" name="system.uses.max" value="{{system.uses.max}}" min="0" step="1" inputmode="numeric"></label>
+  </div>
+
+  <fieldset>
+    <legend><label><input type="checkbox" name="system.light.source"{{#if system.light.source}} checked{{/if}}>
+      {{localize "MFA.Item.LightSource"}}</label></legend>
+    <div class="mfa-item-row">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Bright"}}</span>
+        <input type="number" name="system.light.bright" value="{{system.light.bright}}" min="0" step="1" inputmode="numeric"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Dim"}}</span>
+        <input type="number" name="system.light.dim" value="{{system.light.dim}}" min="0" step="1" inputmode="numeric"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Shape.Label"}}</span>
+        <select name="system.light.shape">{{#each shapes}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Minutes"}}</span>
+        <input type="number" name="system.light.minutes" value="{{system.light.minutes}}" min="0" step="1" inputmode="numeric"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Fuel"}}</span>
+        <input type="text" name="system.light.fuel" value="{{system.light.fuel}}"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><label><input type="checkbox" name="system.container.enabled"{{#if system.container.enabled}} checked{{/if}}>
+      {{localize "MFA.Item.Container"}}</label></legend>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Capacity"}}</span>
+      <input type="text" name="system.container.capacity" value="{{system.container.capacity}}"></label>
+  </fieldset>
+</section>

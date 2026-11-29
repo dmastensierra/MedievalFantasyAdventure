@@ -1,0 +1,39 @@
+<section class="mfa-item-details">
+  <div class="mfa-item-row">
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Tier"}}</span>
+      <select name="system.tier" data-dtype="Number">{{#each tiers}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    <label class="mfa-field mfa-grow"><span class="mfa-label">{{localize "MFA.Item.School"}}</span>
+      <input type="text" name="system.school" value="{{system.school}}"></label>
+    <div class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Lists"}}</span>
+      <div class="mfa-checks">
+        {{#each lists}}<label class="mfa-check"><input type="checkbox" name="{{name}}"{{#if checked}} checked{{/if}}> {{label}}</label>{{/each}}
+      </div>
+    </div>
+  </div>
+  <div class="mfa-item-row">
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.CastingTime"}}</span>
+      <input type="text" name="system.castingTime" value="{{system.castingTime}}"
+             data-tooltip="{{localize "MFA.Item.CastingTimeHint"}}"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Range"}}</span>
+      <input type="text" name="system.range" value="{{system.range}}"></label>
+    <label class="mfa-field mfa-grow"><span class="mfa-label">{{localize "MFA.Item.Duration"}}</span>
+      <input type="text" name="system.duration" value="{{system.duration}}"></label>
+  </div>
+  <div class="mfa-item-row">
+    <div class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Components"}}</span>
+      <div class="mfa-checks">
+        <label class="mfa-check"><input type="checkbox" name="system.components.verbal"{{#if system.components.verbal}} checked{{/if}}> V</label>
+        <label class="mfa-check"><input type="checkbox" name="system.components.somatic"{{#if system.components.somatic}} checked{{/if}}> S</label>
+        <label class="mfa-check"><input type="checkbox" name="system.components.material"{{#if system.components.material}} checked{{/if}}> M</label>
+      </div>
+    </div>
+    <label class="mfa-field mfa-grow"><span class="mfa-label">{{localize "MFA.Item.Materials"}}</span>
+      <input type="text" name="system.components.materials" value="{{system.components.materials}}"></label>
+  </div>
+  <div class="mfa-checks">
+    <label class="mfa-check"><input type="checkbox" name="system.concentration"{{#if system.concentration}} checked{{/if}}>
+      {{localize "MFA.Item.Concentration"}}</label>
+    <label class="mfa-check"><input type="checkbox" name="system.ritual"{{#if system.ritual}} checked{{/if}}>
+      {{localize "MFA.Item.Ritual"}}</label>
+  </div>
+</section>

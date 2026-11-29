@@ -18,8 +18,27 @@
   "documentTypes": {
     "Actor": {
       "character": {}
+    },
+    "Item": {
+      "weapon": {"htmlFields": ["description"]},
+      "armor": {"htmlFields": ["description"]},
+      "gear": {"htmlFields": ["description"]},
+      "spell": {"htmlFields": ["description", "higherTiers"]}
     }
   },
+  "packs": [
+    {"name": "spells", "label": "Spells", "path": "packs/spells", "type": "Item", "system": "mfa",
+     "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}},
+    {"name": "weapons", "label": "Weapons", "path": "packs/weapons", "type": "Item", "system": "mfa",
+     "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}},
+    {"name": "armor", "label": "Armor", "path": "packs/armor", "type": "Item", "system": "mfa",
+     "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}},
+    {"name": "gear", "label": "Gear and Tools", "path": "packs/gear", "type": "Item", "system": "mfa",
+     "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}}
+  ],
+  "packFolders": [
+    {"name": "Medieval Fantasy Adventure", "sorting": "m", "packs": ["spells", "weapons", "armor", "gear"]}
+  ],
   "primaryTokenAttribute": "hp",
   "grid": {
     "type": 1,

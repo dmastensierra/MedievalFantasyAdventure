@@ -1,0 +1,14 @@
+<section class="mfa-item-details">
+  <div class="mfa-item-row">
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Damage"}}</span>
+      <input type="text" name="system.damage.formula" value="{{system.damage.formula}}" placeholder="1d8"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Type"}}</span>
+      <input type="text" name="system.damage.type" value="{{system.damage.type}}" list="mfa-item-damage-types"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Attack.Range"}}</span>
+      <input type="text" name="system.range" value="{{system.range}}"></label>
+  </div>
+  <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Properties"}}</span>
+    <input type="text" name="system.properties" value="{{propertiesText}}" placeholder="Finesse, light"></label>
+  {{> "systems/mfa/templates/item/carried.hbs"}}
+  <datalist id="mfa-item-damage-types">{{#each damageTypes}}<option value="{{this}}"></option>{{/each}}</datalist>
+</section>

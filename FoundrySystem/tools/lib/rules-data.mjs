@@ -273,7 +273,9 @@ function checkUniqueKeys(items, problems, file, where) {
 
 function buildEquipment(equipmentDoc, gearDoc, problems) {
   const armor = (equipmentDoc?.armor ?? []).map(e => buildItem(e, problems, "equipment.yaml", "armor"));
-  const weapons = (equipmentDoc?.weapons ?? []).map(e => buildItem(e, problems, "equipment.yaml", "weapons"));
+  // Damage is a formula, so text even when YAML reads it as a number (the blowgun's "1").
+  const weapons = (equipmentDoc?.weapons ?? []).map(e => buildItem(e, problems, "equipment.yaml", "weapons"))
+    .map(w => (w.damage === undefined ? w : {...w, damage: String(w.damage)}));
   const gear = [
     ...(gearDoc?.["adventuring-gear"] ?? []).map(e => ({...buildItem(e, problems, "gear.yaml", "adventuring-gear"), category: "Adventuring Gear"})),
     ...(gearDoc?.tools ?? []).map(e => ({...buildItem(e, problems, "gear.yaml", "tools"), category: "Tools"}))

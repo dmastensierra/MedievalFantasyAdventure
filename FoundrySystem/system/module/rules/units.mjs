@@ -62,6 +62,28 @@ export function parseDuration(text) {
 }
 
 /**
+ * A cost in copper pieces as coins: 250 -> "2 gp 5 sp", 0.2 -> "0.2 cp", 0 -> "—".
+ * @param {number} cp
+ */
+export function formatCost(cp) {
+  if ( !cp ) return "—";
+  if ( !Number.isInteger(cp) ) return `${Number(cp.toFixed(2))} cp`;
+  const parts = [];
+  const gp = Math.floor(cp / COIN_VALUE_CP.gp);
+  const sp = Math.floor((cp % COIN_VALUE_CP.gp) / COIN_VALUE_CP.sp);
+  const copper = cp % COIN_VALUE_CP.sp;
+  if ( gp ) parts.push(`${gp.toLocaleString("en")} gp`);
+  if ( sp ) parts.push(`${sp} sp`);
+  if ( copper ) parts.push(`${copper} cp`);
+  return parts.join(" ");
+}
+
+/** A weight in pounds for display: 0.05 -> "0.05 lb.", 0 -> "—". */
+export function formatWeight(lb) {
+  return lb ? `${Number(lb.toFixed(3))} lb.` : "—";
+}
+
+/**
  * The weight of a purse, in pounds.
  * @param {{cp?: number, sp?: number, gp?: number}} coins
  * @returns {number}

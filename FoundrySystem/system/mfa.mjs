@@ -5,7 +5,7 @@ import {MFA} from "./module/config.mjs";
 import {ACTOR_MODELS, ITEM_MODELS} from "./module/data/_module.mjs";
 import {activateAttackCard} from "./module/dice/attacks.mjs";
 import MFAActor from "./module/documents/actor.mjs";
-import {CharacterSheet} from "./module/sheets/_module.mjs";
+import {CharacterSheet, ItemSheet} from "./module/sheets/_module.mjs";
 
 Hooks.once("init", () => {
   CONFIG.MFA = MFA;
@@ -22,6 +22,11 @@ Hooks.once("init", () => {
     types: ["character"],
     makeDefault: true,
     label: "MFA.Sheet.Character"
+  });
+  DocumentSheetConfig.registerSheet(foundry.documents.Item, "mfa", ItemSheet, {
+    types: Object.keys(ITEM_MODELS),
+    makeDefault: true,
+    label: "MFA.Sheet.Item"
   });
 
   console.log("MFA | Initialized");

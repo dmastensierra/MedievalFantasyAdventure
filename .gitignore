@@ -9,9 +9,10 @@ Rules/build/
 node_modules/
 npm-debug.log*
 
-# Foundry system build output: rebuilt from Rules/data by `npm run build`.
+# Foundry system build output: rebuilt from Rules/data by `npm run build` and `npm run packs`.
 FoundrySystem/system/generated/
 FoundrySystem/system/packs/
+FoundrySystem/build/
 
 # Python
 __pycache__/

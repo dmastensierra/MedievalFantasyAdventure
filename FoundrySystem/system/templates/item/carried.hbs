@@ -1,0 +1,9 @@
+<div class="mfa-item-row">
+  <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Quantity"}}</span>
+    <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" step="1" inputmode="numeric"></label>
+  <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.WeightEach"}}</span>
+    <input type="number" name="system.weight" value="{{system.weight}}" min="0" step="any"></label>
+  <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.CostEach"}}</span>
+    <input type="number" name="system.cost" value="{{system.cost}}" min="0" step="any"></label>
+  <span class="mfa-field mfa-item-note"><span class="mfa-label">{{localize "MFA.Item.Each"}}</span>{{costText}}, {{weightText}}</span>
+</div>

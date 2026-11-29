@@ -2,11 +2,18 @@
   "TYPES": {
     "Actor": {
       "character": "Character"
+    },
+    "Item": {
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "gear": "Gear",
+      "spell": "Spell"
     }
   },
   "MFA": {
     "Sheet": {
-      "Character": "MFA Character Sheet"
+      "Character": "MFA Character Sheet",
+      "Item": "MFA Item Sheet"
     },
     "Tab": {
       "core": "Core",
@@ -194,6 +201,52 @@
       "cp": "CP",
       "sp": "SP",
       "gp": "GP"
+    },
+    "Item": {
+      "Name": "Name",
+      "Quantity": "Quantity",
+      "WeightEach": "Weight each (lb.)",
+      "CostEach": "Cost each (cp)",
+      "Each": "Each",
+      "Properties": "Properties",
+      "ArmorClass": "Armor class, as printed",
+      "ACBase": "Base AC",
+      "ACDex": "Adds Dex modifier",
+      "ACMaxDex": "Dex at most",
+      "ACShield": "Shield bonus",
+      "ACOpponents": "Against opponents",
+      "Stealth": "Stealth",
+      "Rest": "Good rest in it",
+      "Arcane": "Arcane casting",
+      "Group": "Group",
+      "Bundle": "Sold in",
+      "Uses": "Uses",
+      "UsesLeft": "Uses left",
+      "LightSource": "Light source",
+      "Bright": "Bright (ft.)",
+      "Dim": "Dim beyond (ft.)",
+      "Minutes": "Burns (minutes)",
+      "Fuel": "Fuel",
+      "Shape": {
+        "Label": "Shape",
+        "radius": "Radius",
+        "cone": "Cone"
+      },
+      "Container": "Container",
+      "Capacity": "Holds",
+      "Tier": "Tier",
+      "Cantrip": "Cantrip",
+      "TierN": "Tier {tier}",
+      "School": "School",
+      "Lists": "Spell lists",
+      "CastingTime": "Casting time",
+      "CastingTimeHint": "A number of segments, or a time such as 1 minute",
+      "Duration": "Duration",
+      "Components": "Components",
+      "Materials": "Materials",
+      "Concentration": "Concentration",
+      "Ritual": "Ritual",
+      "HigherTiers": "At higher tiers"
     }
   }
 }

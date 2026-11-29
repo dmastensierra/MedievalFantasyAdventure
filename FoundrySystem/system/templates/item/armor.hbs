@@ -1,0 +1,25 @@
+<section class="mfa-item-details">
+  <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.ArmorClass"}}</span>
+    <input type="text" name="system.acText" value="{{system.acText}}"></label>
+  <div class="mfa-item-row">
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.ACBase"}}</span>
+      <input type="number" name="system.ac.base" value="{{system.ac.base}}" min="0" step="1" inputmode="numeric"></label>
+    <label class="mfa-check"><input type="checkbox" name="system.ac.dex"{{#if system.ac.dex}} checked{{/if}}>
+      {{localize "MFA.Item.ACDex"}}</label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.ACMaxDex"}}</span>
+      <input type="number" name="system.ac.maxDex" value="{{system.ac.maxDex}}" min="0" step="1" inputmode="numeric"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.ACShield"}}</span>
+      <input type="number" name="system.ac.shield" value="{{system.ac.shield}}" min="0" step="1" inputmode="numeric"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.ACOpponents"}}</span>
+      <input type="number" name="system.ac.opponents" value="{{system.ac.opponents}}" min="0" step="1" inputmode="numeric"></label>
+  </div>
+  <div class="mfa-item-row">
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Stealth"}}</span>
+      <input type="text" name="system.stealth" value="{{system.stealth}}"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Rest"}}</span>
+      <input type="text" name="system.rest" value="{{system.rest}}"></label>
+    <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Arcane"}}</span>
+      <input type="text" name="system.arcane" value="{{system.arcane}}"></label>
+  </div>
+  {{> "systems/mfa/templates/item/carried.hbs"}}
+</section>

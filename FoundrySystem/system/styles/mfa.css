@@ -43,6 +43,9 @@
   --mfa-big-value-size: 24px;
   --mfa-field-height: 26px;     /* text boxes match the dropdowns */
   --mfa-radius: 16px;
+
+  /* Behind portraits and item images: Foundry's own icons are white, made for dark backgrounds. */
+  --mfa-image-bg: #4a4d52;
 }
 
 .theme-dark .application.mfa,
@@ -316,7 +319,7 @@
   height: 120px;
   object-fit: cover;
   border: 1px solid var(--mfa-border);
-  background: var(--mfa-bg);
+  background: var(--mfa-image-bg);
   cursor: pointer;
 }
 
@@ -979,4 +982,118 @@
   padding: 2px 4px;
   line-height: normal;
   font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Item sheet                                                       */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet.item .window-content {
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.mfa.sheet.item .mfa-label {
+  text-align: left;
+}
+
+.mfa.sheet .mfa-item-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mfa.sheet .mfa-item-img {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--mfa-border);
+  background: var(--mfa-image-bg);
+  cursor: pointer;
+}
+
+.mfa.sheet .mfa-item-title {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mfa.sheet .mfa-item-name {
+  height: auto;
+  font-size: var(--mfa-big-value-size);
+}
+
+.mfa.sheet :is(.mfa-item-details, .mfa-item-description) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mfa.sheet .mfa-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.mfa.sheet.item .mfa-item-row > .mfa-field {
+  flex: 1 1 90px;
+}
+
+.mfa.sheet.item .mfa-item-row > .mfa-grow {
+  flex: 3 1 160px;
+}
+
+.mfa.sheet .mfa-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--mfa-field-height);
+}
+
+.mfa.sheet .mfa-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-item-note {
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}
+
+.mfa.sheet.item fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--mfa-border);
+  border-radius: 6px;
+}
+
+.mfa.sheet.item legend label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-item-description prose-mirror {
+  min-height: 160px;
+}
+
+.mfa.sheet .mfa-item-text {
+  line-height: 1.4;
+}
+
+.mfa.sheet .mfa-item-subheading {
+  margin: 6px 0 0;
+  border-bottom: 1px solid var(--mfa-border);
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
 }

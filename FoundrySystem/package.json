@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "node tools/build-data.mjs",
+    "packs": "node tools/build-packs.mjs",
     "watch": "node --watch-path=../Rules/data --watch-path=tools --watch-path=system/module/rules tools/build-data.mjs",
     "test": "node --test \"test/**/*.test.mjs\"",
     "link": "pwsh -NoProfile -File tools/link.ps1",

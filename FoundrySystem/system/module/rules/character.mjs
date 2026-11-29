@@ -177,7 +177,8 @@ export function deriveCharacter(system, rules) {
       core: (system.skills?.core ?? []).map(deriveSkill),
       ancillary: (system.skills?.ancillary ?? []).map(deriveSkill)
     },
-    initiative: {total: (abilities.dex.mod ?? 0) + (system.initiative?.bonus ?? 0)},
+    // Exhaustion slows initiative as it does every other check.
+    initiative: {total: (abilities.dex.mod ?? 0) + (system.initiative?.bonus ?? 0) - checkPenalty},
     speed: {combat, movement: combat * MOVEMENT_MULTIPLIER},
     ac: {total: (system.ac?.value ?? 10) + modifiers.ac},
     attacks,

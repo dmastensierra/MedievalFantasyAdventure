@@ -47,7 +47,10 @@ export default class AttackConfig extends HandlebarsApplicationMixin(Application
 
   /** @override */
   static PARTS = {
-    form: {template: "systems/mfa/templates/apps/attack-config.hbs"}
+    form: {
+      template: "systems/mfa/templates/apps/attack-config.hbs",
+      templates: ["systems/mfa/templates/actor/character/core/options.hbs"]
+    }
   };
 
   /** The attack being set up, or undefined once it is deleted. */
