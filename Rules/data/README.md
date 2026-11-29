@@ -26,6 +26,7 @@ the source for wording; each file's header lists its fields.
 | `races.yaml` | speed, darkvision, ability limits and increases, class restrictions | `src/03-races.md` |
 | `gear.yaml` | adventuring gear and tools, with light sources, containers and bundles | |
 | `encumbrance.yaml` | carrying capacity and encumbrance levels | |
+| `alignments.yaml` | the nine alignments a character can take | `src/08-alignment.md` |
 
 `npm test` in `FoundrySystem/` compares each file with its chapter wherever
 both state a value, so a change to one without the other is caught.

@@ -1,0 +1,53 @@
+<section class="mfa-block mfa-combat">
+  <div class="mfa-combat-top">
+    <div class="mfa-initiative">
+      <div class="mfa-initiative-shape">
+        <output class="mfa-initiative-value">{{initiative}}</output>
+        <span class="mfa-label">{{localize "MFA.Combat.Initiative"}}</span>
+      </div>
+    </div>
+    <div class="mfa-speeds">
+      <div class="mfa-speed">
+        <output class="mfa-box mfa-speed-value">{{combatSpeed}}'</output>
+        <span>{{localize "MFA.Combat.CombatSpeed"}}</span>
+      </div>
+      <div class="mfa-speed">
+        <output class="mfa-box mfa-speed-value">{{movementSpeed}}'</output>
+        <span>{{localize "MFA.Combat.MovementSpeed"}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mfa-combat-mid">
+    <label class="mfa-ac">
+      <svg class="mfa-shield" viewBox="0 0 100 112" aria-hidden="true">
+        <path d="M50 4 L94 18 C94 64 78 92 50 108 C22 92 6 64 6 18 Z"/>
+      </svg>
+      <span class="mfa-label">{{localize "MFA.Combat.ArmorClass"}}</span>
+      <input class="mfa-ac-value" type="number" name="system.ac.value" value="{{ac}}" step="1" inputmode="numeric">
+    </label>
+
+    <div class="mfa-hp">
+      <label class="mfa-hp-max">
+        <span class="mfa-label">{{localize "MFA.Combat.HPMax"}}</span>
+        <input class="mfa-fit" type="number" name="system.hp.max" value="{{hp.max}}" min="0" step="1" inputmode="numeric">
+      </label>
+      <label class="mfa-hp-current">
+        <input class="mfa-fit" type="number" name="system.hp.value" value="{{hp.value}}" step="1" inputmode="numeric">
+        <span class="mfa-label">{{localize "MFA.Combat.CurrentHP"}}</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="mfa-adjustments">
+    <label><input type="number" name="system.initiative.bonus" value="{{initiativeBonus}}" step="1" inputmode="numeric">
+      <span class="mfa-label">{{localize "MFA.Combat.InitiativeBonus"}}</span></label>
+    <label><input type="number" name="system.speed.bonus" value="{{speedBonus}}" step="5" inputmode="numeric">
+      <span class="mfa-label">{{localize "MFA.Combat.SpeedBonus"}}</span></label>
+    <label><input type="number" name="system.exhaustion" value="{{exhaustion}}" min="0" max="6" step="1" inputmode="numeric">
+      <span class="mfa-label">{{localize "MFA.Combat.Exhaustion"}}</span></label>
+  </div>
+
+  <p class="mfa-later">Attacks, spellcasting and global modifiers arrive in Phase 5.</p>
+  <h3 class="mfa-block-title">{{localize "MFA.Block.Combat"}}</h3>
+</section>

@@ -81,7 +81,14 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       ac: new SchemaField({value: integer(10)}),
       initiative: new SchemaField({bonus: integer(0)}),
       speed: new SchemaField({bonus: integer(0)}),
-      exhaustion: integer(0, {min: 0, max: 6})
+      exhaustion: integer(0, {min: 0, max: 6}),
+
+      // Inventory block: coins carried (Requirements: Inventory Block 2-3)
+      coins: new SchemaField({
+        cp: integer(0, {min: 0}),
+        sp: integer(0, {min: 0}),
+        gp: integer(0, {min: 0})
+      })
     };
   }
 

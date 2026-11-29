@@ -93,6 +93,18 @@ export function parseClassesChapter(text) {
 }
 
 /**
+ * 08-alignment.md: alignments the chapter gives an abbreviation for,
+ * from lines like `**Lawful good** (LG) creatures ...`.
+ * @returns {{name: string, abbreviation: string}[]}
+ */
+export function parseAlignments(text) {
+  return lines(text).flatMap(line => {
+    const m = line.match(/^\*\*(.+?)\*\*\s*\((\w+)\)/);
+    return m ? [{name: m[1].trim(), abbreviation: m[2]}] : [];
+  });
+}
+
+/**
  * 03-races.md: base movement speed by race heading.
  * @returns {Record<string, number>}  keyed by race name
  */

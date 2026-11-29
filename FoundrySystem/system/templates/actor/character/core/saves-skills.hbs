@@ -1,0 +1,51 @@
+<section class="mfa-block mfa-saves-skills">
+  <div class="mfa-saves">
+    {{#each saves}}
+    <label class="mfa-save">
+      <input type="checkbox" name="{{name}}"{{#if proficient}} checked{{/if}}>
+      <output class="mfa-save-total">{{total}}</output>
+      <span>{{label}}</span>
+    </label>
+    {{/each}}
+    <span class="mfa-subtitle">{{localize "MFA.Block.SavingThrows"}}</span>
+  </div>
+
+  <div class="mfa-skill-head">
+    <span class="mfa-vertical">{{localize "MFA.Skill.Class"}}</span>
+    <span class="mfa-vertical">{{localize "MFA.Skill.Expert"}}</span>
+    <span class="mfa-skill-head-name">{{localize "MFA.Skill.Skill"}}</span>
+    <span class="mfa-skill-head-mods">{{localize "MFA.Skill.Modifiers"}}</span>
+  </div>
+
+  <ol class="mfa-skills mfa-skills-core">
+    {{#each skills.core}}
+    <li class="mfa-skill">
+      <input type="checkbox" name="{{prefix}}.classSkill"{{#if classSkill}} checked{{/if}} aria-label="{{localize "MFA.Skill.Class"}}">
+      <input type="checkbox" name="{{prefix}}.expertise"{{#if expertise}} checked{{/if}} aria-label="{{localize "MFA.Skill.Expert"}}">
+      <select class="mfa-fit" name="{{name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" this}}</select>
+      {{#each cells}}<span class="mfa-skill-ability">{{label}}</span><output class="mfa-box">{{total}}</output>{{/each}}
+    </li>
+    {{/each}}
+  </ol>
+  <div class="mfa-subtitle">
+    {{localize "MFA.Block.CoreSkills"}}
+    <button type="button" class="mfa-add" data-action="addSkillRow" data-list="core"
+            data-tooltip="{{localize "MFA.Skill.AddRow"}}" aria-label="{{localize "MFA.Skill.AddRow"}}">+</button>
+  </div>
+
+  <ol class="mfa-skills mfa-skills-ancillary">
+    {{#each skills.ancillary}}
+    <li class="mfa-skill">
+      <select class="mfa-fit" name="{{name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" this}}</select>
+      {{#each cells}}<span class="mfa-skill-ability">{{label}}</span><output class="mfa-box">{{total}}</output>{{/each}}
+    </li>
+    {{/each}}
+  </ol>
+  <div class="mfa-subtitle">
+    {{localize "MFA.Block.AncillarySkills"}}
+    <button type="button" class="mfa-add" data-action="addSkillRow" data-list="ancillary"
+            data-tooltip="{{localize "MFA.Skill.AddRow"}}" aria-label="{{localize "MFA.Skill.AddRow"}}">+</button>
+  </div>
+
+  <h3 class="mfa-block-title">{{localize "MFA.Block.SavesAndSkills"}}</h3>
+</section>

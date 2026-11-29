@@ -9,7 +9,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {existsSync} from "node:fs";
-import {readFile} from "node:fs/promises";
+import {readFile, readdir} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
@@ -22,18 +22,35 @@ globalThis.foundry = {
   }
 };
 const {CharacterSheet} = await import("../system/module/sheets/_module.mjs");
+const {COIN_KEYS} = await import("../system/module/sheets/core-context.mjs");
 const {MFA} = await import("../system/module/config.mjs");
 const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
 
 /** Look up a dotted key in the nested language file. */
 const translate = key => key.split(".").reduce((node, part) => node?.[part], lang);
 
-test("every template part exists", () => {
-  const missing = Object.entries(CharacterSheet.PARTS)
-    .map(([id, part]) => [id, part.template])
-    .filter(([, template]) => template.startsWith("systems/mfa/"))
-    .filter(([, template]) => !existsSync(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length))));
+/** Every file under a folder, as paths relative to the system folder. */
+async function filesUnder(folder) {
+  const entries = await readdir(path.join(SYSTEM_DIR, folder), {recursive: true, withFileTypes: true});
+  return entries.filter(e => e.isFile()).map(e => path.relative(SYSTEM_DIR, path.join(e.parentPath, e.name)));
+}
+
+test("every template and partial the sheet loads exists", () => {
+  const templates = Object.values(CharacterSheet.PARTS).flatMap(part => [part.template, ...(part.templates ?? [])]);
+  const missing = templates
+    .filter(template => template.startsWith("systems/mfa/"))
+    .filter(template => !existsSync(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length))));
   assert.deepEqual(missing, []);
+});
+
+test("every partial a template includes is loaded by the sheet", async () => {
+  const loaded = new Set(Object.values(CharacterSheet.PARTS).flatMap(part => part.templates ?? []));
+  const included = new Set();
+  for ( const file of await filesUnder("templates") ) {
+    const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
+    for ( const m of source.matchAll(/\{\{>\s*"([^"]+)"/g) ) included.add(m[1]);
+  }
+  assert.deepEqual([...included].filter(p => !loaded.has(p)), []);
 });
 
 test("every tab has a template part and a translated label", () => {
@@ -45,9 +62,22 @@ test("every tab has a template part and a translated label", () => {
   }
 });
 
-test("labels used in code are translated", async () => {
+test("every label in the templates is translated", async () => {
+  const keys = [];
+  for ( const file of await filesUnder("templates") ) {
+    const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
+    keys.push(...[...source.matchAll(/localize\s+"([^"]+)"/g)].map(m => m[1]));
+  }
+  assert.ok(keys.length > 10, "found the template labels");
+  assert.deepEqual(keys.filter(k => typeof translate(k) !== "string"), []);
+});
+
+test("every label in the code is translated", async () => {
   const keys = Object.values(MFA.abilities).flatMap(a => [a.label, a.abbreviation]);
-  const entry = await readFile(path.join(SYSTEM_DIR, "mfa.mjs"), "utf8");
-  keys.push(...[...entry.matchAll(/"(MFA\.[\w.]+)"/g)].map(m => m[1]));
+  keys.push(...COIN_KEYS.map(k => `MFA.Coin.${k}`));
+  for ( const file of ["mfa.mjs", "module/sheets/core-context.mjs"] ) {
+    const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
+    keys.push(...[...source.matchAll(/"(MFA\.[\w.]+)"/g)].map(m => m[1]));
+  }
   assert.deepEqual(keys.filter(k => typeof translate(k) !== "string"), []);
 });

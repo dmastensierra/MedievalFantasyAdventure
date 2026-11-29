@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import {loadRulesData} from "../tools/lib/rules-data.mjs";
 import {abilityModifier} from "../system/module/rules/abilities.mjs";
 import {
-  parseAbilityModifierTable, parseClassesChapter, parseProficiencyTable, parseRaceSpeeds,
+  parseAbilityModifierTable, parseAlignments, parseClassesChapter, parseProficiencyTable, parseRaceSpeeds,
   parseSkillsChapter, readChapter
 } from "./helpers/chapters.mjs";
 
@@ -128,6 +128,16 @@ describe("classes.yaml and src/05-classes.md", async () => {
       }
     }
     assert.deepEqual(problems, []);
+  });
+});
+
+describe("alignments.yaml and src/08-alignment.md", async () => {
+  const chapter = parseAlignments(await readChapter("08-alignment.md"));
+
+  test("the same alignments, with the same abbreviations", () => {
+    assert.ok(chapter.length >= 9, `found ${chapter.length} alignments; has the chapter's format changed?`);
+    const yaml = Object.values(data.alignments).map(a => `${a.name.toLowerCase()} (${a.abbreviation})`).sort();
+    assert.deepEqual(yaml, chapter.map(a => `${a.name.toLowerCase()} (${a.abbreviation})`).sort());
   });
 });
 

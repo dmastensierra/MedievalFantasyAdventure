@@ -1,0 +1,17 @@
+# Alignments, for the character sheet's dropdown.
+#
+# From src/08-alignment.md; FoundrySystem/test checks that every alignment
+# the chapter gives an abbreviation for is here with the same abbreviation.
+# "Unaligned" is left out: the chapter reserves it for creatures that cannot
+# make a moral choice, which player characters can.
+
+alignments:
+  - { name: Lawful Good, abbreviation: LG }
+  - { name: Neutral Good, abbreviation: NG }
+  - { name: Chaotic Good, abbreviation: CG }
+  - { name: Lawful Neutral, abbreviation: LN }
+  - { name: Neutral, abbreviation: N }
+  - { name: Chaotic Neutral, abbreviation: CN }
+  - { name: Lawful Evil, abbreviation: LE }
+  - { name: Neutral Evil, abbreviation: NE }
+  - { name: Chaotic Evil, abbreviation: CE }

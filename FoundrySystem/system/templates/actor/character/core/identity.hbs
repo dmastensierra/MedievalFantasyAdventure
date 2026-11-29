@@ -1,0 +1,39 @@
+<section class="mfa-block mfa-identity">
+  <img class="mfa-portrait" src="{{img}}" alt="{{localize "MFA.Field.Portrait"}}"
+       data-action="editImage" data-edit="img" data-tooltip="{{localize "MFA.Field.Portrait"}}">
+
+  <div class="mfa-identity-fields">
+    <div class="mfa-identity-top">
+      <label class="mfa-field mfa-name">
+        <input class="mfa-fit" type="text" name="name" value="{{name}}">
+        <span class="mfa-label">{{localize "MFA.Field.CharacterName"}}</span>
+      </label>
+      <label class="mfa-field mfa-race">
+        <select class="mfa-fit" name="{{race.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" race}}</select>
+        <span class="mfa-label">{{localize "MFA.Field.Race"}}</span>
+      </label>
+    </div>
+
+    <div class="mfa-identity-classes">
+      {{#each classes}}
+      <label class="mfa-field mfa-class">
+        <select class="mfa-fit" name="{{name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" this}}</select>
+        <span class="mfa-label">{{localize "MFA.Field.Class"}}</span>
+      </label>
+      <label class="mfa-field mfa-level">
+        <input class="mfa-fit" type="number" name="{{levelName}}" value="{{level}}" min="0" step="1" inputmode="numeric">
+        <span class="mfa-label">{{localize "MFA.Field.Level"}}</span>
+      </label>
+      {{/each}}
+      <label class="mfa-field mfa-xp">
+        <input class="mfa-fit" type="number" name="system.xp" value="{{xp}}" min="0" step="1" inputmode="numeric">
+        <span class="mfa-label">{{localize "MFA.Field.Experience"}}</span>
+      </label>
+    </div>
+
+    <label class="mfa-alignment">
+      <span class="mfa-inline-label">{{localize "MFA.Field.Alignment"}}:</span>
+      <select class="mfa-fit" name="{{alignment.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" alignment}}</select>
+    </label>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+<section class="mfa-block mfa-inventory">
+  <div class="mfa-coins">
+    {{#each coins}}
+    <label class="mfa-coin mfa-coin-{{key}}">
+      <input class="mfa-fit" type="number" name="{{name}}" value="{{value}}" min="0" step="1" inputmode="numeric">
+      <span class="mfa-label">{{label}}</span>
+    </label>
+    {{/each}}
+  </div>
+
+  <p class="mfa-later">Carried items arrive in Phase 8.</p>
+  <h3 class="mfa-block-title">{{localize "MFA.Block.Inventory"}}</h3>
+</section>

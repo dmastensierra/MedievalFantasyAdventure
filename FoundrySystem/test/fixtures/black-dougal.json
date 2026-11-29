@@ -45,6 +45,7 @@
     "ac": {"value": 13},
     "initiative": {"bonus": 0},
     "speed": {"bonus": 0},
-    "exhaustion": 0
+    "exhaustion": 0,
+    "coins": {"cp": 26, "sp": 371, "gp": 296}
   }
 }

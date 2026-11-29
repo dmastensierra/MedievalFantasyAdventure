@@ -1,0 +1,14 @@
+<div class="mfa-selection">
+  <fieldset class="mfa-toggles">
+    <legend class="mfa-visually-hidden">{{localize "MFA.Roll.Audience"}}</legend>
+    {{#each audience}}
+    <label class="mfa-toggle"><input type="radio" name="{{name}}" value="{{value}}"{{#if checked}} checked{{/if}}><span>{{label}}</span></label>
+    {{/each}}
+  </fieldset>
+  <fieldset class="mfa-toggles">
+    <legend class="mfa-visually-hidden">{{localize "MFA.Roll.Mode"}}</legend>
+    {{#each advantage}}
+    <label class="mfa-toggle"><input type="radio" name="{{name}}" value="{{value}}"{{#if checked}} checked{{/if}}><span>{{label}}</span></label>
+    {{/each}}
+  </fieldset>
+</div>

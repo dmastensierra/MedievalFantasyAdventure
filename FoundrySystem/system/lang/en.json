@@ -21,6 +21,55 @@
       "int": {"long": "Intelligence", "abbr": "Int"},
       "wis": {"long": "Wisdom", "abbr": "Wis"},
       "cha": {"long": "Charisma", "abbr": "Chr"}
+    },
+    "Field": {
+      "Portrait": "Portrait: click to change",
+      "CharacterName": "Character Name",
+      "Race": "Race",
+      "Class": "Class",
+      "Level": "Lvl",
+      "Experience": "Experience",
+      "Alignment": "Alignment"
+    },
+    "Roll": {
+      "Audience": "Who sees rolls",
+      "Public": "Public",
+      "Judge": "To Judge",
+      "Mode": "Advantage",
+      "Advantage": "Advantage",
+      "Normal": "Normal",
+      "Disadvantage": "Disadvantage"
+    },
+    "Block": {
+      "SavingThrows": "Saving Throws",
+      "CoreSkills": "Core Skills",
+      "AncillarySkills": "Ancillary Skills",
+      "SavesAndSkills": "Saves and Skills",
+      "Combat": "Combat",
+      "Inventory": "Inventory"
+    },
+    "Skill": {
+      "Class": "Class",
+      "Expert": "Expert",
+      "Skill": "Skill",
+      "Modifiers": "Modifiers",
+      "AddRow": "Add a row"
+    },
+    "Combat": {
+      "Initiative": "Initiative",
+      "CombatSpeed": "Combat Speed",
+      "MovementSpeed": "Movement Speed",
+      "ArmorClass": "Armor Class",
+      "HPMax": "HP Max",
+      "CurrentHP": "Current Hit Points",
+      "InitiativeBonus": "Initiative bonus",
+      "SpeedBonus": "Speed bonus",
+      "Exhaustion": "Exhaustion"
+    },
+    "Coin": {
+      "cp": "CP",
+      "sp": "SP",
+      "gp": "GP"
     }
   }
 }

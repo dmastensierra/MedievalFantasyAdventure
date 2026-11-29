@@ -1,50 +1,10 @@
-<section class="tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
-  <div class="mfa-placeholder">
-    <label class="mfa-field">
-      <input class="mfa-value" type="text" name="name" value="{{actor.name}}">
-      <span class="mfa-label">Character Name</span>
-    </label>
-
-    <p>The Core tab layout arrives in Phase 3. Until then this tab shows what the system calculates.
-       To fill it in, right-click this character in the Actors sidebar, choose <em>Import Data</em>,
-       and pick <code>FoundrySystem/test/fixtures/black-dougal.json</code>.</p>
-
-    <h3>Calculated values</h3>
-    <p>Level {{calculated.level}}, proficiency {{calculated.proficiency}}.
-       Initiative {{calculated.initiative}}, combat speed {{calculated.speed.combat}}',
-       movement speed {{calculated.speed.movement}}'. AC {{calculated.ac}},
-       hit points {{calculated.hp.value}} of {{calculated.hp.max}}.</p>
-
-    <table class="mfa-calculated">
-      <thead><tr><th>Ability</th><th>Score</th><th>Modifier</th><th>Save</th></tr></thead>
-      <tbody>
-        {{#each calculated.abilities}}
-        <tr>
-          <td>{{label}}</td><td>{{score}}</td><td>{{mod}}</td>
-          <td>{{save}}{{#if proficient}} (proficient){{/if}}</td>
-        </tr>
-        {{/each}}
-      </tbody>
-    </table>
-
-    {{#if calculated.skills.length}}
-    <table class="mfa-calculated">
-      <thead><tr><th>Skill</th><th>Totals</th></tr></thead>
-      <tbody>
-        {{#each calculated.skills}}<tr><td>{{name}}</td><td>{{values}}</td></tr>{{/each}}
-      </tbody>
-    </table>
-    {{/if}}
-
-    {{#each calculated.spellcasting}}<p>{{this}}</p>{{/each}}
-
-    <h3>Rules data loaded</h3>
-    <ul>
-      <li>{{rulesSummary.coreSkills}} core and {{rulesSummary.ancillarySkills}} ancillary skills</li>
-      <li>Classes: {{rulesSummary.classes}}</li>
-      <li>Races: {{rulesSummary.races}}</li>
-      <li>Proficiency and expertise for levels 1&ndash;{{rulesSummary.levels}}</li>
-      <li>{{rulesSummary.items}} armor, weapon, gear and tool entries</li>
-    </ul>
+<section class="tab mfa-core {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  {{> "systems/mfa/templates/actor/character/core/identity.hbs" core.identity}}
+  {{> "systems/mfa/templates/actor/character/core/selection.hbs" core.selection}}
+  {{> "systems/mfa/templates/actor/character/core/attributes.hbs" core}}
+  <div class="mfa-columns">
+    {{> "systems/mfa/templates/actor/character/core/saves-skills.hbs" core}}
+    {{> "systems/mfa/templates/actor/character/core/combat.hbs" core.combat}}
+    {{> "systems/mfa/templates/actor/character/core/inventory.hbs" core}}
   </div>
 </section>

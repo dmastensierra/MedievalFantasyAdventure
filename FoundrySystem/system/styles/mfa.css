@@ -6,23 +6,41 @@
  * and on an individual sheet when the user picks a theme for that sheet in
  * Sheet Configuration; the sheet's own class wins.
  *
- * Text colors meet WCAG AA contrast (4.5:1) against the backgrounds they sit on.
+ * Text meets WCAG AA contrast (4.5:1) against what it sits on; block and
+ * field borders meet the 3:1 minimum for interface parts. The mockup's
+ * bright blue and red are darkened to reach that with white text.
  */
 
+/* ---------------------------------------------------------------- */
+/*  Tokens                                                           */
+/* ---------------------------------------------------------------- */
+
 .mfa.sheet {
-  --mfa-bg: #fbfaf7;
-  --mfa-surface: #ffffff;
+  --mfa-bg: #f4f3ef;            /* behind the blocks */
+  --mfa-surface: #ffffff;       /* blocks and fields */
   --mfa-text: #1c1c1e;
-  --mfa-muted: #55555a;
-  --mfa-border: #8a8a90;
+  --mfa-muted: #55555a;         /* labels */
+  --mfa-border: #8a8a90;        /* fields */
+  --mfa-border-strong: #3a3a3c; /* blocks and value boxes */
   --mfa-accent: #0b62c4;        /* tabs, focus: 5.9:1 with white */
   --mfa-on-accent: #ffffff;
-  --mfa-selected: #b3261e;      /* chosen toggle (Public, Normal): 6.5:1 with white */
+  --mfa-selected: #b3261e;      /* chosen toggle: 6.5:1 with white */
   --mfa-on-selected: #ffffff;
 
+  /* Coins keep their metal colors in both themes, with dark text on them. */
+  --mfa-coin-text: #1c1c1e;
+  --mfa-cp: #f6c9a3;
+  --mfa-cp-edge: #a8662e;
+  --mfa-sp: #e4e4e4;
+  --mfa-sp-edge: #7d7d7d;
+  --mfa-gp: #ffd84d;
+  --mfa-gp-edge: #a37f00;
+
   --mfa-label-size: 12px;       /* Requirements, Appearance 3 */
-  --mfa-value-size: 16px;       /* Appearance 4; never below 12px (Appearance 6) */
-  --mfa-radius: 8px;
+  --mfa-value-size: 16px;       /* Appearance 4; fit-text.mjs never goes below 12px */
+  --mfa-big-value-size: 24px;
+  --mfa-field-height: 26px;     /* text boxes match the dropdowns */
+  --mfa-radius: 16px;
 }
 
 .theme-dark .mfa.sheet,
@@ -31,7 +49,8 @@
   --mfa-surface: #2a2c30;
   --mfa-text: #ecebe8;
   --mfa-muted: #b4b2ad;
-  --mfa-border: #6b6e74;
+  --mfa-border: #787b82;
+  --mfa-border-strong: #a3a6ac;
   --mfa-accent: #5aa9ff;
   --mfa-on-accent: #10151c;
   --mfa-selected: #b3261e;
@@ -40,25 +59,34 @@
 
 /* After the dark rules: a sheet set to light stays light in a dark interface. */
 .mfa.sheet.theme-light {
-  --mfa-bg: #fbfaf7;
+  --mfa-bg: #f4f3ef;
   --mfa-surface: #ffffff;
   --mfa-text: #1c1c1e;
   --mfa-muted: #55555a;
   --mfa-border: #8a8a90;
+  --mfa-border-strong: #3a3a3c;
   --mfa-accent: #0b62c4;
   --mfa-on-accent: #ffffff;
 }
 
+/* ---------------------------------------------------------------- */
+/*  Frame, tabs and shared pieces                                    */
+/* ---------------------------------------------------------------- */
+
 .mfa.sheet .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
   background: var(--mfa-bg);
   color: var(--mfa-text);
-  padding: 0;
 }
 
-/* Tabs across the top, as in the mockup. */
 .mfa.sheet nav.sheet-tabs {
+  flex: 0 0 auto;
   justify-content: flex-start;
   gap: 4px;
+  margin: 0;
   padding: 4px 8px 0;
   border-bottom: 4px solid var(--mfa-accent);
 }
@@ -84,55 +112,587 @@
 }
 
 .mfa.sheet section.tab {
-  padding: 12px 16px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px;
 }
 
-/* A labelled value: the value above, its label beneath, as in the mockup. */
+.mfa.sheet section.mfa-core.active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/*
+ * Fields: values at 16px, on the surface color, all one height. Foundry sets
+ * text boxes' line-height to its own field height, which dropdowns ignore, so
+ * line-height is reset to keep boxes and dropdowns level. :where() keeps this
+ * rule's specificity low, so the rules for particular fields below override it.
+ */
+.mfa.sheet :where(input[type="text"], input[type="number"], select) {
+  height: var(--mfa-field-height);
+  min-height: 0;
+  line-height: normal;
+  padding: 1px 4px;
+  border: 1px solid var(--mfa-border);
+  border-radius: 4px;
+  background: var(--mfa-surface);
+  color: var(--mfa-text);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: var(--mfa-value-size);
+}
+
+.mfa.sheet select option {
+  background: var(--mfa-surface);
+  color: var(--mfa-text);
+}
+
+/* Number boxes: centered, without spinner arrows taking room from the digits. */
+.mfa.sheet input[type="number"] {
+  appearance: textfield;
+  text-align: center;
+}
+
+.mfa.sheet input[type="number"]::-webkit-inner-spin-button,
+.mfa.sheet input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.mfa.sheet :is(input, select, button):focus-visible {
+  outline: 2px solid var(--mfa-accent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+/*
+ * Foundry draws checkboxes from variables set on the input itself. Ticked
+ * boxes use the accent color, as in the mockup.
+ */
+.mfa.sheet input[type="checkbox"] {
+  --checkbox-size: 16px;
+  --checkbox-background-color: var(--mfa-border);
+  --checkbox-checked-color: var(--mfa-accent);
+  --checkbox-checkmark-color: var(--mfa-on-accent);
+  margin: 0;
+}
+
+/* A rounded, outlined block with its title along the bottom. */
+.mfa.sheet .mfa-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--mfa-surface);
+  border: 1.5px solid var(--mfa-border-strong);
+  border-radius: var(--mfa-radius);
+}
+
+.mfa.sheet .mfa-block-title {
+  margin: auto 0 0;
+  padding-top: 6px;
+  border: none;
+  font-family: inherit;
+  font-size: var(--mfa-label-size);
+  font-weight: normal;
+  text-align: center;
+  color: var(--mfa-text);
+}
+
 .mfa.sheet .mfa-field {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .mfa.sheet .mfa-label {
   font-size: var(--mfa-label-size);
+  line-height: 1.2;
+  color: var(--mfa-muted);
+  text-align: center;
+}
+
+/* A calculated value in an outlined box. */
+.mfa.sheet .mfa-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 24px;
+  border: 1px solid var(--mfa-border-strong);
+  background: var(--mfa-surface);
+  font-size: var(--mfa-value-size);
+}
+
+.mfa.sheet .mfa-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-add {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-later,
+.mfa.sheet .mfa-placeholder {
   color: var(--mfa-muted);
 }
 
-.mfa.sheet .mfa-value {
-  font-size: var(--mfa-value-size);
-  color: var(--mfa-text);
-  background: var(--mfa-surface);
-  border: 1px solid var(--mfa-border);
+.mfa.sheet .mfa-later {
+  margin: 8px 0 0;
+  font-size: var(--mfa-label-size);
+  font-style: italic;
+  text-align: center;
 }
 
 .mfa.sheet .mfa-placeholder {
-  max-width: 640px;
   font-size: var(--mfa-value-size);
-  line-height: 1.4;
 }
 
-.mfa.sheet .mfa-placeholder h3 {
-  margin-top: 1em;
-  border-bottom: 1px solid var(--mfa-border);
+.mfa.sheet .mfa-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.mfa.sheet table.mfa-calculated {
-  width: auto;
-  margin: 8px 0;
-  border-collapse: collapse;
-  background: var(--mfa-surface);
+/* ---------------------------------------------------------------- */
+/*  Row 1: identity                                                  */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet .mfa-identity {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
 }
 
-.mfa.sheet table.mfa-calculated th,
-.mfa.sheet table.mfa-calculated td {
-  padding: 2px 12px;
+.mfa.sheet .mfa-portrait {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
   border: 1px solid var(--mfa-border);
+  background: var(--mfa-bg);
+  cursor: pointer;
+}
+
+.mfa.sheet .mfa-identity-fields {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mfa.sheet .mfa-identity-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 24px;
+  align-items: end;
+}
+
+.mfa.sheet .mfa-name input {
+  height: auto;
+  font-size: var(--mfa-big-value-size);
+  border: none;
+  border-bottom: 1px solid var(--mfa-border-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.mfa.sheet .mfa-name .mfa-label {
   text-align: left;
+}
+
+.mfa.sheet .mfa-identity-classes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr) 40px 90px;
+  gap: 6px;
+  align-items: start;
+}
+
+.mfa.sheet .mfa-alignment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mfa.sheet .mfa-alignment select {
+  width: 190px;
+}
+
+.mfa.sheet .mfa-inline-label {
+  font-size: var(--mfa-label-size);
   color: var(--mfa-text);
 }
 
-.mfa.sheet table.mfa-calculated th {
-  font-size: var(--mfa-label-size);
-  color: var(--mfa-muted);
+/* ---------------------------------------------------------------- */
+/*  Row 2: selection toggles                                         */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet .mfa-selection {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 60px;
 }
+
+.mfa.sheet .mfa-toggles {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.mfa.sheet .mfa-toggle {
+  position: relative;
+}
+
+/* The radio button stays in the page for keyboards and screen readers; the label is what shows. */
+.mfa.sheet .mfa-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.mfa.sheet .mfa-toggle span {
+  display: inline-block;
+  min-width: 100px;
+  padding: 3px 12px;
+  border: 1.5px solid var(--mfa-border-strong);
+  border-radius: 8px;
+  background: var(--mfa-surface);
+  color: var(--mfa-text);
+  font-size: var(--mfa-value-size);
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mfa.sheet .mfa-toggle input:checked + span {
+  background: var(--mfa-selected);
+  border-color: var(--mfa-selected);
+  color: var(--mfa-on-selected);
+}
+
+.mfa.sheet .mfa-toggle input:focus-visible + span {
+  outline: 2px solid var(--mfa-accent);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Row 3: attributes                                                */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet .mfa-attributes {
+  flex-direction: row;
+  justify-content: space-around;
+  padding: 8px 10px 6px;
+}
+
+.mfa.sheet .mfa-attribute {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90px;
+}
+
+.mfa.sheet .mfa-attribute-mod {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 46px;
+  border: 1.5px solid var(--mfa-border-strong);
+  background: var(--mfa-surface);
+  font-size: var(--mfa-big-value-size);
+}
+
+/* The score sits in an oval across the bottom edge of the modifier box. */
+.mfa.sheet .mfa-attribute-score {
+  position: relative;
+  width: 44px;
+  margin-top: -13px;
+  border: 1.5px solid var(--mfa-border-strong);
+  border-radius: 50%;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Row 4: three columns                                             */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet .mfa-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Saves and skills */
+
+.mfa.sheet .mfa-saves {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 14px;
+  border: 1.5px solid var(--mfa-border-strong);
+  border-radius: 12px;
+}
+
+.mfa.sheet .mfa-save {
+  display: grid;
+  grid-template-columns: 18px 24px auto;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-save-total {
+  font-size: var(--mfa-value-size);
+  text-align: center;
+}
+
+.mfa.sheet :is(.mfa-skill-head, .mfa-skill) {
+  display: grid;
+  grid-template-columns: 16px 16px minmax(0, 1fr) 26px 24px 26px 24px;
+  gap: 3px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-skills-ancillary .mfa-skill {
+  grid-template-columns: minmax(0, 1fr) 26px 24px 26px 24px;
+}
+
+.mfa.sheet .mfa-skill-head {
+  align-items: end;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-skill-head-name {
+  grid-column: 3;
+  text-align: center;
+}
+
+.mfa.sheet .mfa-skill-head-mods {
+  grid-column: 4 / span 4;
+  text-align: center;
+}
+
+.mfa.sheet .mfa-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  justify-self: center;
+}
+
+.mfa.sheet .mfa-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mfa.sheet .mfa-skill select {
+  width: 100%;
+  min-width: 0;
+}
+
+.mfa.sheet .mfa-skill-ability {
+  font-size: var(--mfa-label-size);
+  text-align: right;
+}
+
+/* Combat */
+
+.mfa.sheet .mfa-combat-top,
+.mfa.sheet .mfa-combat-mid {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mfa.sheet .mfa-combat-mid {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+/* A parallelogram: the box leans, its contents stand up straight. */
+.mfa.sheet .mfa-initiative-shape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 58px;
+  margin-left: 10px;
+  border: 1.5px solid var(--mfa-border-strong);
+  background: var(--mfa-surface);
+  transform: skewX(-15deg);
+}
+
+.mfa.sheet .mfa-initiative-shape > * {
+  transform: skewX(15deg);
+}
+
+.mfa.sheet .mfa-initiative-value {
+  font-size: var(--mfa-big-value-size);
+}
+
+.mfa.sheet .mfa-speeds {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mfa.sheet .mfa-speed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-speed-value {
+  min-width: 38px;
+  height: 32px;
+  padding: 0 3px;
+}
+
+.mfa.sheet .mfa-ac {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84px;
+  height: 94px;
+  padding-top: 22px;
+}
+
+.mfa.sheet .mfa-shield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mfa.sheet .mfa-shield path {
+  fill: var(--mfa-surface);
+  stroke: var(--mfa-border-strong);
+  stroke-width: 5;
+}
+
+.mfa.sheet .mfa-ac .mfa-label {
+  position: relative;
+  color: var(--mfa-text);
+}
+
+/* Values typed straight onto a shape: no box until hovered or focused. */
+.mfa.sheet :is(.mfa-ac-value, .mfa-hp input) {
+  position: relative;
+  border-color: transparent;
+  background: transparent;
+}
+
+.mfa.sheet :is(.mfa-ac-value, .mfa-hp input):is(:hover, :focus) {
+  border-color: var(--mfa-border);
+}
+
+.mfa.sheet .mfa-ac-value {
+  width: 48px;
+  height: auto;
+  font-size: var(--mfa-big-value-size);
+}
+
+.mfa.sheet .mfa-hp {
+  flex: 0 1 130px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px;
+  border: 1.5px solid var(--mfa-border-strong);
+  border-radius: 12px;
+}
+
+.mfa.sheet .mfa-hp-max {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--mfa-border-strong);
+}
+
+.mfa.sheet .mfa-hp-max input {
+  width: 56px;
+}
+
+.mfa.sheet .mfa-hp-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-hp-current input {
+  width: 90px;
+  height: auto;
+  font-size: 28px;
+}
+
+.mfa.sheet .mfa-adjustments {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mfa.sheet .mfa-adjustments label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.mfa.sheet .mfa-adjustments input {
+  width: 44px;
+}
+
+/* Inventory */
+
+.mfa.sheet .mfa-coins {
+  display: flex;
+  justify-content: space-around;
+}
+
+.mfa.sheet .mfa-coin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.mfa.sheet .mfa-coin input {
+  width: 46px;
+  height: 46px;
+  padding: 0 2px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  color: var(--mfa-coin-text);
+}
+
+.mfa.sheet .mfa-coin-cp input { background: var(--mfa-cp); border-color: var(--mfa-cp-edge); }
+.mfa.sheet .mfa-coin-sp input { background: var(--mfa-sp); border-color: var(--mfa-sp-edge); }
+.mfa.sheet .mfa-coin-gp input { background: var(--mfa-gp); border-color: var(--mfa-gp-edge); }

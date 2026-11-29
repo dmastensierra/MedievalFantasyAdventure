@@ -71,7 +71,8 @@ npm test
 | `character` | A character's calculated values: Black Dougal from the Core tab mockup, multiclass proficiency, exhaustion, speed, spellcasting. |
 | `foundry` | `system.json` and the data models validate with Foundry v14's own schemas, loaded from the install without starting Foundry. Also that the generated data is not stale. |
 | `sheet` | Every template and translation the sheet uses exists. |
-| `sheet-render` | Each tab renders, with Foundry's copy of Handlebars in strict mode, from the context the sheet really prepares. A misspelled property fails here rather than showing blank in Foundry. |
+| `sheet-render` | Each tab renders, with Foundry's copy of Handlebars in strict mode, from the context the sheet really prepares, and the Core tab shows Black Dougal as the mockup does. A misspelled property fails here rather than showing blank in Foundry, and a form field whose name is not in the character's data fails here rather than silently not saving. |
+| `theme` | Every text and border color pairing in `mfa.css` meets WCAG AA contrast in both the light and dark themes. |
 
 [`test/fixtures/black-dougal.json`](test/fixtures/black-dougal.json) is the
 mockup's character. To load it into Foundry, right-click a character in the

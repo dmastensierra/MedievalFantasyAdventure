@@ -311,6 +311,18 @@ function buildEncumbrance(doc, problems) {
   };
 }
 
+function buildAlignments(doc, problems) {
+  const file = "alignments.yaml";
+  const alignments = {};
+  for ( const entry of doc?.alignments ?? [] ) {
+    if ( !problems.check(entry.name && entry.abbreviation, file, "alignments", "each entry needs a name and an abbreviation") ) continue;
+    const key = slugify(entry.name);
+    problems.check(!alignments[key], file, entry.name, "listed twice");
+    alignments[key] = {key, name: entry.name, abbreviation: entry.abbreviation};
+  }
+  return alignments;
+}
+
 /* -------------------------------------------- */
 
 /** The YAML files read, by the key they load into. */
@@ -322,7 +334,8 @@ export const DATA_FILES = Object.freeze({
   races: "races.yaml",
   equipment: "equipment.yaml",
   gear: "gear.yaml",
-  encumbrance: "encumbrance.yaml"
+  encumbrance: "encumbrance.yaml",
+  alignments: "alignments.yaml"
 });
 
 /**
@@ -349,9 +362,12 @@ export async function loadRulesData(dir=DATA_DIR) {
   const races = buildRaces(docs.races, skillKeys, classKeys, problems);
   const equipment = buildEquipment(docs.equipment, docs.gear, problems);
   const encumbrance = buildEncumbrance(docs.encumbrance, problems);
+  const alignments = buildAlignments(docs.alignments, problems);
   problems.throwIfAny();
 
-  return {abilityModifiers, proficiency, skills, spellcastingAbilities, classes, races, equipment, encumbrance};
+  return {
+    abilityModifiers, proficiency, skills, spellcastingAbilities, classes, races, alignments, equipment, encumbrance
+  };
 }
 
 /**

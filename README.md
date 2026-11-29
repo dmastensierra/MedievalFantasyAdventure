@@ -65,9 +65,14 @@ Each phase ends with something to try in Foundry.
     2. ~~calculated: total level and proficiency, ability modifiers, saves, each skill's total for each of its attributes, initiative, combat speed and movement speed, and for each casting class its highest tier, spells and cantrips prepared, and casting bonus~~
     3. ~~Black Dougal from the mockup as a test character~~ — [black-dougal.json](FoundrySystem/test/fixtures/black-dougal.json); load it into Foundry with a character's *Import Data*
     4. Check in Foundry: import Black Dougal and compare the placeholder Core tab with the mockup
-3. Core tab layout to match [the mockup](FoundryCharSheet/MFACharSheetCoreTab.png), in light and dark themes
+3. ~~Core tab layout to match [the mockup](FoundryCharSheet/MFACharSheetCoreTab.png), in light and dark themes~~ — done
     1. ~~Human task - initial layout of sheet elements~~ (done enough)
-    2. Create basic sheet (CSS, HTML elements)
+    2. ~~Create basic sheet (CSS, HTML elements)~~ — identity, selection, attributes, saves and skills, combat, and coins; templates in [core/](FoundrySystem/system/templates/actor/character/core/)
+    3. ~~fonts: labels 12px, values 16px and shrinking to fit, never below 12px~~ — [fit-text.mjs](FoundrySystem/system/module/sheets/fit-text.mjs)
+    4. ~~light and dark themes, following each user's Foundry setting or a per-sheet choice in Sheet Configuration~~ — `npm test` checks contrast in both
+    5. ~~alignment list~~ — [alignments.yaml](Rules/data/alignments.yaml)
+    6. Not in the mockup but needed: a row in the combat block for initiative bonus, speed bonus and exhaustion, and a + under each skill list to add rows
+    7. Check in Foundry: press F5, re-import Black Dougal (the fixture now has his coins), and compare with the mockup
 4. Create code to roll when clicking on elements that have rolls associated (Proficiencies, saves, ability check, etc.), plus initiative, death saves and good rest checks
 5. Create code to add and roll attacks: setup dialog, global modifiers, damage, critical hits
 6. Compendiums built from Rules/data: spells, armor, weapons, gear

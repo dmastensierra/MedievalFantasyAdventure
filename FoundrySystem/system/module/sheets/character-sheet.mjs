@@ -1,29 +1,37 @@
-import {ABILITY_KEYS, formatModifier} from "../rules/abilities.mjs";
+import {prepareCoreContext} from "./core-context.mjs";
+import {fitAll, fitText} from "./fit-text.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
 
 const TEMPLATES = "systems/mfa/templates/actor/character";
 
+/** The Core tab's blocks, rendered as partials from core.hbs. */
+const CORE_PARTIALS = ["options", "identity", "selection", "attributes", "saves-skills", "combat", "inventory"]
+  .map(name => `${TEMPLATES}/core/${name}.hbs`);
+
 /**
  * The MFA character sheet: Core, Spells, Possessions and Bio tabs.
  *
- * The tabs are placeholders until Phase 3 lays out the Core tab from
- * FoundryCharSheet/MFACharSheetCoreTab.png.
+ * The Core tab follows FoundryCharSheet/MFACharSheetCoreTab.png; the other
+ * tabs are placeholders until their phases.
  */
 export default class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["mfa", "character"],
-    position: {width: 840, height: 900},
+    position: {width: 860, height: 1000},
     window: {resizable: true},
-    form: {submitOnChange: true}
+    form: {submitOnChange: true},
+    actions: {
+      addSkillRow: CharacterSheet.#onAddSkillRow
+    }
   };
 
   /** @override */
   static PARTS = {
     tabs: {template: "templates/generic/tab-navigation.hbs"},
-    core: {template: `${TEMPLATES}/core.hbs`, scrollable: [""]},
+    core: {template: `${TEMPLATES}/core.hbs`, templates: CORE_PARTIALS, scrollable: [""]},
     spells: {template: `${TEMPLATES}/spells.hbs`, scrollable: [""]},
     possessions: {template: `${TEMPLATES}/possessions.hbs`, scrollable: [""]},
     bio: {template: `${TEMPLATES}/bio.hbs`, scrollable: [""]}
@@ -41,54 +49,9 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   /** @inheritDoc */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
-    const {skills, classes, races, proficiency, equipment} = CONFIG.MFA;
-    const skillList = Object.values(skills);
     context.actor = this.actor;
-    context.rulesSummary = {
-      coreSkills: skillList.filter(s => s.category === "core").length,
-      ancillarySkills: skillList.filter(s => s.category === "ancillary").length,
-      classes: Object.values(classes).map(c => c.name).join(", "),
-      races: Object.values(races).map(r => r.name).join(", "),
-      levels: proficiency.length,
-      items: equipment.armor.length + equipment.weapons.length + equipment.gear.length
-    };
-    context.calculated = this.#prepareCalculated();
+    context.core = prepareCoreContext(this.actor, CONFIG.MFA, key => game.i18n.localize(key));
     return context;
-  }
-
-  /**
-   * The derived values, as text, for the placeholder Core tab. Phase 3 replaces
-   * this with the real layout.
-   */
-  #prepareCalculated() {
-    const system = this.actor.system;
-    const {abilities, classes} = CONFIG.MFA;
-    const localize = key => game.i18n.localize(key);
-    const unset = value => value ?? "not set";
-    return {
-      level: system.level,
-      proficiency: formatModifier(system.proficiency),
-      abilities: ABILITY_KEYS.map(key => ({
-        label: localize(abilities[key].label),
-        score: system.abilities[key].value,
-        mod: formatModifier(system.abilities[key].mod),
-        save: system.abilities[key].save,
-        proficient: system.abilities[key].saveProficient
-      })),
-      skills: [...system.skills.core, ...system.skills.ancillary].filter(row => row.name).map(row => ({
-        name: row.name,
-        values: row.values.map(v => `${localize(abilities[v.ability].abbreviation)} ${v.total}`).join(", ")
-      })),
-      initiative: system.initiative.total,
-      speed: system.speed,
-      ac: system.ac.value,
-      hp: system.hp,
-      spellcasting: system.spellcasting.map(s => {
-        const lists = s.lists.map(l => `${l.list} (${localize(abilities[l.ability].abbreviation)}) ${formatModifier(l.bonus)}`);
-        return `${classes[s.class].name} ${s.level}: highest tier ${unset(s.maxTier)}; prepares ${unset(s.prepared)} `
-          + `spells and ${unset(s.cantrips)} cantrips; casting ${lists.join(", ")}`;
-      })
-    };
   }
 
   /** @inheritDoc */
@@ -96,5 +59,40 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     context = await super._preparePartContext(partId, context, options);
     if ( partId in context.tabs ) context.tab = context.tabs[partId];
     return context;
+  }
+
+  /** @inheritDoc */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    // Refit a value as it is typed or chosen.
+    this.element.addEventListener("input", event => {
+      if ( event.target.matches?.(".mfa-fit") ) fitText(event.target);
+    });
+  }
+
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    fitAll(this.element);
+  }
+
+  /** @inheritDoc */
+  changeTab(tab, group, options) {
+    super.changeTab(tab, group, options);
+    // Values on a tab that was hidden could not be measured until now.
+    fitAll(this.element);
+  }
+
+  /**
+   * Add an empty row to the core or ancillary skills.
+   * @this {CharacterSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target  carries data-list="core" or "ancillary"
+   */
+  static async #onAddSkillRow(event, target) {
+    const list = target.dataset.list;
+    const rows = foundry.utils.deepClone(this.actor._source.system.skills[list]);
+    rows.push({key: "", classSkill: false, expertise: false});
+    await this.actor.update({[`system.skills.${list}`]: rows});
   }
 }
