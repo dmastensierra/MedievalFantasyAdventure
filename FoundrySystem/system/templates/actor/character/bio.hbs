@@ -1,3 +1,37 @@
-<section class="tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
-  <p class="mfa-placeholder">The Bio tab arrives in Phase 8.</p>
+<section class="tab mfa-bio {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  <section class="mfa-block mfa-bio-fields">
+    {{#each bio.fields}}
+    <label class="mfa-field"><input class="mfa-fit" type="text" name="{{name}}" value="{{value}}"><span class="mfa-label">{{label}}</span></label>
+    {{/each}}
+  </section>
+
+  <section class="mfa-block mfa-titles">
+    <h3 class="mfa-section-title">{{localize "MFA.Bio.Titles"}}
+      <button type="button" class="mfa-add" data-action="addTitle" aria-label="{{localize "MFA.Bio.AddTitle"}}"
+              data-tooltip="{{localize "MFA.Bio.AddTitle"}}"><i class="fa-solid fa-plus" inert></i></button>
+    </h3>
+    {{#each bio.titles}}
+    <div class="mfa-title-row" data-index="{{index}}">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Bio.Title"}}</span>
+        <input type="text" name="{{prefix}}.title" value="{{title}}"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Bio.GrantedBy"}}</span>
+        <input type="text" name="{{prefix}}.grantedBy" value="{{grantedBy}}"></label>
+      <button type="button" class="mfa-icon mfa-delete" data-action="deleteTitle" aria-label="{{deleteLabel}}" data-tooltip="{{deleteLabel}}">
+        <i class="fa-solid fa-trash" inert></i></button>
+    </div>
+    {{else}}
+    <p class="mfa-later">{{localize "MFA.Bio.NoTitles"}}</p>
+    {{/each}}
+  </section>
+
+  {{#each bio.texts}}
+  <section class="mfa-block mfa-bio-text">
+    <h3 class="mfa-section-title">{{label}}</h3>
+    {{#if @root.bio.editable}}
+    <prose-mirror name="{{name}}" value="{{value}}" data-document-uuid="{{@root.bio.uuid}}" toggled>{{{html}}}</prose-mirror>
+    {{else}}
+    <div class="mfa-bio-html">{{{html}}}</div>
+    {{/if}}
+  </section>
+  {{/each}}
 </section>

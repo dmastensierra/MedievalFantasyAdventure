@@ -159,7 +159,7 @@ Each failed check deals 1 piercing damage to the trapped creature.
 **Lamp.** A lamp casts bright light in a 15---‑foot radius and dim light for an additional 30 feet.
 Once lit, it burns for 6 hours on a flask (1 pint) of oil.
 
-**Lantern, Bullseye.** A bullseye lantern casts bright light in a 60---‑foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil.
+**Lantern, Bullseye.** A bullseye lantern casts bright light in a 60---‑foot long by 20----foot wide cone and dim light in a cone 120----foot by 60----foot. Once lit, it burns for 6 hours on a flask (1 pint) of oil.
 
 **Lantern, Hooded.** A hooded lantern casts bright light in a 30---‑foot radius and dim light for an additional 30 feet.
 Once lit, it burns for 6 hours on a flask (1 pint) of oil.
@@ -201,6 +201,8 @@ Once applied, the poison retains potency for 1 minute before drying.
 
 **Pouch.** A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things.
 A compartmentalized pouch for holding spell components is called a component pouch (described earlier in this section).
+
+**Prayerbook.** A prayerbook is a leather----bound tome with 50 pages of vellum with prayers, rituals, hymns, in common use by a religion. 50 pages of blank vellum are provided for the use of the faithful in recording their own prayers, epiphanies, confessions, and particular rites and rituals.
 
 **Quiver.** A quiver can hold up to 20 arrows.
 

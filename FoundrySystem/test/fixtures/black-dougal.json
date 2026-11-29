@@ -6,73 +6,813 @@
     "alignment": "chaotic-neutral",
     "xp": 8645,
     "classes": [
-      {"key": "thief", "level": 5},
-      {"key": "", "level": 0},
-      {"key": "", "level": 0}
+      {
+        "key": "thief",
+        "level": 5
+      },
+      {
+        "key": "",
+        "level": 0
+      },
+      {
+        "key": "",
+        "level": 0
+      }
     ],
-    "rollOptions": {"audience": "public", "advantage": "normal"},
+    "rollOptions": {
+      "audience": "public",
+      "advantage": "normal"
+    },
     "abilities": {
-      "str": {"value": 9, "saveProficient": false},
-      "dex": {"value": 18, "saveProficient": true},
-      "con": {"value": 12, "saveProficient": false},
-      "int": {"value": 16, "saveProficient": true},
-      "wis": {"value": 10, "saveProficient": false},
-      "cha": {"value": 16, "saveProficient": false}
+      "str": {
+        "value": 9,
+        "saveProficient": false
+      },
+      "dex": {
+        "value": 18,
+        "saveProficient": true
+      },
+      "con": {
+        "value": 12,
+        "saveProficient": false
+      },
+      "int": {
+        "value": 16,
+        "saveProficient": true
+      },
+      "wis": {
+        "value": 10,
+        "saveProficient": false
+      },
+      "cha": {
+        "value": 16,
+        "saveProficient": false
+      }
     },
     "skills": {
       "core": [
-        {"key": "acrobatics", "classSkill": true, "expertise": true},
-        {"key": "appraisal", "classSkill": true, "expertise": false},
-        {"key": "stealth", "classSkill": true, "expertise": true},
-        {"key": "climbing", "classSkill": true, "expertise": false},
-        {"key": "traps", "classSkill": true, "expertise": false},
-        {"key": "lock-picking", "classSkill": true, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false}
+        {
+          "key": "acrobatics",
+          "classSkill": true,
+          "expertise": true
+        },
+        {
+          "key": "appraisal",
+          "classSkill": true,
+          "expertise": false
+        },
+        {
+          "key": "stealth",
+          "classSkill": true,
+          "expertise": true
+        },
+        {
+          "key": "climbing",
+          "classSkill": true,
+          "expertise": false
+        },
+        {
+          "key": "traps",
+          "classSkill": true,
+          "expertise": false
+        },
+        {
+          "key": "lock-picking",
+          "classSkill": true,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        }
       ],
       "ancillary": [
-        {"key": "cobbler", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false},
-        {"key": "", "classSkill": false, "expertise": false}
+        {
+          "key": "cobbler",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        },
+        {
+          "key": "",
+          "classSkill": false,
+          "expertise": false
+        }
       ]
     },
-    "hp": {"value": 28, "max": 33},
-    "ac": {"value": 13},
-    "initiative": {"bonus": 0},
-    "speed": {"bonus": 0},
+    "hp": {
+      "value": 28,
+      "max": 33
+    },
+    "ac": {
+      "value": 13
+    },
+    "initiative": {
+      "bonus": 0
+    },
+    "speed": {
+      "bonus": 0
+    },
     "exhaustion": 0,
     "attacks": [
       {
         "id": "dougalRapier0001",
         "name": "Rapier",
         "range": "Melee",
-        "toHit": {"enabled": true, "ability": "dex", "proficiency": "proficient", "bonus": 0, "critical": 20},
-        "damage": {"enabled": true, "formula": "1d8", "ability": "dex", "bonus": 0, "type": "piercing"},
-        "damage2": {"enabled": false, "formula": "", "ability": "", "bonus": 0, "type": ""},
-        "save": {"enabled": false, "ability": "dex", "dcSource": "fixed", "dc": 10, "effect": ""},
+        "toHit": {
+          "enabled": true,
+          "ability": "dex",
+          "proficiency": "proficient",
+          "bonus": 0,
+          "critical": 20
+        },
+        "damage": {
+          "enabled": true,
+          "formula": "1d8",
+          "ability": "dex",
+          "bonus": 0,
+          "type": "piercing"
+        },
+        "damage2": {
+          "enabled": false,
+          "formula": "",
+          "ability": "",
+          "bonus": 0,
+          "type": ""
+        },
+        "save": {
+          "enabled": false,
+          "ability": "dex",
+          "dcSource": "fixed",
+          "dc": 10,
+          "effect": ""
+        },
         "description": ""
       },
       {
         "id": "dougalShortbow03",
         "name": "Shortbow",
         "range": "80/320 ft.",
-        "toHit": {"enabled": true, "ability": "dex", "proficiency": "proficient", "bonus": 0, "critical": 20},
-        "damage": {"enabled": true, "formula": "1d6", "ability": "dex", "bonus": 0, "type": "piercing"},
-        "damage2": {"enabled": false, "formula": "", "ability": "", "bonus": 0, "type": ""},
-        "save": {"enabled": false, "ability": "dex", "dcSource": "fixed", "dc": 10, "effect": ""},
+        "toHit": {
+          "enabled": true,
+          "ability": "dex",
+          "proficiency": "proficient",
+          "bonus": 0,
+          "critical": 20
+        },
+        "damage": {
+          "enabled": true,
+          "formula": "1d6",
+          "ability": "dex",
+          "bonus": 0,
+          "type": "piercing"
+        },
+        "damage2": {
+          "enabled": false,
+          "formula": "",
+          "ability": "",
+          "bonus": 0,
+          "type": ""
+        },
+        "save": {
+          "enabled": false,
+          "ability": "dex",
+          "dcSource": "fixed",
+          "dc": 10,
+          "effect": ""
+        },
         "description": "two-handed"
       }
     ],
     "modifiers": [
-      {"active": false, "target": "damage", "value": "+3d6", "name": "Sneak attack", "type": ""},
-      {"active": false, "target": "attack", "value": "", "name": "", "type": ""},
-      {"active": false, "target": "attack", "value": "", "name": "", "type": ""}
+      {
+        "active": false,
+        "target": "damage",
+        "value": "+3d6",
+        "name": "Sneak attack",
+        "type": ""
+      },
+      {
+        "active": false,
+        "target": "attack",
+        "value": "",
+        "name": "",
+        "type": ""
+      },
+      {
+        "active": false,
+        "target": "attack",
+        "value": "",
+        "name": "",
+        "type": ""
+      }
     ],
-    "coins": {"cp": 26, "sp": 371, "gp": 296}
-  }
+    "coins": {
+      "cp": 26,
+      "sp": 371,
+      "gp": 296
+    },
+    "locations": [
+      {
+        "id": "dougalRoomStnbrg",
+        "kingdom": "Westmarch",
+        "settlement": "Stonebridge",
+        "description": "Rented room over the Gilded Goose",
+        "tenure": "leased",
+        "paidThrough": "30 Harvestmoon",
+        "owner": "Widow Marsh",
+        "notes": "Loose floorboard under the bed"
+      }
+    ],
+    "bio": {
+      "age": "34",
+      "size": "Medium",
+      "height": "5' 9\"",
+      "weight": "150 lb.",
+      "eyes": "Grey",
+      "skin": "Olive",
+      "hair": "Black, tied back",
+      "titles": [
+        {
+          "title": "Freeman of Stonebridge",
+          "grantedBy": "The Stonebridge town council"
+        }
+      ],
+      "description": "<p>Lean and quick, with a thin scar across the back of his left hand and a smile he uses sparingly.</p>",
+      "connections": "<p>Owes the Stonebridge guild of locksmiths a favor. Widow Marsh, his landlady, asks no questions.</p>",
+      "backstory": "<p>A locksmith's apprentice who found other people's locks more interesting than his master's.</p>"
+    }
+  },
+  "items": [
+    {
+      "_id": "dougalRapier0000",
+      "name": "Rapier",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 2500,
+        "weight": 2,
+        "category": "Martial Melee Weapons",
+        "damage": {
+          "formula": "1d8",
+          "type": "piercing"
+        },
+        "properties": [
+          "Finesse"
+        ],
+        "range": "",
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalShortbow00",
+      "name": "Shortbow",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 2500,
+        "weight": 2,
+        "category": "Simple Ranged Weapons",
+        "damage": {
+          "formula": "1d6",
+          "type": "piercing"
+        },
+        "properties": [
+          "Ammunition (range 80/320)",
+          "two-handed"
+        ],
+        "range": "80/320 ft.",
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalLeather000",
+      "name": "Leather",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 1000,
+        "weight": 15,
+        "category": "Light Armor",
+        "ac": {
+          "base": 12,
+          "dex": true,
+          "maxDex": null,
+          "shield": 0,
+          "opponents": null
+        },
+        "acText": "12 + Dex Mod",
+        "stealth": "",
+        "rest": "No",
+        "arcane": "Yes*",
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalQuiver0000",
+      "name": "Quiver",
+      "type": "gear",
+      "img": "icons/svg/chest.svg",
+      "system": {
+        "description": "<p>A quiver can hold up to 20 arrows.</p>",
+        "quantity": 1,
+        "cost": 100,
+        "weight": 1,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": true,
+          "capacity": "20 arrows"
+        },
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalArrows0000",
+      "name": "Arrows",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "quantity": 18,
+        "cost": 5,
+        "weight": 0.05,
+        "category": "Adventuring Gear",
+        "group": "Ammunition",
+        "bundle": 20,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "dougalQuiver0000",
+        "attackId": "dougalShortbow03"
+      }
+    },
+    {
+      "_id": "dougalArrows1000",
+      "name": "Arrows +1",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "quantity": 4,
+        "cost": 5,
+        "weight": 0.05,
+        "category": "Adventuring Gear",
+        "group": "Ammunition",
+        "bundle": 20,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "dougalQuiver0000",
+        "attackId": "dougalShortbow03"
+      }
+    },
+    {
+      "_id": "dougalBackpack00",
+      "name": "Backpack",
+      "type": "gear",
+      "img": "icons/svg/chest.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 200,
+        "weight": 5,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": true,
+          "capacity": "1 cubic foot or 30 pounds of gear"
+        },
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalTorch00000",
+      "name": "Torch",
+      "type": "gear",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "description": "<p>A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a with a burning torch and hit, it deals 1 fire damage.</p>",
+        "quantity": 3,
+        "cost": 1,
+        "weight": 1,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": true,
+          "bright": 20,
+          "dim": 20,
+          "shape": "radius",
+          "minutes": 60,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "dougalBackpack00",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalRations1da",
+      "name": "Rations (1 day)",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "<p>Rations, aka iron rations, consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts.</p>",
+        "quantity": 2,
+        "cost": 50,
+        "weight": 2,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "dougalBackpack00",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalTinderbox0",
+      "name": "Tinderbox",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "<p>This small container holds flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a lamp, lantern, military oil, a torch, or anything else with abundant, exposed fuel takes an action. Lighting any other fire takes 1 minute.</p>",
+        "quantity": 1,
+        "cost": 50,
+        "weight": 1,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "dougalBackpack00",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalThievestoo",
+      "name": "Thieves' tools",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 2500,
+        "weight": 1,
+        "category": "Tools",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalLanternhoo",
+      "name": "Lantern, hooded",
+      "type": "gear",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "description": "<p>A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius.</p>",
+        "quantity": 1,
+        "cost": 500,
+        "weight": 2,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": true,
+          "bright": 30,
+          "dim": 30,
+          "shape": "radius",
+          "minutes": 360,
+          "fuel": "Oil (flask)",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "dougalRoomStnbrg",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalOilflask00",
+      "name": "Oil (flask)",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "<p>Oil usually comes in a clay flask that holds 1 pint. This oil is only useful for lamps and lanterns.</p>\n<p>Military oil is a lighter, more volatile oil that is quick burning and easy to light. As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon. On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil. You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level. If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn.</p>",
+        "quantity": 2,
+        "cost": 10,
+        "weight": 1,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "dougalRoomStnbrg",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalClothesfin",
+      "name": "Clothes, fine",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 1500,
+        "weight": 6,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "dougalRoomStnbrg",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "dougalRopehempen",
+      "name": "Rope, hempen (50 feet)",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "<p>Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check.</p>",
+        "quantity": 1,
+        "cost": 100,
+        "weight": 10,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "dougalRoomStnbrg",
+        "containerId": "",
+        "attackId": ""
+      }
+    }
+  ]
 }

@@ -43,6 +43,7 @@ describe("character sheet templates", {skip}, () => {
     class ActorSheetV2 {
       constructor(actor) { this.document = actor; }
       get actor() { return this.document; }
+      get isEditable() { return true; }
       async _prepareContext() {
         const tabs = Object.fromEntries(TAB_IDS.map(id => [id, {
           id, group: "primary", active: id === "core", cssClass: id === "core" ? "active" : ""
@@ -53,7 +54,9 @@ describe("character sheet templates", {skip}, () => {
     }
     foundry.applications = {
       api: {HandlebarsApplicationMixin: Base => class extends Base {}, ApplicationV2: class {}, DialogV2: class {}},
-      sheets: {ActorSheetV2, ItemSheetV2: class {}}
+      sheets: {ActorSheetV2, ItemSheetV2: class {}},
+      // The Bio tab enriches its writing; here it is shown as stored.
+      ux: {TextEditor: {implementation: {enrichHTML: async html => html}}}
     };
     const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
     const translate = key => key.split(".").reduce((node, part) => node?.[part], lang) ?? key;
@@ -261,6 +264,85 @@ describe("character sheet templates", {skip}, () => {
     assert.ok(ritual.includes('name="ritual" checked disabled'), "not prepared: only as a ritual, from the book");
     assert.ok(!plain.includes('name="melee"'));
     assert.ok(plain.includes('name="damaged"'));
+  });
+
+  /** Field names a rendered tab has that are not in the character's stored data. */
+  function unknownFields(html, system, name="Black Dougal") {
+    const names = [...new Set([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]))];
+    const stored = {name, system: characterData(system).toObject()};
+    return {names, unknown: names.filter(field => foundry.utils.getProperty(stored, field) === undefined)};
+  }
+
+  describe("the Inventory block, the Possessions and Bio tabs, for Black Dougal and his gear", () => {
+    let core;
+    let possessions;
+    let bio;
+    before(async () => {
+      core = await renderTab("core", dougal.system, dougal);
+      possessions = await renderTab("possessions", dougal.system, dougal);
+      bio = await renderTab("bio", dougal.system, dougal);
+    });
+
+    /** The Inventory block's lines: name, depth, weight, and whether it has a flame. */
+    const inventoryLines = html => [...html.matchAll(/<li class="mfa-item-line([^"]*)" data-item-id="([^"]+)">(.*?)<\/li>/g)]
+      .map(([, classes, id, row]) => ({
+        id,
+        name: row.match(/<span class="mfa-line-name[^"]*">(?:<i[^>]*><\/i> )?([^<]*)<\/span>/)[1].trim(),
+        depth: Number(classes.match(/mfa-depth-(\d)/)?.[1] ?? 0),
+        weight: row.match(/<span class="mfa-item-weight">([^<]*)<\/span>/)[1],
+        flame: row.includes('data-action="toggleLight"'),
+        equipped: /data-item-field="system.equipped" checked/.test(row)
+      }));
+
+    test("the Inventory block: what he carries, contents under their containers", () => {
+      const lines = inventoryLines(core);
+      assert.deepEqual(lines.map(l => `${"-".repeat(l.depth)}${l.name}`), [
+        "Backpack", "-Rations (1 day)", "-Tinderbox", "-Torch", "Leather", "Quiver", "-Arrows", "-Arrows +1",
+        "Rapier", "Shortbow", "Thieves&#x27; tools"
+      ]);
+      const line = name => lines.find(l => l.name === name);
+      assert.deepEqual(line("Backpack"), {id: "dougalBackpack00", name: "Backpack", depth: 0, weight: "13", flame: false, equipped: true});
+      assert.deepEqual([line("Torch").flame, line("Torch").equipped], [true, false]);
+      assert.ok(core.includes("40.05 / 135 lb."));
+      assert.ok(core.includes('<span class="mfa-load-status">Unencumbered</span>'));
+    });
+
+    test("every field on these tabs saves to a real place: item fields to the item, the rest to him", () => {
+      for ( const [tab, html] of Object.entries({core, possessions, bio}) ) {
+        assert.deepEqual(unknownFields(html, dougal.system).unknown, [], tab);
+      }
+      const itemFields = [...possessions.matchAll(/data-item-field="([^"]+)"/g)].map(m => m[1]);
+      assert.deepEqual([...new Set(itemFields)].sort(), ["system.location", "system.quantity"]);
+      assert.ok(unknownFields(possessions, dougal.system).names.includes("system.locations.0.id"), "a location keeps its id");
+    });
+
+    test("the Possessions tab: his room, and everything by where it is", () => {
+      assert.ok(possessions.includes('name="system.locations.0.description" value="Rented room over the Gilded Goose"'));
+      assert.ok(possessions.includes('<option value="leased" selected>Leased</option>'));
+      const places = [...possessions.matchAll(/<h4 class="mfa-possession-place"><span>([^<]*)<\/span>/g)].map(m => m[1]);
+      assert.deepEqual(places, ["Carried", "Rented room over the Gilded Goose, Stonebridge"]);
+      assert.ok(possessions.includes('<span class="mfa-possession-inside">in Quiver</span>'));
+      assert.equal([...possessions.matchAll(/data-item-field="system.location"/g)].length, 6 + 4,
+        "a where-dropdown for each item not in a container");
+      assert.ok(!possessions.includes("mfa-spellbooks"), "he has no spellbooks");
+    });
+
+    test("the Bio tab: looks, a title, and three editors", () => {
+      assert.ok(bio.includes('name="system.bio.height" value="5&#x27; 9&quot;"'));
+      assert.ok(bio.includes('name="system.bio.titles.0.title" value="Freeman of Stonebridge"'));
+      assert.deepEqual([...bio.matchAll(/<prose-mirror name="([^"]+)"/g)].map(m => m[1]),
+        ["system.bio.description", "system.bio.connections", "system.bio.backstory"]);
+    });
+
+    test("Izin's spellbooks are listed with their spells; a brand new character's tabs render empty", async () => {
+      const izinPossessions = await renderTab("possessions", izin.system, izin);
+      assert.ok(izinPossessions.includes("mfa-spellbooks"));
+      assert.ok(izinPossessions.includes('<span class="mfa-label mfa-left-behind">Tower room at the Collegium, Wyvernmere</span>'));
+      const blank = await renderTab("possessions", {});
+      assert.ok(blank.includes("No storage locations yet."));
+      assert.ok((await renderTab("bio", {})).includes("No titles yet."));
+      assert.ok((await renderTab("core", {})).includes("Nothing carried."));
+    });
   });
 
   test("every Core tab field saves to a real place in the character's data", async () => {
@@ -567,6 +649,38 @@ describe("character sheet templates", {skip}, () => {
     }
 
     /** Render the details of one of Izin's own spells. */
+    /** Render the details of one of Black Dougal's own carried items. */
+    async function renderOwnedGear(name) {
+      const actor = makeCharacter(models, dougal);
+      const item = actor.items.find(i => i.name === name);
+      const context = {...prepareItemContext(item, globalThis.CONFIG.MFA, globalThis.game.i18n), editable: true};
+      const template = ItemSheet.DETAILS[item.type];
+      const source = await readFile(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length)), "utf8");
+      const html = assertOneElement(Handlebars.compile(source, {strict: true})(context), template);
+      return {html: html.replace(/\s+/g, " "), stored: {system: item.system.toObject()}};
+    }
+
+    test("a carried item on a character: equipped, its container, where it is kept, the attack that uses it up", async () => {
+      const {html, stored} = await renderOwnedGear("Arrows");
+      const names = [...new Set([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]))];
+      assert.deepEqual(names.filter(n => foundry.utils.getProperty(stored, n) === undefined), []);
+      for ( const name of ["system.equipped", "system.containerId", "system.location", "system.attackId"] ) {
+        assert.ok(names.includes(name), name);
+      }
+      assert.ok(html.includes('<option value="dougalQuiver0000" selected>Quiver</option>'));
+      assert.ok(html.includes('<option value="dougalShortbow03" selected>Shortbow</option>'));
+      assert.ok(/name="system.location" disabled/.test(html), "it goes wherever its quiver goes");
+      assert.ok(/name="system.equipped" disabled/.test(html), "nothing in a container is equipped");
+    });
+
+    test("a light source on a character can be lit there, and says how long it has left", async () => {
+      const {html} = await renderOwnedGear("Torch");
+      assert.ok(html.includes('<input type="checkbox" data-action="toggleLight">'));
+      assert.ok(html.includes('name="system.light.remaining" value="0"'));
+      const {html: rapier} = await renderOwnedGear("Rapier");
+      assert.ok(rapier.includes('name="system.attackId"'), "weapons have the same fields");
+    });
+
     async function renderOwnedSpell(name) {
       const actor = makeCharacter(models, izin);
       const item = actor.items.find(i => i.name === name);

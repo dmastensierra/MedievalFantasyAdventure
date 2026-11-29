@@ -39,7 +39,7 @@
       <ol class="mfa-spell-list">
         {{#each spells}}
         <li class="mfa-spell{{#unless castable}} mfa-unprepared{{/unless}}" data-item-id="{{id}}">
-          <input class="mfa-spell-prepared" type="number" value="{{prepared}}" min="0" step="1" inputmode="numeric"
+          <input class="mfa-spell-prepared" type="number" value="{{prepared}}" min="0" step="1" inputmode="numeric" data-item-field="system.prepared"
                  data-item-id="{{id}}" aria-label="{{preparedLabel}}" data-tooltip="{{preparedLabel}}">
           <button type="button" class="mfa-roll mfa-spell-name mfa-fit" data-action="castSpell"
                   data-tooltip="{{castLabel}}" aria-label="{{castLabel}}">{{name}}</button>

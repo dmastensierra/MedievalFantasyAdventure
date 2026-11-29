@@ -28,3 +28,13 @@ export function encumbrance(weight, strength, rule) {
     disadvantage: reached?.disadvantage ?? []
   };
 }
+
+/**
+ * Whether encumbrance puts a check, save or attack roll with an ability at
+ * disadvantage: "disadvantage", or "normal".
+ * @param {{disadvantage?: string[]}|undefined} load  from encumbrance()
+ * @param {string} ability
+ */
+export function encumbranceAdvantage(load, ability) {
+  return load?.disadvantage?.includes(ability) ? "disadvantage" : "normal";
+}

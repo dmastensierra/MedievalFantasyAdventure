@@ -106,8 +106,19 @@ Each phase ends with something to try in Foundry.
     9. Check in Foundry: press F5, create a character and import Izin, then cast from the Spells tab and roll his Magic Missile line. Roll a good rest from the Core tab: when it succeeds the preparation window opens; swap a spell or two and Prepare. Optionally quit Foundry and run `npm run packs` so the Gear compendium's Spellbook is marked as one; until then, tick "Spellbook or prayer book" on it by hand
     10. ~~Rules data noticed along the way: Read Magic, which wizards start with, is not in the spell data~~ — added. Having no arcane attack cantrips (Fire Bolt, Ray of Frost and the like) is intentional
     11. ~~spell preparation window, after a good rest (it opens by itself when the rest succeeds) or from the Spells tab: + and − on each spell, each class's spells and cantrips against its limits as planned, what each change takes and the total time. + stops at a class's limit, and Prepare is off while a class is over one. A wizard can add only spells written in one of their books, and none with Intelligence below 13. Prepare sets the counts and posts what changed and how long it took. Replaces the Spells tab's "Time to prepare", which counted every prepared spell~~ — [spell-preparation.mjs](FoundrySystem/system/module/apps/spell-preparation.mjs)
-8. Possessions, inventory and Bio tabs: containers, storage locations, coins, ammunition, light sources, encumbrance
-    1. Link actions that use limited resources to appropriate resource tracker.
+8. ~~Possessions, inventory and Bio tabs: containers, storage locations, coins, ammunition, light sources, encumbrance~~ — done, see [inventory.mjs](FoundrySystem/system/module/rules/inventory.mjs)
+    1. ~~Link actions that use limited resources to appropriate resource tracker.~~ — an attack uses up its ammunition, and lighting a light source burns its fuel. Gear with uses (a healer's kit) keeps its count on the item's sheet; nothing uses it up yet
+    2. ~~Inventory block on the Core tab: equipped, quantity, name, weight and a details button for everything carried, each container's contents indented under it and the container weighing its contents too; a flame to light or put out a light source; the weight carried, coins included, against carrying capacity, and what encumbrance does~~
+    3. ~~item details on a character: equipped, the container it is in, where it is kept, the attack that uses it up, and for a light source whether it is lit and the minutes left. Putting an item in a container, or leaving it in storage, unequips it~~
+    4. ~~Possessions tab: storage locations (description, settlement, kingdom, owned or leased, lease paid through, owner or liege, notes); everything owned, grouped by where it is, with a quantity, weight and where-to dropdown each; a + for a new item; spellbooks and prayer books with the spells written in each~~
+    5. ~~Bio tab: age, size, height, weight, eye, skin and hair color; titles granted, with who granted them; description, family allies and organizations, and backstory in Foundry's text editor~~
+    6. ~~ammunition: an attack line uses up one of the items linked to it, and is not rolled when none are left. With more than one kind left (arrows, and arrows +1), clicking the attack asks which; Shift-click takes the first. The card says how many are left~~
+    7. ~~light sources: lighting one with no time left burns one of itself (a torch) or a flask of its fuel (a lantern's oil), and starts its full burning time; relighting uses the time left. The character's tokens give off the light of the farthest-reaching lit source they carry~~
+    8. ~~encumbrance: the weight carried slows the character, and heavily encumbered gives disadvantage on Strength, Dexterity and Constitution checks, saves and attack rolls~~
+    9. ~~only spellbooks the character carries can be cast or prepared from (Requirements: Spells Page 3 and 5)~~
+    10. ~~Black Dougal and Izin have gear, a storage location and a bio: Dougal's quiver holds arrows and arrows +1 for his shortbow, and his lantern is in his rented room; Izin's spellbook is in his pack, and an old one is at his tower room with Alarm written in it~~
+    11. ~~from the rules changes: exhaustion comes off attack rolls; the bullseye lantern's cone has the chapter's width; a Prayerbook in the Gear compendium~~
+    12. Check in Foundry: press F5, then re-import Black Dougal and Izin. Light Dougal's torch from the Core tab, roll his shortbow (it asks which arrows), move his lantern and oil to Carried on the Possessions tab and light the lantern, and add a storage location
 9. Combat and monsters: initiative every round with casting time, morale checks, monster sheet, monster compendium
 10. Table tools from [FoundryScripts/](FoundryScripts/README.md): TimeTracker on Foundry's built-in world calendar, with light sources burning down; then WeatherApp and EncounterGenerator. Look for an existing module before building MapLightingTool.
 
@@ -125,7 +136,7 @@ Settled:
 - **Losing preparations** happens to every prepared spell when hit points fall to 0 or below, and to a wizard's spells when Intelligence falls below 13. It is not undone when they come back up.
 
 How the calculations read the rules (say if any is wrong):
-- **Exhaustion** is already taken off the skill, save and initiative totals the sheet shows, 2 per level, so the number shown is the number rolled. It also comes off plain ability checks (clicking an attribute), including the good rest check. Death saves are not affected.
+- **Exhaustion** is already taken off the skill, save, initiative and attack totals the sheet shows, 2 per level, so the number shown is the number rolled. Damage is not affected. It also comes off plain ability checks (clicking an attribute), including the good rest check. Death saves are not affected.
 - **Jack of All Trades** (bard) adds half the proficiency bonus, rounded down, to ability checks and to skills the bard does not have on the sheet.
 - **Skills not on the sheet** are a straight attribute roll: the ability's modifier (plus Jack of All Trades for a bard). From a macro, `actor.rollSkill("athletics")` rolls one.
 - **Advantage and disadvantage cancel out**, as in 5e: the sheet set to Advantage plus a disturbed rest rolls one d20.
@@ -143,10 +154,18 @@ How the calculations read the rules (say if any is wrong):
 - **Class skills for multiclass characters** use class level, as written, even when that is lower than the total-level proficiency the same skill would get as a general skill. A fighter 1 / thief 9 with Athletics as a fighter class skill gets +2, but +4 with the Class box unchecked.
 - **Speed** comes from the race; a new character has 0' until a race is chosen.
 - **Spellcasting ability** follows the spell list: Int for arcane, Wis for divine and primal. A bard gets a casting bonus for each.
+- **Carried** means in no storage location, or in a container that is carried. Only what is carried counts toward weight and encumbrance, can be used as ammunition or fuel, or (for spellbooks) be cast or prepared from.
+- **Prayerbook:** not in the gear table, so it costs and weighs what a spellbook does, 50 gp and 3 lb. Spells can be written in it, as in a spellbook.
+- **Coins weigh** 1 lb. per 200 copper or silver pieces and per 100 gold pieces (09-equipment.md), and count toward the weight carried.
+- **Equipped** is not set on anything in a container or in storage. It does not change armor class yet: the AC on the Core tab is still typed.
+- **Ammunition** is used up when the attack is rolled, hit or miss. Recovering arrows after a fight is done by hand.
+- **Light:** a torch or candle uses one from its stack when lit with no time left, a lantern or lamp a flask of the oil the character carries. Time left does not burn down until the time tracker (Phase 10); it can be changed on the item. A bullseye lantern lights a 28° cone, 60 feet wide at the 120 feet its dim light reaches; Foundry gives bright and dim light one angle, so the bright part is a little wider than the chapter's 20 feet.
+- **Heavily encumbered** disadvantage applies to Strength, Dexterity and Constitution checks, saves, skills and attack rolls, not to the good rest check (the character has put their pack down) or initiative.
+- **Requirements, Inventory Block:** "turns remaining of light" is minutes, since the rules give burning times in hours and do not define a turn's length. The checkbox and dropdown for an item used up by an attack are one dropdown, None meaning unchecked. A spellbook is the item itself, so it needs no dropdown to pick it.
 
 Provisional until the rules settle them (`npm run build` lists every one):
 - **Spell save DC:** 8 + the casting class's proficiency + the spellcasting modifier, as in 5e. The SRD spells refer to a spell save DC, but the magic chapter does not define one.
-- **Encumbrance:** the SRD 5.1 rule.
+- **Encumbrance:** the SRD 5.1 rule: carrying capacity 15 x Strength; over 5 x Strength 10 feet slower, over 10 x Strength 20 feet slower and at disadvantage.
 - **Levels 13–20:** proficiency and expertise extrapolated from the table. Lower levels come first.
 - **Bard spellcasting:** how many spells and cantrips a bard prepares, and the highest tier.
 - **Knight hit die:** d10 and +3 hp after 9th, as for the fighter.

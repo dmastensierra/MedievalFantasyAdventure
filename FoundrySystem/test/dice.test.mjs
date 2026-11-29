@@ -63,7 +63,9 @@ describe("rolling checks", {skip}, () => {
   let CharacterData;
   let models;
   let dougal;
+  let dougalWithGear;
   let izin;
+  let inventory;
 
   before(async () => {
     await import(pathToFileURL(COMMON).href);
@@ -93,7 +95,9 @@ describe("rolling checks", {skip}, () => {
     models = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href);
     ({CharacterData} = models);
     izin = JSON.parse(await readFile(new URL("./fixtures/izin.json", import.meta.url), "utf8"));
-    dougal = JSON.parse(await readFile(new URL("./fixtures/black-dougal.json", import.meta.url), "utf8")).system;
+    dougalWithGear = JSON.parse(await readFile(new URL("./fixtures/black-dougal.json", import.meta.url), "utf8"));
+    dougal = dougalWithGear.system;
+    inventory = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/documents/inventory.mjs")).href);
   });
 
   beforeEach(() => {
@@ -108,7 +112,7 @@ describe("rolling checks", {skip}, () => {
     const system = new CharacterData({...structuredClone(dougal), ...changes});
     system.prepareDerivedData();
     return {
-      name: "Black Dougal", system, inCombat: false, updates: [], initiative: null,
+      name: "Black Dougal", system, items: new foundry.utils.Collection(), inCombat: false, updates: [], initiative: null,
       async update(data) { this.updates.push(data); },
       async rollInitiative(options) { this.initiative = options; }
     };
@@ -637,6 +641,75 @@ describe("rolling checks", {skip}, () => {
         assert.deepEqual(warnings, ["Magic Missile casts a spell this character no longer has."]);
         assert.deepEqual(created, []);
       });
+    });
+  });
+
+  describe("things carried", () => {
+    /** Black Dougal with his gear, some of it changed: {name: changes}. */
+    function geared(changes={}) {
+      const source = structuredClone(dougalWithGear);
+      for ( const item of source.items ) Object.assign(item.system, changes[item.name]);
+      return makeCharacter(models, source);
+    }
+    const itemOf = (character, name) => character.items.find(i => i.name === name);
+
+    test("the shortbow uses up an arrow: the first kind with any left, unless told which", async () => {
+      const bowman = geared();
+      dice = [12];
+      await attacks.rollAttack(bowman, "dougalShortbow03");
+      assert.deepEqual(itemOf(bowman, "Arrows").updates, [{"system.quantity": 17}]);
+      assert.match(created[0].data.content, /Arrows: 17 left/);
+      created = [];
+      await attacks.rollAttack(bowman, "dougalShortbow03", {ammo: "dougalArrows1000"});
+      assert.deepEqual(itemOf(bowman, "Arrows +1").updates, [{"system.quantity": 3}]);
+      assert.match(created[0].data.content, /Arrows \+1: 3 left/);
+    });
+
+    test("with no arrows left the shortbow is not rolled; the rapier uses nothing", async () => {
+      const empty = geared({Arrows: {quantity: 0}, "Arrows +1": {quantity: 0}});
+      assert.equal(await attacks.rollAttack(empty, "dougalShortbow03"), null);
+      assert.deepEqual(warnings, ["Nothing left for Shortbow: Arrows, Arrows +1."]);
+      assert.deepEqual(created, []);
+      await attacks.rollAttack(empty, "dougalRapier0001");
+      assert.equal(created.length, 1);
+      assert.ok(empty.items.every(i => !i.updates.length), "nothing used up");
+    });
+
+    test("heavily encumbered: disadvantage on Strength, Dexterity and Constitution rolls only", async () => {
+      const laden = geared({Leather: {quantity: 6}});
+      assert.equal(laden.system.encumbrance.level, "Heavily Encumbered");
+      await checks.rollSave(laden, "dex");
+      await checks.rollSave(laden, "int");
+      await checks.rollSkill(laden, "stealth");
+      assert.deepEqual(posted.map(p => p.formula.split(" ")[0]), ["2d20kl", "1d20", "2d20kl"]);
+      assert.match(posted[0].flavor, /Heavily Encumbered/);
+      await attacks.rollAttack(laden, "dougalShortbow03");
+      assert.equal(created[0].data.rolls[0].formula.split(" ")[0], "2d20kl");
+      assert.match(created[0].data.content, /Attack roll · Disadvantage · Heavily Encumbered/);
+    });
+
+    test("lighting a torch takes one from the stack and lights his token; putting it out keeps its time", async () => {
+      const lit = geared();
+      const torch = itemOf(lit, "Torch");
+      assert.equal(await inventory.toggleLight(lit, torch), true);
+      assert.deepEqual(torch.updates, [{"system.light.lit": true, "system.light.remaining": 60, "system.quantity": 2}]);
+      assert.deepEqual(lit.updates.at(-1).prototypeToken.light, {
+        color: "#ffad58", alpha: 0.3, animation: {type: "torch", speed: 2, intensity: 2}, bright: 20, dim: 40, angle: 360
+      });
+      await inventory.toggleLight(lit, torch);
+      assert.deepEqual(torch.updates.at(-1), {"system.light.lit": false});
+      assert.deepEqual(lit.updates.at(-1).prototypeToken.light, {bright: 0, dim: 0, angle: 360, animation: {type: null}});
+    });
+
+    test("a lantern burns a flask of the oil he carries, and is not lit without it", async () => {
+      const without = geared({"Lantern, hooded": {location: ""}});
+      assert.equal(await inventory.toggleLight(without, itemOf(without, "Lantern, hooded")), false);
+      assert.deepEqual(warnings, ["Lantern, hooded cannot be lit: the character carries no Oil (flask)."]);
+      assert.deepEqual(without.updates, []);
+      const withOil = geared({"Lantern, hooded": {location: ""}, "Oil (flask)": {location: ""}});
+      await inventory.toggleLight(withOil, itemOf(withOil, "Lantern, hooded"));
+      assert.deepEqual(itemOf(withOil, "Lantern, hooded").updates, [{"system.light.lit": true, "system.light.remaining": 360}]);
+      assert.deepEqual(itemOf(withOil, "Oil (flask)").updates, [{"system.quantity": 1}]);
     });
   });
 });

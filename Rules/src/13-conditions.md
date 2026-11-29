@@ -120,5 +120,6 @@ The following definitions specify what happens to a creature while it is subject
 
 ## Exhaustion
 
-Each level of exhaustion reduces all skill checks and saving throws by 2 and reduces movement by 5'.
-At 5 levels of exhaustion the character is unable to do anything without assistance and will become *unconscious* if not otherwise prevented, and at 6 levels of exhaustion the character dies.
+Each level of exhaustion reduces all skill checks (including attack rolls) and saving throws by 2 and reduces movement by 5'.
+At 5 levels of exhaustion the character is unable to do anything without assistance and will become *unconscious* if not otherwise prevented.
+At 6 levels of exhaustion the character dies.

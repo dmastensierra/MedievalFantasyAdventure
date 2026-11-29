@@ -8,6 +8,40 @@
     {{/each}}
   </div>
 
-  <p class="mfa-later">Carried items arrive in Phase 8.</p>
+  <div class="mfa-item-lines">
+    <div class="mfa-item-line mfa-item-head">
+      <span class="mfa-label" data-tooltip="{{localize "MFA.Inventory.EquippedHint"}}"><i class="fa-solid fa-hand-fist" inert></i></span>
+      <span class="mfa-label">{{localize "MFA.Inventory.Qty"}}</span>
+      <span class="mfa-label">{{localize "MFA.Inventory.Item"}}</span>
+      <span class="mfa-label">{{localize "MFA.Inventory.Lb"}}</span>
+    </div>
+    <ol class="mfa-item-list">
+      {{#each inventory.lines}}
+      <li class="mfa-item-line{{#if contained}} mfa-contained mfa-depth-{{depth}}{{/if}}{{#if container}} mfa-container{{/if}}" data-item-id="{{id}}">
+        {{#if contained}}<span></span>{{else}}
+        <input type="checkbox" data-item-field="system.equipped"{{#if equipped}} checked{{/if}}
+               aria-label="{{equippedLabel}}" data-tooltip="{{equippedLabel}}">{{/if}}
+        <input class="mfa-item-qty" type="number" value="{{quantity}}" min="0" step="1" inputmode="numeric"
+               data-item-field="system.quantity" aria-label="{{quantityLabel}}">
+        <span class="mfa-line-name mfa-fit">{{#if container}}<i class="fa-solid fa-box-open" inert></i> {{/if}}{{name}}</span>
+        <span class="mfa-item-weight">{{weight}}</span>
+        {{#if light}}
+        <button type="button" class="mfa-icon mfa-light{{#if light.lit}} mfa-lit{{/if}}" data-action="toggleLight"
+                aria-label="{{light.label}}" aria-pressed="{{#if light.lit}}true{{else}}false{{/if}}" data-tooltip="{{light.label}}">
+          <i class="fa-solid fa-fire" inert></i></button>
+        {{else}}<span></span>{{/if}}
+        <button type="button" class="mfa-icon" data-action="showItem" aria-label="{{showLabel}}" data-tooltip="{{showLabel}}">
+          <i class="fa-solid fa-circle-info" inert></i></button>
+      </li>
+      {{/each}}
+    </ol>
+    {{#if inventory.empty}}<p class="mfa-later">{{localize "MFA.Inventory.Empty"}}</p>{{/if}}
+  </div>
+
+  <div class="mfa-load{{#if inventory.encumbered}} mfa-over{{/if}}">
+    <span class="mfa-label">{{localize "MFA.Inventory.Carried"}}</span>
+    <output class="mfa-load-weight">{{inventory.weight}} / {{inventory.capacity}} {{localize "MFA.Inventory.Lb"}}</output>
+    <span class="mfa-load-status">{{inventory.status}}{{#if inventory.effects}}: {{inventory.effects}}{{/if}}</span>
+  </div>
   <h3 class="mfa-block-title">{{localize "MFA.Block.Inventory"}}</h3>
 </section>

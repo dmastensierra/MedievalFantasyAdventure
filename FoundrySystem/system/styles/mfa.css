@@ -28,6 +28,7 @@
   --mfa-selected: #b3261e;      /* chosen toggle: 6.5:1 with white */
   --mfa-on-selected: #ffffff;
   --mfa-danger: #b3261e;        /* something that cannot be read; deleting */
+  --mfa-flame: #a34c00;         /* a lit light source */
 
   /* Coins keep their metal colors in both themes, with dark text on them. */
   --mfa-coin-text: #1c1c1e;
@@ -61,6 +62,7 @@
   --mfa-selected: #b3261e;
   --mfa-on-selected: #ffffff;
   --mfa-danger: #ff8a80;
+  --mfa-flame: #ffb15c;
 }
 
 /* After the dark rules: a sheet set to light stays light in a dark interface. */
@@ -74,6 +76,7 @@
   --mfa-accent: #0b62c4;
   --mfa-on-accent: #ffffff;
   --mfa-danger: #b3261e;
+  --mfa-flame: #a34c00;
 }
 
 /* ---------------------------------------------------------------- */
@@ -883,6 +886,273 @@
 .mfa.sheet .mfa-coin-cp input { background: var(--mfa-cp); border-color: var(--mfa-cp-edge); }
 .mfa.sheet .mfa-coin-sp input { background: var(--mfa-sp); border-color: var(--mfa-sp-edge); }
 .mfa.sheet .mfa-coin-gp input { background: var(--mfa-gp); border-color: var(--mfa-gp-edge); }
+
+/* Carried items: equipped, quantity, name, weight, light and details (Inventory Block 6-7). */
+.mfa.sheet .mfa-item-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.mfa.sheet .mfa-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mfa.sheet .mfa-item-line {
+  display: grid;
+  grid-template-columns: 16px 34px minmax(0, 1fr) 36px 18px 18px;
+  gap: 4px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-item-head .mfa-label:nth-child(3) {
+  text-align: left;
+}
+
+.mfa.sheet .mfa-item-head .mfa-label:nth-child(4) {
+  text-align: right;
+}
+
+.mfa.sheet .mfa-item-qty {
+  width: 100%;
+  height: 22px;
+  padding: 0;
+}
+
+.mfa.sheet :is(.mfa-line-name, .mfa-possession-name) {
+  overflow: hidden;
+  font-size: var(--mfa-value-size);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mfa.sheet .mfa-line-name i,
+.mfa.sheet .mfa-possession-name i {
+  color: var(--mfa-muted);
+  font-size: var(--mfa-label-size);
+}
+
+/* Contents sit under their container, indented (Inventory Block 13). */
+.mfa.sheet .mfa-depth-1 :is(.mfa-line-name, .mfa-possession-name) { padding-left: 12px; }
+.mfa.sheet .mfa-depth-2 :is(.mfa-line-name, .mfa-possession-name) { padding-left: 24px; }
+.mfa.sheet .mfa-depth-3 :is(.mfa-line-name, .mfa-possession-name) { padding-left: 36px; }
+
+.mfa.sheet .mfa-item-weight {
+  font-size: var(--mfa-label-size);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mfa.sheet .mfa-item-line .mfa-icon {
+  width: 18px;
+  height: 18px;
+  font-size: var(--mfa-label-size);
+}
+
+.mfa.sheet .mfa-light.mfa-lit {
+  color: var(--mfa-flame);
+}
+
+/* Weight carried against capacity, and what it does (Inventory Block 15). */
+.mfa.sheet .mfa-load {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--mfa-border);
+}
+
+.mfa.sheet .mfa-inventory .mfa-block-title {
+  margin-top: 0;
+}
+
+.mfa.sheet .mfa-load-weight {
+  font-size: var(--mfa-value-size);
+  font-weight: bold;
+}
+
+.mfa.sheet .mfa-load-status {
+  flex: 1 0 100%;
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}
+
+.mfa.sheet .mfa-load.mfa-over :is(.mfa-load-weight, .mfa-load-status) {
+  color: var(--mfa-danger);
+}
+
+/* ---------------------------------------------------------------- */
+/*  Possessions and Bio tabs                                         */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet section:is(.mfa-possessions, .mfa-bio).active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mfa.sheet .mfa-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  border: none;
+  font-family: inherit;
+  font-size: var(--mfa-value-size);
+}
+
+.mfa.sheet .mfa-delete:hover {
+  color: var(--mfa-danger);
+}
+
+/* Storage locations: one row of fields each, notes across the second. */
+.mfa.sheet .mfa-location {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 86px minmax(0, 1fr) minmax(0, 1fr) 22px;
+  gap: 4px 8px;
+  align-items: end;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid var(--mfa-border);
+}
+
+.mfa.sheet .mfa-location .mfa-label,
+.mfa.sheet .mfa-title-row .mfa-label,
+.mfa.sheet .mfa-bio-fields .mfa-label {
+  text-align: left;
+}
+
+.mfa.sheet .mfa-location-notes {
+  grid-column: 1 / -2;
+}
+
+/* Possessions, by where they are. */
+.mfa.sheet :is(.mfa-possession-head, .mfa-possession) {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 56px 220px 22px;
+  gap: 6px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-possession-head .mfa-label:nth-child(2),
+.mfa.sheet .mfa-possession-head .mfa-label:nth-child(4) {
+  text-align: left;
+}
+
+.mfa.sheet .mfa-possession-head .mfa-label:nth-child(3) {
+  text-align: right;
+}
+
+.mfa.sheet .mfa-possession-place {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 2px;
+  border-bottom: 1px solid var(--mfa-border);
+  font-family: inherit;
+  font-size: var(--mfa-label-size);
+  font-weight: bold;
+  color: var(--mfa-muted);
+}
+
+.mfa.sheet .mfa-unknown .mfa-possession-place {
+  color: var(--mfa-danger);
+}
+
+.mfa.sheet .mfa-possession-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mfa.sheet .mfa-possession-name {
+  display: block;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.mfa.sheet .mfa-possession .mfa-item-qty {
+  height: var(--mfa-field-height);
+}
+
+.mfa.sheet .mfa-possession-inside {
+  font-size: var(--mfa-label-size);
+  font-style: italic;
+  color: var(--mfa-muted);
+}
+
+/* Spellbooks, and what is written in each (Possessions Page 2). */
+.mfa.sheet .mfa-spellbook {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--mfa-border);
+}
+
+.mfa.sheet .mfa-spellbook:last-child {
+  border-bottom: none;
+}
+
+.mfa.sheet .mfa-spellbook-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 2px;
+  border: none;
+  font-family: inherit;
+  font-size: var(--mfa-value-size);
+}
+
+.mfa.sheet .mfa-spellbook-name .mfa-roll {
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.mfa.sheet .mfa-left-behind {
+  font-style: italic;
+}
+
+.mfa.sheet .mfa-spellbook-tier {
+  margin: 2px 0;
+}
+
+.mfa.sheet .mfa-spellbook-tier .mfa-label {
+  display: inline-block;
+  min-width: 64px;
+  text-align: left;
+}
+
+/* Bio: looks along the top, titles, then the writing. */
+.mfa.sheet .mfa-bio-fields {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mfa.sheet .mfa-bio-fields .mfa-field {
+  flex: 1 1 96px;
+}
+
+.mfa.sheet .mfa-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 22px;
+  gap: 8px;
+  align-items: end;
+}
+
+.mfa.sheet .mfa-bio-text prose-mirror,
+.mfa.sheet .mfa-bio-html {
+  min-height: 96px;
+}
 
 /* ---------------------------------------------------------------- */
 /*  Spells tab                                                       */

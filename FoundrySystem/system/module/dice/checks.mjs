@@ -11,6 +11,7 @@
  */
 import {MFA} from "../config.mjs";
 import {EXHAUSTION_CHECK_PENALTY} from "../rules/character.mjs";
+import {encumbranceAdvantage} from "../rules/encumbrance.mjs";
 import {
   DEATH_SAVE, MESSAGE_MODES, checkFormula, combineAdvantage, deathSaveResult, goodRestResult
 } from "../rules/checks.mjs";
@@ -88,14 +89,29 @@ export async function rollCheck(actor, {label, bonus, dc, advantage, notes}) {
   return check;
 }
 
+/**
+ * The d20 for a roll with an ability: the sheet's toggle, and disadvantage
+ * while encumbrance says so (Str, Dex and Con when heavily encumbered).
+ * @returns {{advantage: string, notes: string[]}}  notes: why, for the chat message
+ */
+export function abilityAdvantage(actor, ability) {
+  const load = encumbranceAdvantage(actor.system.encumbrance, ability);
+  return {
+    advantage: combineAdvantage(actor.system.rollOptions.advantage, load),
+    notes: load === "disadvantage" ? [format("MFA.Roll.Encumbered", {level: actor.system.encumbrance.level})] : []
+  };
+}
+
 /** An ability check: the modifier, less exhaustion, plus Jack of All Trades for bards. */
 export function rollAbilityCheck(actor, ability) {
-  return rollCheck(actor, {label: checkLabel.ability(ability), bonus: actor.system.abilities[ability].check});
+  return rollCheck(actor, {label: checkLabel.ability(ability), bonus: actor.system.abilities[ability].check,
+    ...abilityAdvantage(actor, ability)});
 }
 
 /** A saving throw. */
 export function rollSave(actor, ability) {
-  return rollCheck(actor, {label: checkLabel.save(ability), bonus: actor.system.abilities[ability].save});
+  return rollCheck(actor, {label: checkLabel.save(ability), bonus: actor.system.abilities[ability].save,
+    ...abilityAdvantage(actor, ability)});
 }
 
 /**
@@ -113,13 +129,13 @@ export function rollSkill(actor, skillKey, ability) {
   const {abilities, skills, exhaustion} = actor.system;
   const row = [...skills.core, ...skills.ancillary].find(r => r.key === skillKey);
   let bonus = abilities[ability].check;
-  const notes = [];
+  const {advantage, notes} = abilityAdvantage(actor, ability);
   if ( row ) {
     const listed = row.values.find(v => v.ability === ability);
     bonus = listed?.total ?? ((abilities[ability].mod ?? 0) + row.bonus - (exhaustion * EXHAUSTION_CHECK_PENALTY));
   }
   else notes.push(localize("MFA.Check.NotProficient"));
-  return rollCheck(actor, {label: checkLabel.skill(skillKey, ability), bonus, notes});
+  return rollCheck(actor, {label: checkLabel.skill(skillKey, ability), bonus, advantage, notes});
 }
 
 /**

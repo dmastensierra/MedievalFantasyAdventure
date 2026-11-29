@@ -283,6 +283,31 @@
       "cp": 12,
       "sp": 40,
       "gp": 85
+    },
+    "locations": [
+      {
+        "id": "izinTowerRoom000",
+        "kingdom": "Westmarch",
+        "settlement": "Wyvernmere",
+        "description": "Tower room at the Collegium",
+        "tenure": "leased",
+        "paidThrough": "Midwinter",
+        "owner": "The Collegium of Wyvernmere",
+        "notes": ""
+      }
+    ],
+    "bio": {
+      "age": "112",
+      "size": "Medium",
+      "height": "5' 6\"",
+      "weight": "120 lb.",
+      "eyes": "Violet",
+      "skin": "Pale",
+      "hair": "Silver",
+      "titles": [],
+      "description": "<p>Slight and ink-stained, never far from his spellbook.</p>",
+      "connections": "<p>A fellow of the Collegium of Wyvernmere.</p>",
+      "backstory": "<p>Left the elven courts to study human magic, and stayed.</p>"
     }
   },
   "items": [
@@ -315,7 +340,11 @@
         "container": {
           "enabled": false,
           "capacity": ""
-        }
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "izinBackpack0000",
+        "attackId": ""
       }
     },
     {
@@ -338,7 +367,11 @@
           "light",
           "thrown (range 20/60)"
         ],
-        "range": "20/60 ft."
+        "range": "20/60 ft.",
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
       }
     },
     {
@@ -691,7 +724,9 @@
         "higherTiers": "",
         "prepared": 0,
         "castingClass": "",
-        "spellbooks": []
+        "spellbooks": [
+          "izinOldspellbook"
+        ]
       }
     },
     {
@@ -788,6 +823,348 @@
         "spellbooks": [
           "izinSpellbook000"
         ]
+      }
+    },
+    {
+      "_id": "izinBackpack0000",
+      "name": "Backpack",
+      "type": "gear",
+      "img": "icons/svg/chest.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 200,
+        "weight": 5,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": true,
+          "capacity": "1 cubic foot or 30 pounds of gear"
+        },
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinComponentpou",
+      "name": "Component pouch",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "<p>A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description).</p>",
+        "quantity": 1,
+        "cost": 2500,
+        "weight": 2,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": true,
+        "location": "",
+        "containerId": "",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinInk1ouncebot",
+      "name": "Ink (1 ounce bottle)",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 1000,
+        "weight": 0,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "izinBackpack0000",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinInkpen000000",
+      "name": "Ink pen",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "cost": 2,
+        "weight": 0,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "izinBackpack0000",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinParchmentone",
+      "name": "Parchment (one sheet)",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "",
+        "quantity": 6,
+        "cost": 10,
+        "weight": 0,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "izinBackpack0000",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinRations1day0",
+      "name": "Rations (1 day)",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "<p>Rations, aka iron rations, consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts.</p>",
+        "quantity": 2,
+        "cost": 50,
+        "weight": 2,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "izinBackpack0000",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinCandle000000",
+      "name": "Candle",
+      "type": "gear",
+      "img": "icons/svg/light.svg",
+      "system": {
+        "description": "<p>For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for an additional 5 feet.</p>",
+        "quantity": 4,
+        "cost": 1,
+        "weight": 0,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": true,
+          "bright": 5,
+          "dim": 5,
+          "shape": "radius",
+          "minutes": 60,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "izinBackpack0000",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinTinderbox000",
+      "name": "Tinderbox",
+      "type": "gear",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "description": "<p>This small container holds flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a lamp, lantern, military oil, a torch, or anything else with abundant, exposed fuel takes an action. Lighting any other fire takes 1 minute.</p>",
+        "quantity": 1,
+        "cost": 50,
+        "weight": 1,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": false,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "",
+        "containerId": "izinBackpack0000",
+        "attackId": ""
+      }
+    },
+    {
+      "_id": "izinOldspellbook",
+      "name": "Old spellbook",
+      "type": "gear",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "description": "<p>Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells.</p>",
+        "quantity": 1,
+        "cost": 5000,
+        "weight": 3,
+        "category": "Adventuring Gear",
+        "group": "",
+        "bundle": 1,
+        "spellbook": true,
+        "uses": {
+          "value": 0,
+          "max": 0
+        },
+        "light": {
+          "source": false,
+          "bright": 0,
+          "dim": 0,
+          "shape": "radius",
+          "minutes": 0,
+          "fuel": "",
+          "lit": false,
+          "remaining": 0
+        },
+        "container": {
+          "enabled": false,
+          "capacity": ""
+        },
+        "equipped": false,
+        "location": "izinTowerRoom000",
+        "containerId": "",
+        "attackId": ""
       }
     }
   ]

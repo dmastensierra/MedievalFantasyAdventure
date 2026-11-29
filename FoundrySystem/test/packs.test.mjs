@@ -115,7 +115,7 @@ describe("pack documents", () => {
 
   test("light sources and containers", () => {
     assert.deepEqual(named("gear", "Lantern, hooded").system.light,
-      {source: true, bright: 30, dim: 30, shape: "radius", minutes: 360, fuel: "Oil (flask)"});
+      {source: true, bright: 30, dim: 30, shape: "radius", minutes: 360, fuel: "Oil (flask)", lit: false, remaining: 0});
     assert.equal(named("gear", "Lantern, bullseye").system.light.shape, "cone");
     assert.deepEqual(named("gear", "Quiver").system.container, {enabled: true, capacity: "20 arrows"});
     assert.equal(named("gear", "Abacus").system.light.source, false);
@@ -128,6 +128,13 @@ describe("pack documents", () => {
     assert.match(named("gear", "Healer's kit").system.description, /ten uses/);
     assert.match(named("gear", "Oil (flask)").system.description, /lamps and lanterns[\s\S]*Military oil/);
     assert.equal(named("gear", "Abacus").system.description, "");
+    assert.match(named("gear", "Lantern, bullseye").system.description, /60-foot long by 20-foot wide cone/,
+      "the chapter's runs of dashes are hyphens");
+  });
+
+  test("spellbooks and prayerbooks can have spells written in them", () => {
+    assert.deepEqual(items("gear").filter(g => g.system.spellbook).map(g => g.name).sort(), ["Prayerbook", "Spellbook"]);
+    assert.match(named("gear", "Prayerbook").system.description, /leather-bound tome/);
   });
 
   test("system.json declares exactly these packs", async () => {

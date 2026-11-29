@@ -1,3 +1,4 @@
+import {toggleLight} from "../documents/inventory.mjs";
 import {itemFormChanges, prepareItemContext} from "./item-context.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
@@ -15,7 +16,8 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     classes: ["mfa", "item"],
     position: {width: 540, height: 620},
     window: {resizable: true},
-    form: {submitOnChange: true}
+    form: {submitOnChange: true},
+    actions: {toggleLight: ItemSheet.#onToggleLight}
   };
 
   /** The details part's template is chosen by item type; see _configureRenderParts. */
@@ -56,5 +58,15 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   /** @inheritDoc */
   _processFormData(event, form, formData) {
     return itemFormChanges(super._processFormData(event, form, formData));
+  }
+
+  /**
+   * Light the item or put it out, as the Inventory block's flame does:
+   * lighting uses fuel and lights the character's token.
+   * @this {ItemSheet}
+   */
+  static async #onToggleLight() {
+    if ( !this.item.parent ) return;
+    if ( !await toggleLight(this.item.parent, this.item) ) this.render();
   }
 }

@@ -7,6 +7,8 @@
  */
 import {ABILITY_KEYS, formatModifier} from "../rules/abilities.mjs";
 import {MODIFIER_TARGETS} from "../rules/attacks.mjs";
+import {inventoryItems, inventoryLines, isCarried, isContainer} from "../rules/inventory.mjs";
+import {formatMinutes} from "../rules/units.mjs";
 
 /** Coins on the Inventory block, in display order. */
 export const COIN_KEYS = Object.freeze(["cp", "sp", "gp"]);
@@ -160,6 +162,67 @@ export function prepareCoreContext(actor, rules, i18n) {
       label: localize(`MFA.Coin.${key}`),
       name: `system.coins.${key}`,
       value: system.coins[key]
-    }))
+    })),
+
+    inventory: prepareInventory(actor, rules, i18n)
+  };
+}
+
+/** Pounds for an item line: "2", "0.25", "" for nothing. */
+export const formatPounds = lb => (lb ? String(Number(lb.toFixed(2))) : "");
+
+/**
+ * The Inventory block: what the character carries, each container's contents
+ * under it, and the total weight against what they can carry (Requirements:
+ * Inventory Block 5-15).
+ */
+export function prepareInventory(actor, rules, i18n) {
+  const {system} = actor;
+  const localize = key => i18n.localize(key);
+  const format = (key, data) => i18n.format(key, data);
+  const byId = new Map(inventoryItems(actor.items ?? []).map(i => [i.id, i]));
+  const carried = [...byId.values()].filter(i => isCarried(i, byId));
+
+  const lines = inventoryLines(carried).map(({item, depth, weight}) => {
+    const s = item.system;
+    const light = s.light?.source ? {
+      lit: s.light.lit,
+      label: s.light.lit
+        ? format("MFA.Inventory.PutOut", {item: item.name, time: formatMinutes(s.light.remaining)})
+        : format("MFA.Inventory.Light", {item: item.name})
+    } : null;
+    return {
+      id: item.id,
+      name: item.name,
+      quantity: s.quantity,
+      equipped: s.equipped,
+      // In a container: indented, and not equipped (Inventory Block 9, 13).
+      contained: depth > 0,
+      depth: Math.min(depth, 3),
+      container: isContainer(item),
+      // A container weighs itself and its contents (Inventory Block 14).
+      weight: formatPounds(weight),
+      light,
+      equippedLabel: format("MFA.Inventory.Equipped", {item: item.name}),
+      quantityLabel: format("MFA.Inventory.Quantity", {item: item.name}),
+      showLabel: format("MFA.Inventory.Show", {item: item.name})
+    };
+  });
+
+  const load = system.encumbrance;
+  const level = rules.encumbrance.levels.find(l => l.name === load.level);
+  const effects = [];
+  if ( level?.speed ) effects.push(format("MFA.Inventory.Slower", {feet: -level.speed}));
+  if ( level?.disadvantage?.length ) {
+    effects.push(format("MFA.Inventory.Disadvantage", {abilities: level.disadvantage.map(a => localize(rules.abilities[a].abbreviation)).join(", ")}));
+  }
+  return {
+    lines,
+    empty: !lines.length,
+    weight: formatPounds(system.weight) || "0",
+    capacity: load.capacity,
+    status: load.overCapacity ? localize("MFA.Inventory.OverCapacity") : (load.level ?? localize("MFA.Inventory.Unencumbered")),
+    effects: effects.join("; "),
+    encumbered: Boolean(load.level) || load.overCapacity
   };
 }

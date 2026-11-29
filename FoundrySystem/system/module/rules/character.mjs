@@ -9,10 +9,12 @@
 import {ABILITY_KEYS, abilityModifier} from "./abilities.mjs";
 import {deriveAttack, saveDcSources, sumModifiers} from "./attacks.mjs";
 import {bonusesAtLevel} from "./proficiency.mjs";
+import {encumbrance} from "./encumbrance.mjs";
+import {carriedWeight} from "./inventory.mjs";
 import {cantripCount, maxSpellTier, preparedSpellCount} from "./spellcasting.mjs";
 import {spellCaster} from "./spells.mjs";
 
-/** Penalty to skill checks and saving throws per level of exhaustion (13-conditions.md). */
+/** Penalty to skill checks, attack rolls and saving throws per level of exhaustion (13-conditions.md). */
 export const EXHAUSTION_CHECK_PENALTY = 2;
 
 /** Feet of speed lost per level of exhaustion (13-conditions.md). */
@@ -101,16 +103,19 @@ export function skillBonus(row, skill, active, totalLevel, table) {
  * @param {object} [options]
  * @param {{id: string, system: object}[]} [options.spells]  the character's spell items, for
  *   attacks that cast a spell: those use the casting class's level for proficiency
+ * @param {{id: string, type: string, system: object}[]} [options.items]  all the character's items,
+ *   for the weight carried
  * @returns {{
  *   level: number, proficiency: number,
  *   abilities: Record<string, {mod: number|null, check: number, save: number}>,
  *   skills: {core: object[], ancillary: object[]},
  *   initiative: {total: number},
  *   speed: {combat: number, movement: number},
+ *   weight: number, encumbrance: object,  see rules/encumbrance.mjs; it slows the character
  *   spellcasting: object[]
  * }}  Skill rows line up with system.skills, one for one.
  */
-export function deriveCharacter(system, rules, {spells=[]}={}) {
+export function deriveCharacter(system, rules, {spells=[], items=[]}={}) {
   const active = activeClasses(system.classes, rules);
   const level = active.reduce((sum, c) => sum + c.level, 0);
   const {proficiency} = bonusesAtLevel(level, rules.proficiency);
@@ -143,9 +148,13 @@ export function deriveCharacter(system, rules, {spells=[]}={}) {
     };
   };
 
+  // What the character carries, coins included, slows them once it is heavy enough.
+  const weight = carriedWeight(items, system.coins);
+  const load = encumbrance(weight, system.abilities.str.value, rules.encumbrance);
+
   const race = rules.races[system.race];
   const combat = Math.max(0, (race?.speed ?? 0) + (system.speed?.bonus ?? 0)
-    - ((system.exhaustion ?? 0) * EXHAUSTION_SPEED_PENALTY));
+    - ((system.exhaustion ?? 0) * EXHAUSTION_SPEED_PENALTY) + load.speed);
 
   // Spellcasting proficiency uses the casting class's level.
   const spellcasting = active.filter(c => c.data.spellcasting).map(c => {
@@ -176,7 +185,7 @@ export function deriveCharacter(system, rules, {spells=[]}={}) {
     const levels = caster
       ? {totalLevel: caster.entry.level, highestClassLevel: caster.entry.level}
       : {totalLevel: level, highestClassLevel};
-    return deriveAttack(attack, {abilities, ...levels, table: rules.proficiency, modifiers, saveDcs});
+    return deriveAttack(attack, {abilities, ...levels, table: rules.proficiency, modifiers, saveDcs, penalty: checkPenalty});
   });
 
   return {
@@ -190,6 +199,8 @@ export function deriveCharacter(system, rules, {spells=[]}={}) {
     // Exhaustion slows initiative as it does every other check.
     initiative: {total: (abilities.dex.mod ?? 0) + (system.initiative?.bonus ?? 0) - checkPenalty},
     speed: {combat, movement: combat * MOVEMENT_MULTIPLIER},
+    weight,
+    encumbrance: load,
     ac: {total: (system.ac?.value ?? 10) + modifiers.ac},
     attacks,
     invalidModifiers: [...modifiers.invalid],

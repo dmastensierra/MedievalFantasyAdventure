@@ -2,8 +2,9 @@ import {MFA} from "../config.mjs";
 import {ABILITY_KEYS} from "../rules/abilities.mjs";
 import {ATTACK_PROFICIENCY, MODIFIER_TARGETS, blankModifier} from "../rules/attacks.mjs";
 import {deriveCharacter} from "../rules/character.mjs";
+import {TENURES} from "../rules/inventory.mjs";
 
-const {ArrayField, BooleanField, NumberField, SchemaField, StringField} = foundry.data.fields;
+const {ArrayField, BooleanField, HTMLField, NumberField, SchemaField, StringField} = foundry.data.fields;
 
 /** Rows the sheet shows before the player adds more (Requirements: Saves and Skills Block 6 and 8). */
 export const CORE_SKILL_ROWS = 12;
@@ -20,6 +21,9 @@ const integer = (initial, options={}) => new NumberField({required: true, nullab
 
 /** A text field that may be empty. */
 const text = (initial="") => new StringField({required: true, blank: true, initial});
+
+/** Rich text, edited with Foundry's editor. */
+const html = () => new HTMLField({required: true, blank: true});
 
 /** One set of damage on an attack (Requirements: Combat Block 6.6-6.10). */
 const damageField = (enabled, ability) => new SchemaField({
@@ -44,7 +48,8 @@ const damageField = (enabled, ability) => new SchemaField({
  *   abilities.<key>.mod, .check, .save      modifier, ability check total, saving throw total
  *   skills.core[i] / skills.ancillary[i]:   name, category, bonus, values: [{ability, total}]
  *   initiative.total
- *   speed.combat, speed.movement            feet per round and per minute
+ *   speed.combat, speed.movement            feet per round and per minute, after encumbrance
+ *   weight, encumbrance                     pounds carried, coins included, and what that does
  *   ac.total                                armor class with global modifiers
  *   attacks[i].derived                      toHit, damage and save; see rules/attacks.mjs
  *   modifiers[i].invalid                    an active modifier that could not be read
@@ -140,6 +145,34 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
         cp: integer(0, {min: 0}),
         sp: integer(0, {min: 0}),
         gp: integer(0, {min: 0})
+      }),
+
+      // Possessions page: where the character keeps things with some safety
+      // (Requirements: Possessions Page 4-5). Items name a location by its id.
+      locations: new ArrayField(new SchemaField({
+        id: new StringField({required: true, blank: false, initial: () => foundry.utils.randomID()}),
+        kingdom: text(),
+        settlement: text(),
+        description: text(),
+        tenure: new StringField({required: true, choices: TENURES, initial: "owned"}),
+        paidThrough: text(),  // a date, as the player writes it
+        owner: text(),        // the owner, or the liege it is held from
+        notes: text()
+      })),
+
+      // Bio page
+      bio: new SchemaField({
+        age: text(),
+        size: text(),
+        height: text(),
+        weight: text(),
+        eyes: text(),
+        skin: text(),
+        hair: text(),
+        titles: new ArrayField(new SchemaField({title: text(), grantedBy: text()})),
+        description: html(),
+        connections: html(),  // family, allies and organizations
+        backstory: html()
       })
     };
   }
@@ -147,8 +180,8 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
-    const spells = this.parent?.items?.filter(i => i.type === "spell") ?? [];
-    const derived = deriveCharacter(this, MFA, {spells});
+    const items = this.parent?.items ? [...this.parent.items] : [];
+    const derived = deriveCharacter(this, MFA, {spells: items.filter(i => i.type === "spell"), items});
     this.level = derived.level;
     this.proficiency = derived.proficiency;
     for ( const key of ABILITY_KEYS ) Object.assign(this.abilities[key], derived.abilities[key]);
@@ -157,6 +190,8 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     }
     this.initiative.total = derived.initiative.total;
     Object.assign(this.speed, derived.speed);
+    this.weight = derived.weight;
+    this.encumbrance = derived.encumbrance;
     this.ac.total = derived.ac.total;
     this.attacks.forEach((attack, i) => { attack.derived = derived.attacks[i]; });
     this.modifiers.forEach((modifier, i) => { modifier.invalid = derived.invalidModifiers.includes(i); });

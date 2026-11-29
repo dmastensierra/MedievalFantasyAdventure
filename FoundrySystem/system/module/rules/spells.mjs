@@ -2,6 +2,10 @@
  * Casting and preparing spells (14-magic.md, and each casting class in
  * 05-classes.md). Plain functions, no Foundry.
  */
+import {inventoryItems, isCarried} from "./inventory.mjs";
+
+/** Kept here too, where the spell code first used it. */
+export {formatMinutes} from "./units.mjs";
 
 /** "The DC for casting a spell is 14 plus the spell level." */
 export const CASTING_DC_BASE = 14;
@@ -25,13 +29,15 @@ export const WIZARD_MINIMUM_INTELLIGENCE = 13;
 export const castingDc = tier => CASTING_DC_BASE + tier;
 
 /**
- * Ids of the spellbooks and prayer books among a character's items.
- * Phase 8 narrows this to the books carried.
+ * Ids of the spellbooks and prayer books a character carries: only those can
+ * be cast from or prepared from (Requirements: Spells Page 3 and 5). A book
+ * left at home, or in a chest there, does not count.
  * @param {Iterable<{id: string, type: string, system: object}>} items
  * @returns {Set<string>}
  */
 export function spellbookIds(items) {
-  return new Set([...items].filter(i => (i.type === "gear") && i.system.spellbook).map(i => i.id));
+  const byId = new Map(inventoryItems(items).map(i => [i.id, i]));
+  return new Set([...byId.values()].filter(i => (i.type === "gear") && i.system.spellbook && isCarried(i, byId)).map(i => i.id));
 }
 
 /**
@@ -246,10 +252,3 @@ export function preparationsLost(before, after, spells, spellcasting) {
   return [];
 }
 
-/** "1 h 30 min", "20 min", "0 min". */
-export function formatMinutes(minutes) {
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if ( !hours ) return `${rest} min`;
-  return rest ? `${hours} h ${rest} min` : `${hours} h`;
-}

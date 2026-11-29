@@ -7,3 +7,23 @@
     <input type="number" name="system.cost" value="{{system.cost}}" min="0" step="any"></label>
   <span class="mfa-field mfa-item-note"><span class="mfa-label">{{localize "MFA.Item.Each"}}</span>{{costText}}, {{weightText}}</span>
 </div>
+{{#if inventory}}
+<fieldset class="mfa-item-owned">
+  <legend>{{localize "MFA.Spell.OnCharacter"}}</legend>
+  <div class="mfa-item-row">
+    <label class="mfa-check"><input type="checkbox" name="system.equipped"{{#if system.equipped}} checked{{/if}}{{#if inventory.inContainer}} disabled{{/if}}>
+      {{localize "MFA.Item.Equipped"}}</label>
+    {{#if inventory.totalWeight}}<span class="mfa-item-note">{{inventory.totalWeight}}</span>{{/if}}
+  </div>
+  <div class="mfa-item-row">
+    <label class="mfa-field mfa-grow"><span class="mfa-label">{{localize "MFA.Item.InContainer"}}</span>
+      <select name="{{inventory.container.name}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" inventory.container}}</select></label>
+    <label class="mfa-field mfa-grow"><span class="mfa-label">{{localize "MFA.Possessions.Location"}}</span>
+      <select name="{{inventory.location.name}}"{{#if inventory.inContainer}} disabled data-tooltip="{{localize "MFA.Item.WithItsContainer"}}"{{/if}}>
+        {{> "systems/mfa/templates/actor/character/core/options.hbs" inventory.location}}</select></label>
+  </div>
+  <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.UsedBy"}}</span>
+    <select name="{{inventory.attack.name}}" data-tooltip="{{localize "MFA.Item.UsedByHint"}}">
+      {{> "systems/mfa/templates/actor/character/core/options.hbs" inventory.attack}}</select></label>
+</fieldset>
+{{/if}}

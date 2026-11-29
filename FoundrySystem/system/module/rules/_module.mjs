@@ -3,6 +3,7 @@ export * from "./attacks.mjs";
 export * from "./character.mjs";
 export * from "./checks.mjs";
 export * from "./encumbrance.mjs";
+export * from "./inventory.mjs";
 export * from "./proficiency.mjs";
 export * from "./spellcasting.mjs";
 export * from "./spells.mjs";

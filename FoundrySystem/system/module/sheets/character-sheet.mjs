@@ -1,12 +1,17 @@
 import AttackConfig from "../apps/attack-config.mjs";
 import SpellPreparation from "../apps/spell-preparation.mjs";
 import {blankModifier} from "../rules/attacks.mjs";
+import {promptAmmunition} from "../dice/attacks.mjs";
 import {rollInitiative} from "../dice/checks.mjs";
 import {promptGoodRest} from "../dice/good-rest-prompt.mjs";
 import {postSpell, promptCastSpell, spellbookForNewSpell} from "../dice/spells.mjs";
+import {toggleLight} from "../documents/inventory.mjs";
+import {itemFieldChanges} from "../rules/inventory.mjs";
 import {spellbookIds} from "../rules/spells.mjs";
+import {BIO_TEXTS, prepareBioContext} from "./bio-context.mjs";
 import {prepareCoreContext} from "./core-context.mjs";
 import {fitAll, fitText} from "./fit-text.mjs";
+import {locationLabel, preparePossessionsContext} from "./possessions-context.mjs";
 import {prepareSpellsContext} from "./spells-context.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
@@ -21,8 +26,10 @@ const CORE_PARTIALS = ["options", "identity", "selection", "attributes", "saves-
 /**
  * The MFA character sheet: Core, Spells, Possessions and Bio tabs.
  *
- * The Core tab follows FoundryCharSheet/MFACharSheetCoreTab.png; the other
- * tabs are placeholders until their phases.
+ * The Core tab follows FoundryCharSheet/MFACharSheetCoreTab.png; the others
+ * follow FoundryCharSheet/Requirements.md. Inputs that change one of the
+ * character's items rather than the character (a spell's prepared count, an
+ * item's quantity or location) carry data-item-field and save to that item.
  */
 export default class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** @override */
@@ -43,7 +50,15 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       spellToChat: CharacterSheet.#onSpellToChat,
       showSpell: CharacterSheet.#onShowSpell,
       openSpellList: CharacterSheet.#onOpenSpellList,
-      prepareSpells: CharacterSheet.#onPrepareSpells
+      prepareSpells: CharacterSheet.#onPrepareSpells,
+      showItem: CharacterSheet.#onShowItem,
+      toggleLight: CharacterSheet.#onToggleLight,
+      createItem: CharacterSheet.#onCreateItem,
+      deleteItem: CharacterSheet.#onDeleteItem,
+      addLocation: CharacterSheet.#onAddLocation,
+      deleteLocation: CharacterSheet.#onDeleteLocation,
+      addTitle: CharacterSheet.#onAddTitle,
+      deleteTitle: CharacterSheet.#onDeleteTitle
     }
   };
 
@@ -75,6 +90,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     context.actor = this.actor;
     context.core = prepareCoreContext(this.actor, CONFIG.MFA, game.i18n);
     context.spells = prepareSpellsContext(this.actor, CONFIG.MFA, game.i18n);
+    context.possessions = preparePossessionsContext(this.actor, CONFIG.MFA, game.i18n);
     return context;
   }
 
@@ -82,6 +98,14 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
     if ( partId in context.tabs ) context.tab = context.tabs[partId];
+    if ( partId === "bio" ) {
+      const {TextEditor} = foundry.applications.ux;
+      const enriched = {};
+      for ( const key of BIO_TEXTS ) {
+        enriched[key] = await TextEditor.implementation.enrichHTML(this.actor.system.bio[key], {relativeTo: this.actor});
+      }
+      context.bio = prepareBioContext(this.actor, game.i18n, {enriched, editable: this.isEditable});
+    }
     return context;
   }
 
@@ -92,12 +116,12 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     this.element.addEventListener("input", event => {
       if ( event.target.matches?.(".mfa-fit") ) fitText(event.target);
     });
-    // A spell's prepared count belongs to the spell item, not the character.
+    // A spell's prepared count, an item's quantity, equipped box or location belong to the item.
     this.element.addEventListener("change", event => {
-      const input = event.target.closest?.(".mfa-spell-prepared");
+      const input = event.target.closest?.("[data-item-field]");
       if ( !input ) return;
-      const spell = this.actor.items.get(input.dataset.itemId);
-      spell?.update({"system.prepared": Math.max(0, Math.floor(Number(input.value) || 0))});
+      const item = this.actor.items.get(input.closest("[data-item-id]")?.dataset.itemId);
+      item?.update(itemFieldChanges(input));
     });
   }
 
@@ -180,10 +204,13 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
    */
   static async #onRollAttack(event, target) {
     const attackId = CharacterSheet.#attackId(target);
+    // With more than one kind of ammunition left (arrows, and arrows +1), which to use.
+    const ammo = event.shiftKey ? {} : await promptAmmunition(this.actor, attackId);
+    if ( !ammo ) return;
     const spellId = this.actor.system.attacks.find(a => a.id === attackId)?.spellId;
     const spell = spellId ? this.actor.items.get(spellId) : null;
     const cast = (spell && !event.shiftKey) ? await promptCastSpell(this.actor, spell) : {};
-    if ( cast ) return this.actor.rollAttack(attackId, {cast});
+    if ( cast ) return this.actor.rollAttack(attackId, {cast, ...ammo});
   }
 
   /**
@@ -250,6 +277,91 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   /** Open the Spells compendium, to drag spells from. */
   static #onOpenSpellList() {
     game.packs.get("mfa.spells")?.render(true);
+  }
+
+  /** The item a clicked element belongs to. */
+  static #item(sheet, target) {
+    return sheet.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+  }
+
+  /**
+   * Open an item's sheet: its details, container, location and more.
+   * @this {CharacterSheet}
+   */
+  static #onShowItem(event, target) {
+    CharacterSheet.#item(this, target)?.sheet.render(true);
+  }
+
+  /**
+   * Light a light source, or put it out.
+   * @this {CharacterSheet}
+   */
+  static #onToggleLight(event, target) {
+    const item = CharacterSheet.#item(this, target);
+    if ( item ) return toggleLight(this.actor, item);
+  }
+
+  /**
+   * Add a new piece of gear, carried, and open it to fill in.
+   * @this {CharacterSheet}
+   */
+  static async #onCreateItem() {
+    const [item] = await this.actor.createEmbeddedDocuments("Item", [{name: game.i18n.localize("MFA.Possessions.NewItemName"), type: "gear"}]);
+    item?.sheet.render(true);
+  }
+
+  /**
+   * Delete an item, after asking.
+   * @this {CharacterSheet}
+   */
+  static #onDeleteItem(event, target) {
+    return CharacterSheet.#item(this, target)?.deleteDialog();
+  }
+
+  /**
+   * Add a storage location.
+   * @this {CharacterSheet}
+   */
+  static async #onAddLocation() {
+    const locations = [...foundry.utils.deepClone(this.actor._source.system.locations), {id: foundry.utils.randomID()}];
+    await this.actor.update({"system.locations": locations});
+  }
+
+  /**
+   * Delete a storage location, after asking. What is kept there stays listed,
+   * under "Location deleted", to be moved.
+   * @this {CharacterSheet}
+   */
+  static async #onDeleteLocation(event, target) {
+    const id = target.closest("[data-location-id]")?.dataset.locationId;
+    const location = this.actor.system.locations.find(l => l.id === id);
+    if ( !location ) return;
+    const name = locationLabel(location) || game.i18n.localize("MFA.Possessions.ThisLocation");
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: {title: game.i18n.localize("MFA.Possessions.DeleteLocationTitle")},
+      content: `<p>${foundry.utils.escapeHTML(game.i18n.format("MFA.Possessions.DeleteLocationConfirm", {location: name}))}</p>`
+    });
+    if ( !confirmed ) return;
+    await this.actor.update({"system.locations": this.actor._source.system.locations.filter(l => l.id !== id)});
+  }
+
+  /**
+   * Add a title granted.
+   * @this {CharacterSheet}
+   */
+  static async #onAddTitle() {
+    const titles = [...foundry.utils.deepClone(this.actor._source.system.bio.titles), {title: "", grantedBy: ""}];
+    await this.actor.update({"system.bio.titles": titles});
+  }
+
+  /**
+   * Delete a title.
+   * @this {CharacterSheet}
+   */
+  static async #onDeleteTitle(event, target) {
+    const index = Number(target.closest("[data-index]")?.dataset.index);
+    const titles = this.actor._source.system.bio.titles.filter((_, i) => i !== index);
+    await this.actor.update({"system.bio.titles": titles});
   }
 
   /** Show the setup window for one of an actor's attacks. */

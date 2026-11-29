@@ -168,6 +168,12 @@ describe("exhaustion", () => {
   test("costs 2 per level on initiative too", () => {
     assert.equal(d.initiative.total, 3 - 4);
   });
+
+  test("costs 2 per level on attack rolls, not on damage", () => {
+    const tired = deriveCharacter({...dougal, exhaustion: 2}, rules);
+    assert.deepEqual(tired.attacks.map(a => `${a.toHit.label} ${a.damage.map(x => x.label).join(" + ")}`),
+      ["+2 1d8+3", "+2 1d6+3"]);
+  });
 });
 
 describe("speed", () => {

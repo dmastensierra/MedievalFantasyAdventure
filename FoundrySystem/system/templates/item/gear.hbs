@@ -29,6 +29,14 @@
       <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.Fuel"}}</span>
         <input type="text" name="system.light.fuel" value="{{system.light.fuel}}"></label>
     </div>
+    {{#if inventory}}{{#if system.light.source}}
+    <div class="mfa-item-row">
+      <label class="mfa-check" data-tooltip="{{localize "MFA.Item.LitHint"}}">
+        <input type="checkbox" data-action="toggleLight"{{#if system.light.lit}} checked{{/if}}> {{localize "MFA.Item.Lit"}}</label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Item.MinutesLeft"}}</span>
+        <input type="number" name="system.light.remaining" value="{{system.light.remaining}}" min="0" step="1" inputmode="numeric"></label>
+    </div>
+    {{/if}}{{/if}}
   </fieldset>
 
   <fieldset>

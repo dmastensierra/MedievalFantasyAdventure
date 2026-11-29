@@ -91,3 +91,11 @@ export function formatWeight(lb) {
 export function coinWeight({cp=0, sp=0, gp=0}={}) {
   return (cp / COINS_PER_POUND.cp) + (sp / COINS_PER_POUND.sp) + (gp / COINS_PER_POUND.gp);
 }
+
+/** A time for display: 90 -> "1 h 30 min", 20 -> "20 min", 0 -> "0 min". */
+export function formatMinutes(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if ( !hours ) return `${rest} min`;
+  return rest ? `${hours} h ${rest} min` : `${hours} h`;
+}

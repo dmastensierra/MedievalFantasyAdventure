@@ -8,8 +8,9 @@
  */
 import {criticalFormula, formulaFrom} from "../rules/attacks.mjs";
 import {MESSAGE_MODES, checkFormula} from "../rules/checks.mjs";
+import {ammunitionFor} from "../rules/inventory.mjs";
 import {MFA} from "../config.mjs";
-import {naturalD20} from "./checks.mjs";
+import {abilityAdvantage, naturalD20} from "./checks.mjs";
 import {castSpell} from "./spells.mjs";
 
 export const ATTACK_CARD = "systems/mfa/templates/chat/attack.hbs";
@@ -57,11 +58,24 @@ export function damageTaken(amount, multiplier=1) {
  * @param {string} attackId
  * @param {object} [options]
  * @param {object} [options.cast]  how to cast the attack's spell, if it has one: see castSpell()
- * @returns {Promise<ChatMessage|null>}  null if the attack's spell could not be cast
+ * @param {string} [options.ammo]  the id of the item to use up, of those linked to the attack;
+ *                                 the first with any left if omitted
+ * @returns {Promise<ChatMessage|null>}  null if the attack's spell could not be cast, or it
+ *   has ammunition and none is left
  */
-export async function rollAttack(actor, attackId, {cast={}}={}) {
+export async function rollAttack(actor, attackId, {cast={}, ammo}={}) {
   const attack = actor.system.attacks.find(a => a.id === attackId);
   if ( !attack ) throw new Error(`${actor.name} has no attack ${attackId}`);
+
+  // An attack with items linked to it uses one up (an arrow for a bow), and is not rolled without one.
+  const ammunition = ammunitionFor(attackId, actor.items);
+  const used = ammunition.available.find(i => i.id === ammo) ?? ammunition.available[0] ?? null;
+  if ( ammunition.linked.length && !used ) {
+    ui.notifications.warn(format("MFA.Attack.NoAmmunition", {
+      name: attack.name, items: ammunition.linked.map(i => i.name).join(", ")
+    }));
+    return null;
+  }
 
   // An attack that casts a spell: the spell must be cast first, and the attack follows only if it works.
   if ( attack.spellId ) {
@@ -75,7 +89,8 @@ export async function rollAttack(actor, attackId, {cast={}}={}) {
   }
 
   const {toHit, damage, save} = attack.derived;
-  const {advantage, audience} = actor.system.rollOptions;
+  const {audience} = actor.system.rollOptions;
+  const {advantage, notes} = abilityAdvantage(actor, attack.toHit.ability);
   const rolls = [];
 
   let hit = null;
@@ -83,7 +98,7 @@ export async function rollAttack(actor, attackId, {cast={}}={}) {
     const roll = await new Roll(toHitFormula(advantage, toHit)).evaluate();
     rolls.push(roll);
     const parts = [localize("MFA.Attack.AttackRoll")];
-    if ( advantage !== "normal" ) parts.push(localize(`MFA.Roll.${advantage === "advantage" ? "Advantage" : "Disadvantage"}`));
+    if ( advantage !== "normal" ) parts.push(localize(`MFA.Roll.${advantage === "advantage" ? "Advantage" : "Disadvantage"}`), ...notes);
     parts.push(withModifiers([...new Set(toHit.extra.map(e => e.label).filter(Boolean))]));
     hit = {roll, outcome: naturalOutcome(naturalD20(roll), toHit.critical), flavor: parts.filter(Boolean).join(" · ")};
   }
@@ -113,14 +128,17 @@ export async function rollAttack(actor, attackId, {cast={}}={}) {
       effect: save.effect
     } : null,
     range: attack.range,
+    ammo: used ? format("MFA.Attack.AmmoLeft", {item: used.name, left: used.system.quantity - 1}) : "",
     description: attack.description,
     labels: {apply: localize("MFA.Damage.Apply"), half: localize("MFA.Damage.Half"), double: localize("MFA.Damage.Double")}
   });
 
-  return ChatMessage.create(
+  const message = await ChatMessage.create(
     {speaker: ChatMessage.getSpeaker({actor}), flavor: attack.name, content, rolls, sound: CONFIG.sounds?.dice},
     {messageMode: MESSAGE_MODES[audience] ?? MESSAGE_MODES.public}
   );
+  if ( used ) await used.update({"system.quantity": used.system.quantity - 1});
+  return message;
 }
 
 /**
@@ -160,4 +178,31 @@ export function activateAttackCard(message, html) {
       }
     });
   }
+}
+
+export const AMMUNITION_DIALOG = "systems/mfa/templates/dialogs/ammunition.hbs";
+
+/**
+ * Ask which item an attack should use up, when more than one linked to it
+ * has any left: regular arrows or arrows +1 (Requirements, top level 4).
+ * @param {Actor} actor
+ * @param {string} attackId
+ * @returns {Promise<{ammo?: string}|null>}  {} when there is nothing to choose; null if dismissed
+ */
+export async function promptAmmunition(actor, attackId) {
+  const {available} = ammunitionFor(attackId, actor.items);
+  if ( available.length < 2 ) return {};
+  const attack = actor.system.attacks.find(a => a.id === attackId);
+  const content = await foundry.applications.handlebars.renderTemplate(AMMUNITION_DIALOG, {
+    question: format("MFA.Attack.AmmoQuestion", {name: attack.name}),
+    items: available.map((item, i) => ({
+      id: item.id, checked: i === 0, label: format("MFA.Attack.AmmoOption", {item: item.name, left: item.system.quantity})
+    }))
+  });
+  const data = await foundry.applications.api.DialogV2.input({
+    window: {title: attack.name},
+    content,
+    ok: {label: localize("MFA.Attack.Roll"), icon: "fa-solid fa-dice-d20"}
+  });
+  return data ? {ammo: data.ammo} : null;
 }

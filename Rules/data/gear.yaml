@@ -137,6 +137,10 @@ adventuring-gear:
     cost: 5 sp
     weight: 1 lb.
     container: 20 sling bullets or 50 blowgun needles, among other things
+  # Not in the table. The chapter describes it as a spellbook's 100 vellum
+  # pages, half of them written, so its cost and weight are a guess: a
+  # spellbook's.
+  - { name: Prayerbook, cost: 50 gp, weight: 3 lb., spellbook: true }
   - name: Quiver
     cost: 1 gp
     weight: 1 lb.

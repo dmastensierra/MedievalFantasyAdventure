@@ -118,11 +118,12 @@ test("clicking a value rolls the check it stands for", async () => {
   await assert.rejects(roll.call({actor}, new Event("click"), {dataset: {check: "attack"}}), /Unknown check/);
 });
 
-/** An actor's items, as Foundry's Collection offers them to the sheet. */
+/** An actor's items, as Foundry's Collection offers them to the sheet: by id, and iterating the items. */
 function itemsOf(items) {
   const collection = new Map(items.map(i => [i.id, i]));
   collection.filter = condition => [...collection.values()].filter(condition);
   collection.find = condition => [...collection.values()].find(condition);
+  collection[Symbol.iterator] = () => collection.values();
   return collection;
 }
 
@@ -247,6 +248,63 @@ test("Prepare spells opens the preparation window; so does a good rest, for a sp
   ], "not after a poor rest, nor for a character who casts nothing");
 });
 
+test("an attack with more than one kind of ammunition left asks which, unless Shift is held", async () => {
+  const calls = [];
+  const arrows = (id, name, quantity) => ({id, name, type: "gear", system: {quantity, attackId: "bow", location: "", containerId: ""}});
+  const actor = {
+    id: "actor1", name: "Dougal",
+    system: {attacks: [{id: "bow", name: "Shortbow", spellId: ""}]},
+    items: itemsOf([arrows("a1", "Arrows", 5), arrows("a2", "Arrows +1", 2), arrows("a3", "Arrows +2", 0)]),
+    rollAttack: (id, options) => calls.push(`roll ${id} ${JSON.stringify(options)}`)
+  };
+  globalThis.game = {i18n: {localize: key => key, format: key => key}};
+  foundry.applications.handlebars = {renderTemplate: async (template, context) => {
+    calls.push(`ask ${context.items.map(i => `${i.id}${i.checked ? "*" : ""}`).join(" ")}`);
+    return "";
+  }};
+  foundry.applications.api.DialogV2.input = async () => ({ammo: "a2"});
+  const {rollAttack} = CharacterSheet.DEFAULT_OPTIONS.actions;
+  const line = {closest: () => ({dataset: {attackId: "bow"}}), dataset: {}};
+  await rollAttack.call({actor}, new Event("click"), line);
+  await rollAttack.call({actor}, {shiftKey: true}, line);
+  foundry.applications.api.DialogV2.input = async () => null;
+  await rollAttack.call({actor}, new Event("click"), line);
+  actor.items.get("a2").system.quantity = 0;
+  await rollAttack.call({actor}, new Event("click"), line);
+  assert.deepEqual(calls, [
+    "ask a1* a2", 'roll bow {"cast":{},"ammo":"a2"}',
+    'roll bow {"cast":{}}',
+    "ask a1* a2",
+    'roll bow {"cast":{}}'
+  ], "Shift takes the first; dismissing rolls nothing; with one kind left there is nothing to ask");
+});
+
+test("an item's line opens it, lights it, or deletes it", async () => {
+  const calls = [];
+  const torch = {
+    id: "torch1", name: "Torch", type: "gear",
+    system: {quantity: 2, light: {source: true, lit: false, remaining: 0, minutes: 60, fuel: "", bright: 20, dim: 20, shape: "radius"}},
+    sheet: {render: force => calls.push(`show ${force}`)},
+    deleteDialog: () => calls.push("delete?")
+  };
+  const actor = {
+    items: itemsOf([torch]),
+    updateEmbeddedDocuments: async (type, updates) => calls.push(`${type} ${JSON.stringify(updates)}`),
+    update: async data => calls.push(`token light ${data.prototypeToken.light.bright}`)
+  };
+  const line = {closest: () => ({dataset: {itemId: "torch1"}}), dataset: {}};
+  const {showItem, toggleLight, deleteItem} = CharacterSheet.DEFAULT_OPTIONS.actions;
+  await showItem.call({actor}, new Event("click"), line);
+  await toggleLight.call({actor}, new Event("click"), line);
+  await deleteItem.call({actor}, new Event("click"), line);
+  assert.deepEqual(calls, [
+    "show true",
+    'Item [{"_id":"torch1","system.light.lit":true,"system.light.remaining":60,"system.quantity":1}]',
+    "token light 0",
+    "delete?"
+  ], "the stand-in torch is not really lit, so the token stays dark");
+});
+
 test("every label in the code is translated", async () => {
   const keys = Object.values(MFA.abilities).flatMap(a => [a.label, a.abbreviation]);
   keys.push(...COIN_KEYS.map(k => `MFA.Coin.${k}`));
@@ -255,12 +313,16 @@ test("every label in the code is translated", async () => {
   keys.push(...["critical", "critical-if-hit", "miss"].map(o => `MFA.Attack.Outcome.${o}`));
   keys.push(...["CriticalSuccess", "Success", "Failure"].map(r => `MFA.Spell.${r}`));
   keys.push(...["book", "intelligence"].map(r => `MFA.Prepare.Cannot.${r}`));
+  keys.push(...["owned", "leased"].map(t => `MFA.Possessions.Tenure.${t}`));
+  keys.push(...["age", "size", "height", "weight", "eyes", "skin", "hair", "description", "connections", "backstory"]
+    .map(k => `MFA.Bio.${k}`));
   for ( const file of [
     "mfa.mjs", "module/sheets/core-context.mjs", "module/sheets/character-sheet.mjs", "module/dice/checks.mjs",
     "module/dice/good-rest-prompt.mjs", "module/dice/attacks.mjs", "module/apps/attack-config.mjs",
     "module/apps/attack-config-context.mjs", "module/dice/spells.mjs", "module/sheets/spells-context.mjs",
     "module/sheets/item-context.mjs", "module/documents/actor.mjs", "module/apps/spell-preparation.mjs",
-    "module/apps/spell-preparation-context.mjs"
+    "module/apps/spell-preparation-context.mjs", "module/documents/inventory.mjs", "module/sheets/possessions-context.mjs",
+    "module/sheets/bio-context.mjs", "module/sheets/item-sheet.mjs"
   ] ) {
     const source = await readFile(path.join(SYSTEM_DIR, file), "utf8");
     keys.push(...[...source.matchAll(/"(MFA\.[\w.]+)"/g)].map(m => m[1]));

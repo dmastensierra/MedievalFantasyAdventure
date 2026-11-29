@@ -1,3 +1,87 @@
-<section class="tab {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
-  <p class="mfa-placeholder">Possessions and storage locations arrive in Phase 8.</p>
+<section class="tab mfa-possessions {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  <section class="mfa-block mfa-locations">
+    <h3 class="mfa-section-title">{{localize "MFA.Possessions.Locations"}}
+      <button type="button" class="mfa-add" data-action="addLocation" aria-label="{{localize "MFA.Possessions.AddLocation"}}"
+              data-tooltip="{{localize "MFA.Possessions.AddLocation"}}"><i class="fa-solid fa-plus" inert></i></button>
+    </h3>
+    {{#each possessions.places}}
+    <div class="mfa-location" data-location-id="{{id}}">
+      <input type="hidden" name="{{prefix}}.id" value="{{id}}">
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Possessions.Description"}}</span>
+        <input type="text" name="{{prefix}}.description" value="{{description}}" placeholder="{{localize "MFA.Possessions.DescriptionHint"}}"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Possessions.Settlement"}}</span>
+        <input type="text" name="{{prefix}}.settlement" value="{{settlement}}"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Possessions.Kingdom"}}</span>
+        <input type="text" name="{{prefix}}.kingdom" value="{{kingdom}}"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Possessions.Tenure.Label"}}</span>
+        <select name="{{prefix}}.tenure">{{#each tenures}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Possessions.PaidThrough"}}</span>
+        <input type="text" name="{{prefix}}.paidThrough" value="{{paidThrough}}"></label>
+      <label class="mfa-field"><span class="mfa-label">{{localize "MFA.Possessions.Owner"}}</span>
+        <input type="text" name="{{prefix}}.owner" value="{{owner}}"></label>
+      <label class="mfa-field mfa-location-notes"><span class="mfa-label">{{localize "MFA.Possessions.Notes"}}</span>
+        <input type="text" name="{{prefix}}.notes" value="{{notes}}"></label>
+      <button type="button" class="mfa-icon mfa-delete" data-action="deleteLocation" aria-label="{{deleteLabel}}" data-tooltip="{{deleteLabel}}">
+        <i class="fa-solid fa-trash" inert></i></button>
+    </div>
+    {{else}}
+    <p class="mfa-later">{{localize "MFA.Possessions.NoLocations"}}</p>
+    {{/each}}
+  </section>
+
+  <section class="mfa-block mfa-possession-groups">
+    <h3 class="mfa-section-title">{{localize "MFA.Possessions.Title"}}
+      <button type="button" class="mfa-add" data-action="createItem" aria-label="{{localize "MFA.Possessions.NewItem"}}"
+              data-tooltip="{{localize "MFA.Possessions.NewItem"}}"><i class="fa-solid fa-plus" inert></i></button>
+    </h3>
+    <div class="mfa-possession-head">
+      <span class="mfa-label">{{localize "MFA.Inventory.Qty"}}</span>
+      <span class="mfa-label">{{localize "MFA.Inventory.Item"}}</span>
+      <span class="mfa-label">{{localize "MFA.Inventory.Lb"}}</span>
+      <span class="mfa-label">{{localize "MFA.Possessions.Location"}}</span>
+    </div>
+    {{#each possessions.groups}}
+    <section class="mfa-possession-group{{#if unknown}} mfa-unknown{{/if}}">
+      <h4 class="mfa-possession-place"><span>{{title}}</span> <span class="mfa-possession-total">{{weight}} {{localize "MFA.Inventory.Lb"}}</span></h4>
+      <ol class="mfa-possession-list">
+        {{#each lines}}
+        <li class="mfa-possession{{#if contained}} mfa-contained mfa-depth-{{depth}}{{/if}}" data-item-id="{{id}}">
+          <input class="mfa-item-qty" type="number" value="{{quantity}}" min="0" step="1" inputmode="numeric"
+                 data-item-field="system.quantity" aria-label="{{quantityLabel}}">
+          <button type="button" class="mfa-roll mfa-possession-name" data-action="showItem" data-tooltip="{{showLabel}}">
+            {{#if container}}<i class="fa-solid fa-box-open" inert></i> {{/if}}{{name}}</button>
+          <span class="mfa-item-weight">{{weight}}</span>
+          {{#if contained}}<span class="mfa-possession-inside">{{inside}}</span>{{else}}
+          <select data-item-field="system.location" aria-label="{{whereLabel}}">
+            {{#each where}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+          </select>{{/if}}
+          <button type="button" class="mfa-icon mfa-delete" data-action="deleteItem" aria-label="{{deleteLabel}}" data-tooltip="{{deleteLabel}}">
+            <i class="fa-solid fa-trash" inert></i></button>
+        </li>
+        {{/each}}
+      </ol>
+      {{#if empty}}<p class="mfa-later">{{localize "MFA.Possessions.Nothing"}}</p>{{/if}}
+    </section>
+    {{/each}}
+    <p class="mfa-later">{{localize "MFA.Possessions.DropHint"}}</p>
+  </section>
+
+  {{#if possessions.hasSpellbooks}}
+  <section class="mfa-block mfa-spellbooks">
+    <h3 class="mfa-section-title">{{localize "MFA.Possessions.Spellbooks"}}</h3>
+    {{#each possessions.spellbooks}}
+    <div class="mfa-spellbook" data-item-id="{{id}}">
+      <h4 class="mfa-spellbook-name">
+        <button type="button" class="mfa-roll" data-action="showItem" data-tooltip="{{showLabel}}">{{name}}</button>
+        <span class="mfa-label{{#unless carried}} mfa-left-behind{{/unless}}">{{where}}</span>
+      </h4>
+      {{#each tiers}}
+      <p class="mfa-spellbook-tier"><span class="mfa-label">{{label}}</span> {{spells}}</p>
+      {{else}}
+      <p class="mfa-later">{{localize "MFA.Possessions.NothingWritten"}}</p>
+      {{/each}}
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
 </section>

@@ -38,7 +38,7 @@ const TEXT = [
   ["text", "bg"], ["text", "surface"], ["muted", "bg"], ["muted", "surface"],
   ["on-accent", "accent"], ["on-selected", "selected"],
   ["coin-text", "cp"], ["coin-text", "sp"], ["coin-text", "gp"],
-  ["danger", "surface"], ["danger", "bg"]
+  ["danger", "surface"], ["danger", "bg"], ["flame", "surface"], ["flame", "bg"]
 ];
 const INTERFACE = [
   ["border-strong", "surface"], ["border-strong", "bg"], ["border", "surface"],

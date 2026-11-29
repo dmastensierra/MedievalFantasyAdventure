@@ -1,9 +1,9 @@
 /**
  * Data models for items: weapons, armor, gear (tools included) and spells.
  *
- * Compendium entries come from Rules/data via tools/build-packs.mjs. The
- * inventory (Phase 8) builds on these: what is equipped, carried in what,
- * and kept where.
+ * Compendium entries come from Rules/data via tools/build-packs.mjs. On a
+ * character, carried items also record what is equipped, carried in what,
+ * and kept where; see rules/inventory.mjs.
  */
 const {ArrayField, BooleanField, HTMLField, NumberField, SchemaField, StringField} = foundry.data.fields;
 
@@ -13,14 +13,28 @@ const optionalInteger = (options={}) => new NumberField({required: true, nullabl
 const text = (initial="") => new StringField({required: true, blank: true, initial});
 const html = () => new HTMLField({required: true, blank: true});
 
-/** What every carried item has. Weight and cost are for one of them. */
+/**
+ * What every carried item has. Weight and cost are for one of them.
+ *
+ * On a character (Requirements: Inventory Block, Possessions Page):
+ *   equipped     worn or in hand; never while in a container
+ *   location     the id of one of the character's storage locations, or "" for
+ *                carried. An item in a container is wherever its container is.
+ *   containerId  the id of the container item it is in, or ""
+ *   attackId     the id of the attack line that uses one up each time it is
+ *                rolled (arrows for a bow), or ""
+ */
 function carried() {
   return {
     description: html(),
     quantity: integer(1, {min: 0}),
     weight: number(0, {min: 0}),  // pounds, each
     cost: number(0, {min: 0}),    // copper pieces, each; a sling bullet is 0.2
-    category: text()
+    category: text(),
+    equipped: new BooleanField(),
+    location: text(),
+    containerId: text(),
+    attackId: text()
   };
 }
 
@@ -73,7 +87,9 @@ export class GearData extends foundry.abstract.TypeDataModel {
         dim: integer(0, {min: 0}),      // beyond the bright radius, as the rules word it
         shape: new StringField({required: true, choices: ["radius", "cone"], initial: "radius"}),
         minutes: number(0, {min: 0}),   // how long one light, or one fuel, lasts
-        fuel: text()                    // the item it burns, by name
+        fuel: text(),                   // the item it burns, by name
+        lit: new BooleanField(),
+        remaining: number(0, {min: 0})  // minutes left before it goes out
       }),
       container: new SchemaField({enabled: new BooleanField(), capacity: text()})
     };

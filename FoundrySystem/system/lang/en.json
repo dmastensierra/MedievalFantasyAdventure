@@ -63,7 +63,8 @@
       "Mode": "Advantage",
       "Advantage": "Advantage",
       "Normal": "Normal",
-      "Disadvantage": "Disadvantage"
+      "Disadvantage": "Disadvantage",
+      "Encumbered": "{level}"
     },
     "Block": {
       "SavingThrows": "Saving Throws",
@@ -125,7 +126,12 @@
       "RolledWith": "Rolled with global modifiers: {list}",
       "CastsSpell": "Casts spell",
       "CastsSpellHint": "Rolling the attack casts this spell first: it must be prepared, and the attack follows only if the casting check succeeds.",
-      "SpellMissing": "{name} casts a spell this character no longer has."
+      "SpellMissing": "{name} casts a spell this character no longer has.",
+      "Roll": "Roll",
+      "NoAmmunition": "Nothing left for {name}: {items}.",
+      "AmmoLeft": "{item}: {left} left",
+      "AmmoQuestion": "Which does {name} use?",
+      "AmmoOption": "{item} ({left} left)"
     },
     "Modifier": {
       "attack": "Attack",
@@ -250,7 +256,18 @@
       "Concentration": "Concentration",
       "Ritual": "Ritual",
       "HigherTiers": "At higher tiers",
-      "Spellbook": "Spellbook or prayer book: spells can be written in it"
+      "Spellbook": "Spellbook or prayer book: spells can be written in it",
+      "Equipped": "Equipped: worn or in hand",
+      "InContainer": "In",
+      "NotInContainer": "Not in a container",
+      "WithItsContainer": "Goes wherever its container goes",
+      "UsedBy": "Used up by the attack",
+      "UsedByHint": "Rolling that attack uses one of these up, and it is not rolled when none are left",
+      "NoAttack": "None",
+      "WithContents": "{weight} with what is in it",
+      "Lit": "Lit",
+      "LitHint": "Lighting it burns its fuel, or one of itself, when it has no time left",
+      "MinutesLeft": "Minutes left"
     },
     "Spell": {
       "Ability": "Spellcasting ability",
@@ -325,6 +342,77 @@
       "Card": "Spells prepared, taking {time}",
       "Prepared": "Prepared",
       "Unprepared": "Unprepared"
+    },
+    "Inventory": {
+      "EquippedHint": "Equipped: worn or in hand",
+      "Qty": "Qty",
+      "Item": "Item",
+      "Lb": "lb.",
+      "Equipped": "{item} is equipped",
+      "Quantity": "How many {item}",
+      "Show": "Show {item}",
+      "Light": "Light {item}",
+      "PutOut": "Put out {item} ({time} left)",
+      "NothingToBurn": "{item} cannot be lit: the character carries no {fuel}.",
+      "Empty": "Nothing carried. Drag items here from the compendiums, or mark them Carried on the Possessions tab.",
+      "Carried": "Carried",
+      "Unencumbered": "Unencumbered",
+      "OverCapacity": "Over carrying capacity",
+      "Slower": "{feet} ft. slower",
+      "Disadvantage": "disadvantage on {abilities}"
+    },
+    "Possessions": {
+      "Locations": "Storage locations",
+      "AddLocation": "Add a storage location",
+      "LocationN": "Location {n}",
+      "ThisLocation": "this location",
+      "Description": "Description",
+      "DescriptionHint": "Townhouse, rented room, bank vault",
+      "Settlement": "Settlement",
+      "Kingdom": "Kingdom",
+      "Tenure": {
+        "Label": "Held",
+        "owned": "Owned",
+        "leased": "Leased"
+      },
+      "PaidThrough": "Lease paid through",
+      "Owner": "Owner or liege",
+      "Notes": "Notes",
+      "NoLocations": "No storage locations yet. Add the places the character keeps things with some safety: everything owned can then be kept there.",
+      "DeleteLocation": "Delete {location}",
+      "DeleteLocationTitle": "Delete storage location",
+      "DeleteLocationConfirm": "Delete {location}? Anything kept there stays on the character, listed under \"Location deleted\" until moved.",
+      "Title": "Possessions",
+      "NewItem": "Add an item",
+      "NewItemName": "New item",
+      "Location": "Where",
+      "Carried": "Carried",
+      "Unknown": "Location deleted",
+      "Inside": "in {container}",
+      "Where": "Where {item} is",
+      "DeleteItem": "Delete {item}",
+      "Nothing": "Nothing here.",
+      "DropHint": "Drag items here from the compendiums. Choose where each is kept; what is in a container goes with it.",
+      "Spellbooks": "Spellbooks and prayer books",
+      "NothingWritten": "Nothing written in it yet. A spell's sheet says which books it is written in."
+    },
+    "Bio": {
+      "age": "Age",
+      "size": "Size",
+      "height": "Height",
+      "weight": "Weight",
+      "eyes": "Eye color",
+      "skin": "Skin color",
+      "hair": "Hair color",
+      "description": "Description",
+      "connections": "Family, allies and organizations",
+      "backstory": "Backstory",
+      "Titles": "Titles granted",
+      "AddTitle": "Add a title",
+      "Title": "Title",
+      "GrantedBy": "Granted by",
+      "DeleteTitle": "Delete {title}",
+      "NoTitles": "No titles yet."
     }
   }
 }

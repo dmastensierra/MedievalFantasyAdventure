@@ -67,8 +67,9 @@ export async function loadGearDescriptions() {
     if ( heading ) entries.push({heading: heading[1], lines: [heading[2]]});
     else if ( entries.length ) entries.at(-1).lines.push(line);
   }
-  // The chapter's "---‑" is a conversion leftover for a hyphen ("5---‑foot").
-  return entries.map(e => ({heading: e.heading, html: markdownToHtml(e.lines.join("\n").replace(/-{2,3}‑?/g, "-"))}));
+  // The chapter's "---‑" is a conversion leftover for a hyphen ("5---‑foot"),
+  // and newer text copies it as "----".
+  return entries.map(e => ({heading: e.heading, html: markdownToHtml(e.lines.join("\n").replace(/-{2,4}‑?/g, "-"))}));
 }
 
 /**
@@ -128,6 +129,9 @@ export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
     }
   }));
 
+  // Set once the item is on a character: equipped, where it is kept, its container, the attack that uses it up.
+  const onCharacter = {equipped: false, location: "", containerId: "", attackId: ""};
+
   // Weapons and armor, in a folder per category.
   const {weapons, armor, gear} = data.equipment;
   const weaponFolders = foldersBy("weapons", weapons, "category");
@@ -139,7 +143,8 @@ export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
         description: "", quantity: 1, cost: w.costCp, weight: w.weightLb, category: w.category,
         damage: {formula: w.damage ?? "", type: w.damageType ?? ""},
         properties: (w.properties ?? []).map(String),
-        range: range ? `${range[1]} ft.` : ""
+        range: range ? `${range[1]} ft.` : "",
+        ...onCharacter
       }
     });
   });
@@ -150,7 +155,8 @@ export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
     system: {
       description: "", quantity: 1, cost: a.costCp, weight: a.weightLb, category: a.category,
       ac: parseArmorClass(a.ac), acText: String(a.ac ?? ""),
-      stealth: a.stealth ?? "", rest: a.rest ?? "", arcane: a.arcane ?? ""
+      stealth: a.stealth ?? "", rest: a.rest ?? "", arcane: a.arcane ?? "",
+      ...onCharacter
     }
   }));
 
@@ -170,9 +176,11 @@ export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
         light: {
           source: Boolean(g.light), bright: g.light?.bright ?? 0, dim: g.light?.dim ?? 0,
           shape: g.light?.shape ?? "radius", minutes: g.light?.burnsMinutes ?? 0,
-          fuel: g.light?.fuel ? gearNames.get(g.light.fuel) : ""
+          fuel: g.light?.fuel ? gearNames.get(g.light.fuel) : "",
+          lit: false, remaining: 0
         },
-        container: {enabled: Boolean(g.container), capacity: g.container ?? ""}
+        container: {enabled: Boolean(g.container), capacity: g.container ?? ""},
+        ...onCharacter
       }
     });
   });

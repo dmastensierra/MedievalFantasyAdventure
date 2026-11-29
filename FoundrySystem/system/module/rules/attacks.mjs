@@ -130,6 +130,7 @@ export function formulaFrom(terms) {
  * @param {object[]} context.table          CONFIG.MFA.proficiency
  * @param {object} context.modifiers        from sumModifiers()
  * @param {Record<string, number>} context.saveDcs  DC for each save DC source
+ * @param {number} [context.penalty=0]      taken off the attack roll: exhaustion
  * @returns {{
  *   toHit: {bonus: number, label: string, extra: object[], critical: number}|null,
  *   damage: {formula: string, label: string, type: string, valid: boolean, extra: string[]}[],
@@ -140,14 +141,14 @@ export function formulaFrom(terms) {
  *   damage[].formula: what is rolled, global damage modifiers included.
  *   damage[].extra: names of the global damage modifiers in that roll.
  */
-export function deriveAttack(attack, {abilities, totalLevel, highestClassLevel, table, modifiers, saveDcs}) {
+export function deriveAttack(attack, {abilities, totalLevel, highestClassLevel, table, modifiers, saveDcs, penalty=0}) {
   const mod = ability => (ability ? (abilities[ability]?.mod ?? 0) : 0);
 
   let toHit = null;
   if ( attack.toHit.enabled ) {
     const bonus = mod(attack.toHit.ability)
       + attackProficiency(attack.toHit.proficiency, {totalLevel, highestClassLevel}, table)
-      + attack.toHit.bonus;
+      + attack.toHit.bonus - penalty;
     toHit = {bonus, label: signed(bonus), extra: modifiers.attack, critical: attack.toHit.critical};
   }
 
