@@ -20,6 +20,7 @@
       "character": {}
     }
   },
+  "primaryTokenAttribute": "hp",
   "grid": {
     "type": 1,
     "distance": 2.5,

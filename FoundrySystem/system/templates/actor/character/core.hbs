@@ -5,8 +5,38 @@
       <span class="mfa-label">Character Name</span>
     </label>
 
-    <p>The Core tab layout arrives in Phase 3. Until then this tab confirms the system is wired up:
-       the name above saves to the actor, and the list below comes from <code>Rules/data</code>.</p>
+    <p>The Core tab layout arrives in Phase 3. Until then this tab shows what the system calculates.
+       To fill it in, right-click this character in the Actors sidebar, choose <em>Import Data</em>,
+       and pick <code>FoundrySystem/test/fixtures/black-dougal.json</code>.</p>
+
+    <h3>Calculated values</h3>
+    <p>Level {{calculated.level}}, proficiency {{calculated.proficiency}}.
+       Initiative {{calculated.initiative}}, combat speed {{calculated.speed.combat}}',
+       movement speed {{calculated.speed.movement}}'. AC {{calculated.ac}},
+       hit points {{calculated.hp.value}} of {{calculated.hp.max}}.</p>
+
+    <table class="mfa-calculated">
+      <thead><tr><th>Ability</th><th>Score</th><th>Modifier</th><th>Save</th></tr></thead>
+      <tbody>
+        {{#each calculated.abilities}}
+        <tr>
+          <td>{{label}}</td><td>{{score}}</td><td>{{mod}}</td>
+          <td>{{save}}{{#if proficient}} (proficient){{/if}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    {{#if calculated.skills.length}}
+    <table class="mfa-calculated">
+      <thead><tr><th>Skill</th><th>Totals</th></tr></thead>
+      <tbody>
+        {{#each calculated.skills}}<tr><td>{{name}}</td><td>{{values}}</td></tr>{{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+
+    {{#each calculated.spellcasting}}<p>{{this}}</p>{{/each}}
 
     <h3>Rules data loaded</h3>
     <ul>

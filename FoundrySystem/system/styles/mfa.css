@@ -116,3 +116,23 @@
   margin-top: 1em;
   border-bottom: 1px solid var(--mfa-border);
 }
+
+.mfa.sheet table.mfa-calculated {
+  width: auto;
+  margin: 8px 0;
+  border-collapse: collapse;
+  background: var(--mfa-surface);
+}
+
+.mfa.sheet table.mfa-calculated th,
+.mfa.sheet table.mfa-calculated td {
+  padding: 2px 12px;
+  border: 1px solid var(--mfa-border);
+  text-align: left;
+  color: var(--mfa-text);
+}
+
+.mfa.sheet table.mfa-calculated th {
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}

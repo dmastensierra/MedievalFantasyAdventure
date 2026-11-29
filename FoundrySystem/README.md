@@ -51,7 +51,8 @@ Needs Node 24 and Foundry v14.
 | You changed | Then |
 | --- | --- |
 | `styles/`, `templates/`, `lang/` | Nothing: hot reload shows it. |
-| any `.mjs` file | Press F5 in Foundry. |
+| any `.mjs` file | Press F5 in Foundry (Ctrl+F5 if the browser cached the old file). Anything saved before the reload went through the old code, so redo it. |
+| `system.json` | Restart Foundry: the server reads the manifest only when it starts. |
 | `Rules/data/*.yaml` | `npm run build` (or leave `npm run watch` running), then F5. |
 
 `npm run build` also lists every value in `Rules/data` that is still a
@@ -66,9 +67,15 @@ npm test
 | Suite | Checks |
 | --- | --- |
 | `rules-data` | `Rules/data` agrees with the chapters wherever both state a value: skills, proficiency table, ability modifiers, hit dice, saves, race speeds. |
-| `rules` | The rules math against the real tables, including Black Dougal from the Core tab mockup. |
+| `rules` | The rules math against the real tables. |
+| `character` | A character's calculated values: Black Dougal from the Core tab mockup, multiclass proficiency, exhaustion, speed, spellcasting. |
 | `foundry` | `system.json` and the data models validate with Foundry v14's own schemas, loaded from the install without starting Foundry. Also that the generated data is not stale. |
 | `sheet` | Every template and translation the sheet uses exists. |
+| `sheet-render` | Each tab renders, with Foundry's copy of Handlebars in strict mode, from the context the sheet really prepares. A misspelled property fails here rather than showing blank in Foundry. |
+
+[`test/fixtures/black-dougal.json`](test/fixtures/black-dougal.json) is the
+mockup's character. To load it into Foundry, right-click a character in the
+Actors sidebar, choose *Import Data*, and pick the file.
 
 The `foundry` suite looks for Foundry at
 `C:\Program Files\Foundry Virtual Tabletop\resources\app`. Set `FOUNDRY_APP`

@@ -56,6 +56,66 @@ describe("against Foundry's own schemas", {skip}, () => {
       assert.doesNotThrow(() => new Model({}), `${type} builds from empty data`);
     }
   });
+
+  describe("character data", () => {
+    let CharacterData;
+    let dougal;
+    before(async () => {
+      ({CharacterData} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/data/_module.mjs")).href));
+      dougal = JSON.parse(await readFile(new URL("./fixtures/black-dougal.json", import.meta.url), "utf8"));
+    });
+
+    test("a new character has 3 class slots, 12 core and 4 ancillary skill rows", () => {
+      const blank = new CharacterData({});
+      assert.equal(blank.classes.length, 3);
+      assert.equal(blank.skills.core.length, 12);
+      assert.equal(blank.skills.ancillary.length, 4);
+      assert.equal(blank.abilities.str.value, 10);
+      assert.deepEqual(blank.rollOptions.toObject?.() ?? {...blank.rollOptions}, {audience: "public", advantage: "normal"});
+    });
+
+    test("Black Dougal's fixture is valid and derives the mockup's numbers", () => {
+      const model = new CharacterData(structuredClone(dougal.system), {strict: true});
+      model.prepareDerivedData();
+      assert.equal(model.level, 5);
+      assert.equal(model.abilities.dex.mod, 3);
+      assert.equal(model.abilities.dex.save, 6);
+      assert.deepEqual(model.skills.core[1].values, [{ability: "int", total: 5}, {ability: "cha", total: 5}]);
+      assert.equal(model.skills.ancillary[0].name, "Cobbler");
+      assert.equal(model.initiative.total, 3);
+      assert.equal(model.speed.movement, 120);
+    });
+
+    test("calculated values are not saved", () => {
+      const model = new CharacterData(structuredClone(dougal.system));
+      model.prepareDerivedData();
+      const saved = model.toObject();
+      assert.equal(saved.abilities.dex.mod, undefined);
+      assert.equal(saved.skills.core[0].values, undefined);
+      assert.equal(saved.speed.combat, undefined);
+    });
+
+    test("ability scores are kept to whole numbers from 1 to 25, and text is refused", () => {
+      // Foundry clamps and rounds numbers into range rather than refusing them.
+      const score = value => new CharacterData({abilities: {str: {value}}}, {strict: true}).abilities.str.value;
+      assert.deepEqual([0, 26, 12.5, "7"].map(score), [1, 25, 13, 7]);
+      assert.throws(() => score("abc"), /must be a number/);
+    });
+
+    test("roll options accept only their listed choices", () => {
+      assert.throws(() => new CharacterData({rollOptions: {advantage: "double"}}, {strict: true}));
+    });
+
+    test("skill rows submitted by a form as {0: ..., 1: ...} are stored as a list", () => {
+      // Foundry replaces a list field whole, so the sheet's form must send every row.
+      const model = new CharacterData({});
+      model.updateSource({skills: {core: {
+        0: {key: "stealth", classSkill: true, expertise: true},
+        1: {key: "traps", classSkill: true, expertise: false}
+      }}});
+      assert.deepEqual(model.toObject().skills.core.map(r => r.key), ["stealth", "traps"]);
+    });
+  });
 });
 
 describe("system files", () => {

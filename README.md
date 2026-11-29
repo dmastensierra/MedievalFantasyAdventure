@@ -60,7 +60,11 @@ Each phase ends with something to try in Foundry.
     2. ~~`gear.yaml` from the SRD gear table, with light sources, containers and bundles~~ — mounts, vehicles, food and services are still only in `adventuring_gear_SRD_Table`
     3. ~~cost and weight as numbers~~ — parsed at build time from the display strings
     4. ~~`encumbrance.yaml`~~ — the SRD 5.1 rule for now
-2. Data model and calculations: ability modifiers, saves, skills, combat speed and movement speed (4 × combat speed), maximum spell tier
+2. ~~Data model and calculations~~ — done, see [character.mjs](FoundrySystem/system/module/rules/character.mjs)
+    1. ~~character data: race, alignment, experience, three class slots, ability scores and save proficiency, 12 core and 4 ancillary skill rows, hit points, armor class, initiative and speed bonuses, exhaustion, the Public/To Judge and Advantage/Normal/Disadvantage selections~~
+    2. ~~calculated: total level and proficiency, ability modifiers, saves, each skill's total for each of its attributes, initiative, combat speed and movement speed, and for each casting class its highest tier, spells and cantrips prepared, and casting bonus~~
+    3. ~~Black Dougal from the mockup as a test character~~ — [black-dougal.json](FoundrySystem/test/fixtures/black-dougal.json); load it into Foundry with a character's *Import Data*
+    4. Check in Foundry: import Black Dougal and compare the placeholder Core tab with the mockup
 3. Core tab layout to match [the mockup](FoundryCharSheet/MFACharSheetCoreTab.png), in light and dark themes
     1. ~~Human task - initial layout of sheet elements~~ (done enough)
     2. Create basic sheet (CSS, HTML elements)
@@ -81,6 +85,14 @@ Settled:
 - **Prepared spells** are a count, since the same spell can be prepared more than once. Requirements updated.
 - **Skills:** "Land Vehicles" is Driving. Herbalism is a core skill. Riding and the ancillary crafts have attributes now; review them in [06-skills.md](Rules/src/06-skills.md).
 - **Monster attack bonuses** are recomputed from MFA modifiers rather than taken from the SRD text. The printed stat blocks still show the SRD numbers.
+
+How the calculations read the rules (say if any is wrong):
+- **Exhaustion** is already taken off the skill and save totals the sheet shows, 2 per level, so the number shown is the number rolled. Initiative is not affected.
+- **A skill marked Class that none of the character's classes lists** uses the highest class level.
+- **Expertise** uses the level of the highest class that lists the skill.
+- **Class skills for multiclass characters** use class level, as written, even when that is lower than the total-level proficiency the same skill would get as a general skill. A fighter 1 / thief 9 with Athletics as a fighter class skill gets +2, but +4 with the Class box unchecked.
+- **Speed** comes from the race; a new character has 0' until a race is chosen.
+- **Spellcasting ability** follows the spell list: Int for arcane, Wis for divine and primal. A bard gets a casting bonus for each.
 
 Provisional until the rules settle them (`npm run build` lists every one):
 - **Encumbrance:** the SRD 5.1 rule.

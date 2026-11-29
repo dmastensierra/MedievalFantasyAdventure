@@ -1,0 +1,50 @@
+{
+  "name": "Black Dougal",
+  "type": "character",
+  "system": {
+    "race": "human",
+    "alignment": "chaotic-neutral",
+    "xp": 8645,
+    "classes": [
+      {"key": "thief", "level": 5},
+      {"key": "", "level": 0},
+      {"key": "", "level": 0}
+    ],
+    "rollOptions": {"audience": "public", "advantage": "normal"},
+    "abilities": {
+      "str": {"value": 9, "saveProficient": false},
+      "dex": {"value": 18, "saveProficient": true},
+      "con": {"value": 12, "saveProficient": false},
+      "int": {"value": 16, "saveProficient": true},
+      "wis": {"value": 10, "saveProficient": false},
+      "cha": {"value": 16, "saveProficient": false}
+    },
+    "skills": {
+      "core": [
+        {"key": "acrobatics", "classSkill": true, "expertise": true},
+        {"key": "appraisal", "classSkill": true, "expertise": false},
+        {"key": "stealth", "classSkill": true, "expertise": true},
+        {"key": "climbing", "classSkill": true, "expertise": false},
+        {"key": "traps", "classSkill": true, "expertise": false},
+        {"key": "lock-picking", "classSkill": true, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false}
+      ],
+      "ancillary": [
+        {"key": "cobbler", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false},
+        {"key": "", "classSkill": false, "expertise": false}
+      ]
+    },
+    "hp": {"value": 28, "max": 33},
+    "ac": {"value": 13},
+    "initiative": {"bonus": 0},
+    "speed": {"bonus": 0},
+    "exhaustion": 0
+  }
+}

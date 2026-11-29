@@ -1,3 +1,5 @@
+import {ABILITY_KEYS, formatModifier} from "../rules/abilities.mjs";
+
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
 
@@ -50,7 +52,43 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       levels: proficiency.length,
       items: equipment.armor.length + equipment.weapons.length + equipment.gear.length
     };
+    context.calculated = this.#prepareCalculated();
     return context;
+  }
+
+  /**
+   * The derived values, as text, for the placeholder Core tab. Phase 3 replaces
+   * this with the real layout.
+   */
+  #prepareCalculated() {
+    const system = this.actor.system;
+    const {abilities, classes} = CONFIG.MFA;
+    const localize = key => game.i18n.localize(key);
+    const unset = value => value ?? "not set";
+    return {
+      level: system.level,
+      proficiency: formatModifier(system.proficiency),
+      abilities: ABILITY_KEYS.map(key => ({
+        label: localize(abilities[key].label),
+        score: system.abilities[key].value,
+        mod: formatModifier(system.abilities[key].mod),
+        save: system.abilities[key].save,
+        proficient: system.abilities[key].saveProficient
+      })),
+      skills: [...system.skills.core, ...system.skills.ancillary].filter(row => row.name).map(row => ({
+        name: row.name,
+        values: row.values.map(v => `${localize(abilities[v.ability].abbreviation)} ${v.total}`).join(", ")
+      })),
+      initiative: system.initiative.total,
+      speed: system.speed,
+      ac: system.ac.value,
+      hp: system.hp,
+      spellcasting: system.spellcasting.map(s => {
+        const lists = s.lists.map(l => `${l.list} (${localize(abilities[l.ability].abbreviation)}) ${formatModifier(l.bonus)}`);
+        return `${classes[s.class].name} ${s.level}: highest tier ${unset(s.maxTier)}; prepares ${unset(s.prepared)} `
+          + `spells and ${unset(s.cantrips)} cantrips; casting ${lists.join(", ")}`;
+      })
+    };
   }
 
   /** @inheritDoc */

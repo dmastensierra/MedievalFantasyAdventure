@@ -1,0 +1,161 @@
+/**
+ * Everything a character's sheet shows that is calculated rather than typed:
+ * ability modifiers, saves, skill bonuses, initiative, speeds and
+ * spellcasting limits.
+ *
+ * Pure functions over plain data, so they run under Node for the tests and in
+ * the character data model's prepareDerivedData() in Foundry.
+ */
+import {ABILITY_KEYS, abilityModifier} from "./abilities.mjs";
+import {bonusesAtLevel} from "./proficiency.mjs";
+import {cantripCount, maxSpellTier, preparedSpellCount} from "./spellcasting.mjs";
+
+/** Penalty to skill checks and saving throws per level of exhaustion (13-conditions.md). */
+export const EXHAUSTION_CHECK_PENALTY = 2;
+
+/** Feet of speed lost per level of exhaustion (13-conditions.md). */
+export const EXHAUSTION_SPEED_PENALTY = 5;
+
+/** Normal walking speed per minute is four times the movement rate (11-adventuring.md). */
+export const MOVEMENT_MULTIPLIER = 4;
+
+/**
+ * The class slots that hold a known class with at least one level, each with
+ * its class data attached.
+ * @param {{key: string, level: number}[]} classes
+ * @param {object} rules  CONFIG.MFA
+ * @returns {{key: string, level: number, data: object}[]}
+ */
+export function activeClasses(classes, rules) {
+  return (classes ?? [])
+    .filter(c => c?.key && (c.level >= 1) && rules.classes[c.key])
+    .map(c => ({key: c.key, level: c.level, data: rules.classes[c.key]}));
+}
+
+/** Whether a class has the skill on its skill list. */
+function listsSkill(cls, skillKey) {
+  const {mandatory, from} = cls.data.skills;
+  return mandatory.includes(skillKey) || from.includes(skillKey);
+}
+
+/**
+ * The level that sets a class skill's proficiency.
+ *
+ * 06-skills.md: class skills advance with the level in that class, and a
+ * skill that is a class skill for several of the character's classes adds
+ * their levels together. When the sheet marks a skill as a class skill but
+ * none of the character's classes lists it, the highest class level is used.
+ */
+export function classSkillLevel(skillKey, active) {
+  const listing = active.filter(c => listsSkill(c, skillKey));
+  if ( listing.length ) return listing.reduce((sum, c) => sum + c.level, 0);
+  return Math.max(0, ...active.map(c => c.level));
+}
+
+/**
+ * The level of the class a skill's expertise came from: the highest level
+ * among the classes that list the skill, or else the highest class level.
+ */
+export function expertiseClassLevel(skillKey, active) {
+  const listing = active.filter(c => listsSkill(c, skillKey));
+  return Math.max(0, ...(listing.length ? listing : active).map(c => c.level));
+}
+
+/**
+ * The proficiency or expertise bonus for a skill the character has.
+ *
+ * 06-skills.md: general skills use total level and class skills use class
+ * level. Expertise uses the expertise column for the level of the class it
+ * came from, or proficiency for total level if that is higher. Ancillary
+ * skills cannot have expertise.
+ *
+ * @param {{classSkill: boolean, expertise: boolean}} row  the sheet's skill row
+ * @param {{key: string, category: string}} skill
+ * @param {{key: string, level: number, data: object}[]} active  from activeClasses()
+ * @param {number} totalLevel
+ * @param {object[]} table  CONFIG.MFA.proficiency
+ * @returns {number}
+ */
+export function skillBonus(row, skill, active, totalLevel, table) {
+  const general = bonusesAtLevel(totalLevel, table).proficiency;
+  if ( row.expertise && (skill.category === "core") ) {
+    return Math.max(general, bonusesAtLevel(expertiseClassLevel(skill.key, active), table).expertise);
+  }
+  if ( row.classSkill ) return bonusesAtLevel(classSkillLevel(skill.key, active), table).proficiency;
+  return general;
+}
+
+/**
+ * Calculate a character's derived values.
+ * @param {object} system  the character's system data, as stored
+ * @param {object} rules   CONFIG.MFA
+ * @returns {{
+ *   level: number, proficiency: number,
+ *   abilities: Record<string, {mod: number|null, save: number}>,
+ *   skills: {core: object[], ancillary: object[]},
+ *   initiative: {total: number},
+ *   speed: {combat: number, movement: number},
+ *   spellcasting: object[]
+ * }}  Skill rows line up with system.skills, one for one.
+ */
+export function deriveCharacter(system, rules) {
+  const active = activeClasses(system.classes, rules);
+  const level = active.reduce((sum, c) => sum + c.level, 0);
+  const {proficiency} = bonusesAtLevel(level, rules.proficiency);
+  const checkPenalty = (system.exhaustion ?? 0) * EXHAUSTION_CHECK_PENALTY;
+
+  // Saving throw proficiency uses total level.
+  const abilities = {};
+  for ( const key of ABILITY_KEYS ) {
+    const {value, saveProficient} = system.abilities[key];
+    const mod = abilityModifier(value, rules.abilityModifiers);
+    abilities[key] = {mod, save: (mod ?? 0) + (saveProficient ? proficiency : 0) - checkPenalty};
+  }
+
+  const deriveSkill = row => {
+    const skill = rules.skills[row.key];
+    if ( !skill ) return {name: null, category: null, bonus: null, values: []};
+    const bonus = skillBonus(row, skill, active, level, rules.proficiency);
+    return {
+      name: skill.name,
+      category: skill.category,
+      bonus,
+      values: skill.abilities.map(ability => ({ability, total: (abilities[ability].mod ?? 0) + bonus - checkPenalty}))
+    };
+  };
+
+  const race = rules.races[system.race];
+  const combat = Math.max(0, (race?.speed ?? 0) + (system.speed?.bonus ?? 0)
+    - ((system.exhaustion ?? 0) * EXHAUSTION_SPEED_PENALTY));
+
+  // Spellcasting proficiency uses the casting class's level.
+  const spellcasting = active.filter(c => c.data.spellcasting).map(c => {
+    const sc = c.data.spellcasting;
+    const classProficiency = bonusesAtLevel(c.level, rules.proficiency).proficiency;
+    return {
+      class: c.key,
+      level: c.level,
+      maxTier: maxSpellTier(c.level, sc),
+      prepared: preparedSpellCount(c.level, sc),
+      cantrips: cantripCount(c.level, sc),
+      lists: sc.lists.map(list => {
+        const ability = rules.spellcastingAbilities[list];
+        const mod = abilities[ability].mod ?? 0;
+        return {list, ability, mod, bonus: mod + classProficiency};
+      })
+    };
+  });
+
+  return {
+    level,
+    proficiency,
+    abilities,
+    skills: {
+      core: (system.skills?.core ?? []).map(deriveSkill),
+      ancillary: (system.skills?.ancillary ?? []).map(deriveSkill)
+    },
+    initiative: {total: (abilities.dex.mod ?? 0) + (system.initiative?.bonus ?? 0)},
+    speed: {combat, movement: combat * MOVEMENT_MULTIPLIER},
+    spellcasting
+  };
+}
