@@ -56,7 +56,8 @@ monsters:
     speed: 30 ft.
     abilities: { str: 10, dex: 14, con: 12, int: 20, wis: 15, cha: 16 }
     saves: "Int +9, Wis +6"
-    skills: "Arcana +13, History +13 Damage Resistance damage from spells; nonmagical bludgeoning, piercing, and slashing (from stoneskin)"
+    skills: "Arcana +13, History +13"
+    damage-resistances: "damage from spells; nonmagical bludgeoning, piercing, and slashing (from stoneskin)"
     senses: passive Perception 12
     languages: any six languages
     traits:

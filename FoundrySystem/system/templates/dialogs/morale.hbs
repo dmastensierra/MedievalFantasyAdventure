@@ -1,0 +1,6 @@
+<div class="form-group">
+  <label for="mfa-morale-dc">{{localize "MFA.Morale.Why"}}</label>
+  <select id="mfa-morale-dc" name="dc">
+    {{#each choices}}<option value="{{dc}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+  </select>
+</div>

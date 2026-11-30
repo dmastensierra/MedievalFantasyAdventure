@@ -1,0 +1,16 @@
+<div class="mfa-chat-card mfa-morale-card">
+  <p class="mfa-chat-line"><strong>{{heading}}</strong></p>
+  {{#each reasons}}<p class="mfa-chat-note">{{this}}</p>{{/each}}
+  {{#if results}}
+  <ul class="mfa-morale-results">
+    {{#each results}}
+    <li class="{{#if holds}}mfa-holds{{else}}mfa-breaks{{/if}}"><span class="mfa-initiative-total">{{total}}</span> {{name}}: {{outcome}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+  {{#if button}}
+  <div class="mfa-chat-apply">
+    <button type="button" data-mfa-roll-morale><i class="fa-solid fa-flag" inert></i> {{button}}</button>
+  </div>
+  {{/if}}
+</div>

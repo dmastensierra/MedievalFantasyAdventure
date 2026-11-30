@@ -1,0 +1,182 @@
+<div class="mfa-monster">
+  <header class="mfa-block mfa-monster-head">
+    <img class="mfa-portrait" src="{{actor.img}}" alt="{{localize "MFA.Field.Portrait"}}"
+         data-action="editImage" data-edit="img" data-tooltip="{{localize "MFA.Field.Portrait"}}">
+    <div class="mfa-monster-identity">
+      <input class="mfa-monster-name" type="text" name="name" value="{{actor.name}}" aria-label="{{localize "MFA.Field.Name"}}">
+      <div class="mfa-monster-type">
+        <select name="{{monster.size.name}}" aria-label="{{localize "MFA.Monster.Size"}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" monster.size}}</select>
+        <input type="text" name="system.kind" value="{{monster.kind}}" placeholder="{{localize "MFA.Monster.Kind"}}" aria-label="{{localize "MFA.Monster.Kind"}}">
+        <input type="text" name="system.alignment" value="{{monster.alignment}}" placeholder="{{localize "MFA.Monster.Alignment"}}" aria-label="{{localize "MFA.Monster.Alignment"}}">
+      </div>
+    </div>
+  </header>
+
+  {{> "systems/mfa/templates/actor/character/core/selection.hbs" monster.selection}}
+
+  <section class="mfa-block mfa-monster-stats">
+    <div class="mfa-stat">
+      <span class="mfa-label">{{localize "MFA.Combat.ArmorClass"}}</span>
+      <div class="mfa-stat-row">
+        <input type="number" name="system.ac.value" value="{{monster.ac.value}}" step="1" inputmode="numeric" aria-label="{{localize "MFA.Combat.BaseAC"}}">
+        <input type="text" name="system.ac.note" value="{{monster.ac.note}}" placeholder="{{localize "MFA.Monster.ACNote"}}" aria-label="{{localize "MFA.Monster.ACNote"}}">
+      </div>
+      {{#if monster.modifiers.length}}<span class="mfa-label">{{localize "MFA.Monster.WithModifiers"}} {{monster.ac.total}}</span>{{/if}}
+    </div>
+    <div class="mfa-stat">
+      <span class="mfa-label">{{localize "MFA.Monster.HitPoints"}}</span>
+      <div class="mfa-stat-row">
+        <input type="number" name="system.hp.value" value="{{monster.hp.value}}" step="1" inputmode="numeric" aria-label="{{localize "MFA.Combat.CurrentHP"}}">
+        <span aria-hidden="true">/</span>
+        <input type="number" name="system.hp.max" value="{{monster.hp.max}}" min="0" step="1" inputmode="numeric" aria-label="{{localize "MFA.Combat.HPMax"}}">
+        <input class="mfa-monster-dice" type="text" name="system.hp.formula" value="{{monster.hp.formula}}" placeholder="1d8" aria-label="{{localize "MFA.Monster.HitDice"}}">
+        <button type="button" class="mfa-icon" data-action="rollHitPoints" data-tooltip="{{monster.hp.rollLabel}}" aria-label="{{monster.hp.rollLabel}}">
+          <i class="fa-solid fa-dice" inert></i></button>
+      </div>
+    </div>
+    <div class="mfa-stat">
+      <span class="mfa-label">{{localize "MFA.Monster.Speed"}}</span>
+      <input type="text" name="system.speed" value="{{monster.speed}}" aria-label="{{localize "MFA.Monster.Speed"}}">
+    </div>
+    <div class="mfa-monster-small">
+    <div class="mfa-stat mfa-stat-small">
+      <span class="mfa-label">{{localize "MFA.Combat.Initiative"}}</span>
+      <button type="button" class="mfa-roll mfa-box" data-action="roll" data-check="initiative"
+              data-tooltip="{{monster.initiativeLabel}}" aria-label="{{monster.initiativeLabel}}">{{monster.initiative}}</button>
+    </div>
+    <div class="mfa-stat mfa-stat-small">
+      <span class="mfa-label">{{localize "MFA.Monster.Morale"}}</span>
+      <div class="mfa-stat-row">
+        <input type="number" name="system.morale.value" value="{{monster.morale.value}}" min="-10" max="10" step="1" inputmode="numeric"
+               aria-label="{{localize "MFA.Monster.Morale"}}"{{#if monster.morale.never}} disabled{{/if}}>
+        <button type="button" class="mfa-icon" data-action="rollMorale" data-tooltip="{{monster.morale.rollLabel}}"
+                aria-label="{{monster.morale.rollLabel}}"{{#if monster.morale.never}} disabled{{/if}}><i class="fa-solid fa-flag" inert></i></button>
+      </div>
+      <label class="mfa-check-label"><input type="checkbox" name="system.morale.never"{{#if monster.morale.never}} checked{{/if}}>
+        {{localize "MFA.Monster.MoraleNever"}}</label>
+    </div>
+    <div class="mfa-stat mfa-stat-small">
+      <span class="mfa-label">{{localize "MFA.Monster.Proficiency"}}</span>
+      <input type="number" name="system.proficiency" value="{{monster.proficiency}}" min="0" step="1" inputmode="numeric"
+             aria-label="{{localize "MFA.Monster.Proficiency"}}" data-tooltip="{{localize "MFA.Monster.ProficiencyHint"}}">
+    </div>
+    <div class="mfa-stat mfa-stat-small">
+      <span class="mfa-label">{{localize "MFA.Combat.Exhaustion"}}</span>
+      <input type="number" name="system.exhaustion" value="{{monster.exhaustion}}" min="0" max="6" step="1" inputmode="numeric"
+             aria-label="{{localize "MFA.Combat.Exhaustion"}}">
+    </div>
+    </div>
+  </section>
+
+  <section class="mfa-block mfa-monster-abilities">
+    {{#each monster.abilities}}
+    <div class="mfa-monster-ability">
+      <span class="mfa-label">{{abbreviation}}</span>
+      <input type="number" name="{{name}}" value="{{value}}" min="1" max="30" step="1" inputmode="numeric" aria-label="{{abbreviation}}">
+      <button type="button" class="mfa-roll mfa-box" data-action="roll" data-check="ability" data-ability="{{key}}"
+              data-tooltip="{{checkLabel}}" aria-label="{{checkLabel}}">{{mod}}</button>
+      <div class="mfa-monster-save">
+        <input type="checkbox" name="{{saveName}}"{{#if saveProficient}} checked{{/if}} aria-label="{{proficiencyLabel}}" data-tooltip="{{proficiencyLabel}}">
+        <button type="button" class="mfa-roll" data-action="roll" data-check="save" data-ability="{{key}}"
+                data-tooltip="{{saveLabel}}" aria-label="{{saveLabel}}">{{save}}</button>
+      </div>
+    </div>
+    {{/each}}
+    <h3 class="mfa-block-title">{{localize "MFA.Monster.AbilitiesTitle"}}</h3>
+  </section>
+
+  <section class="mfa-block mfa-monster-details">
+    <div class="mfa-monster-skills">
+      {{#each monster.skills}}
+      <div class="mfa-monster-skill" data-index="{{index}}">
+        <select name="{{key.name}}" aria-label="{{localize "MFA.Skill.Skill"}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" key}}</select>
+        <select name="{{ability.name}}" aria-label="{{localize "MFA.Monster.SkillAbility"}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" ability}}</select>
+        <input type="number" name="{{prefix}}.bonus" value="{{bonus}}" step="1" inputmode="numeric" aria-label="{{localize "MFA.Monster.SkillBonus"}}"
+               data-tooltip="{{localize "MFA.Monster.SkillBonusHint"}}">
+        <button type="button" class="mfa-roll mfa-box" data-action="roll" data-check="skill" data-skill="{{skill}}" data-index="{{index}}"
+                data-tooltip="{{rollLabel}}" aria-label="{{rollLabel}}">{{total}}</button>
+        <button type="button" class="mfa-icon mfa-delete" data-action="deleteSkill" data-tooltip="{{deleteLabel}}" aria-label="{{deleteLabel}}">
+          <i class="fa-solid fa-trash" inert></i></button>
+      </div>
+      {{/each}}
+      <div class="mfa-subtitle">
+        {{localize "MFA.Monster.Skills"}}
+        <button type="button" class="mfa-add" data-action="addSkill"
+                data-tooltip="{{localize "MFA.Monster.AddSkill"}}" aria-label="{{localize "MFA.Monster.AddSkill"}}">+</button>
+      </div>
+    </div>
+    <div class="mfa-monster-lines">
+      {{#each monster.lines}}
+      <label class="mfa-monster-line"><span class="mfa-label">{{label}}</span>
+        <input type="text" name="{{name}}" value="{{value}}"></label>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="mfa-block mfa-combat mfa-monster-combat">
+    <section class="mfa-subblock mfa-attacks">
+      <div class="mfa-attack-head">
+        <span>{{localize "MFA.Attack.Name"}}</span>
+        <span>{{localize "MFA.Attack.Atk"}}</span>
+        <span>{{localize "MFA.Attack.DamageType"}}</span>
+      </div>
+      <ol class="mfa-attack-list">
+        {{#each monster.attacks}}
+        <li class="mfa-attack" data-attack-id="{{id}}">
+          <button type="button" class="mfa-roll mfa-attack-name mfa-fit" data-action="rollAttack"
+                  data-tooltip="{{rollLabel}}" aria-label="{{rollLabel}}">{{name}}</button>
+          <span class="mfa-attack-bonus">{{bonus}}</span>
+          <span class="mfa-attack-damage mfa-fit{{#if invalid}} mfa-invalid{{/if}}" data-tooltip="{{damage}}">{{damage}}</span>
+          <button type="button" class="mfa-icon" data-action="editAttack" data-tooltip="{{setupLabel}}" aria-label="{{setupLabel}}">
+            <i class="fa-solid fa-gear" inert></i>
+          </button>
+        </li>
+        {{/each}}
+      </ol>
+      <div class="mfa-subtitle">
+        {{localize "MFA.Block.Attacks"}}
+        <button type="button" class="mfa-add" data-action="addAttack"
+                data-tooltip="{{localize "MFA.Attack.Add"}}" aria-label="{{localize "MFA.Attack.Add"}}">+</button>
+      </div>
+    </section>
+
+    <section class="mfa-subblock mfa-modifiers">
+      <ol class="mfa-modifier-list">
+        {{#each monster.modifiers}}
+        <li class="mfa-modifier{{#if invalid}} mfa-invalid{{/if}}">
+          <input type="checkbox" name="{{prefix}}.active"{{#if active}} checked{{/if}} aria-label="{{localize "MFA.Modifier.Active"}}">
+          <select class="mfa-fit" name="{{target.name}}" aria-label="{{localize "MFA.Modifier.Target"}}">{{> "systems/mfa/templates/actor/character/core/options.hbs" target}}</select>
+          <input class="mfa-fit" type="text" name="{{prefix}}.value" value="{{value}}" placeholder="+1d4" aria-label="{{localize "MFA.Modifier.Value"}}">
+          <input class="mfa-fit" type="text" name="{{prefix}}.name" value="{{name}}" placeholder="{{localize "MFA.Modifier.Name"}}" aria-label="{{localize "MFA.Modifier.Name"}}">
+          <input class="mfa-fit" type="text" name="{{prefix}}.type" value="{{type}}" list="mfa-monster-damage-types" placeholder="{{localize "MFA.Modifier.Type"}}" aria-label="{{localize "MFA.Attack.Type"}}">
+        </li>
+        {{/each}}
+      </ol>
+      <datalist id="mfa-monster-damage-types">{{#each monster.damageTypes}}<option value="{{this}}"></option>{{/each}}</datalist>
+      <div class="mfa-subtitle">
+        {{localize "MFA.Block.Modifiers"}}
+        <button type="button" class="mfa-add" data-action="addModifier"
+                data-tooltip="{{localize "MFA.Modifier.Add"}}" aria-label="{{localize "MFA.Modifier.Add"}}">+</button>
+      </div>
+    </section>
+
+    <div class="mfa-roll-buttons">
+      <button type="button" data-action="roll" data-check="death"{{#if monster.deathSaveDisabled}} disabled{{/if}}
+              data-tooltip="{{localize "MFA.Combat.DeathSaveHint"}}">
+        <i class="fa-solid fa-skull" inert></i> {{localize "MFA.Combat.DeathSave"}}
+      </button>
+    </div>
+    <h3 class="mfa-block-title">{{localize "MFA.Block.Combat"}}</h3>
+  </section>
+
+  {{#each monster.texts}}
+  <section class="mfa-block mfa-monster-text">
+    <h3 class="mfa-section-title">{{label}}</h3>
+    {{#if @root.monster.editable}}
+    <prose-mirror name="{{name}}" value="{{value}}" data-document-uuid="{{@root.monster.uuid}}" toggled>{{{html}}}</prose-mirror>
+    {{else}}
+    <div class="mfa-bio-html">{{{html}}}</div>
+    {{/if}}
+  </section>
+  {{/each}}
+</div>

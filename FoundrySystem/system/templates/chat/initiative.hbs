@@ -1,0 +1,10 @@
+<div class="mfa-chat-card mfa-initiative-card">
+  <p class="mfa-chat-line"><strong>{{heading}}</strong></p>
+  <ol class="mfa-initiative-order">
+    {{#each rows}}
+    <li><span class="mfa-initiative-total">{{total}}</span>
+      <span class="mfa-initiative-who">{{name}}{{#if members}} <span class="mfa-chat-note">({{members}})</span>{{/if}}</span>
+      <span class="mfa-chat-note">{{formula}}</span></li>
+    {{/each}}
+  </ol>
+</div>

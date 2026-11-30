@@ -1,3 +1,4 @@
+<div class="mfa-cast-dialog">
 <div class="form-group">
   <label for="mfa-cast-tier">{{localize "MFA.Spell.CastAt"}}</label>
   <select id="mfa-cast-tier" name="tier">
@@ -8,10 +9,15 @@
 <label class="checkbox"><input type="checkbox" name="ritual"{{#if ritual.checked}} checked{{/if}}{{#if ritual.required}} disabled{{/if}}>
   {{#if ritual.required}}{{localize "MFA.Spell.RitualRequired"}}{{else}}{{localize "MFA.Spell.AsRitual"}}{{/if}}</label>
 {{/if}}
-<label class="checkbox"><input type="checkbox" name="damaged"> {{localize "MFA.Spell.Damaged"}}</label>
+{{#if begin}}
+<label class="checkbox mfa-cast-begin"><input type="checkbox" name="begin" checked> {{begin}}</label>
+<p class="hint mfa-cast-later">{{localize "MFA.Casting.DamageNoted"}}</p>
+{{/if}}
+<label class="checkbox mfa-cast-now"><input type="checkbox" name="damaged"> {{localize "MFA.Spell.Damaged"}}</label>
 {{#if ritual}}
-<label class="checkbox"><input type="checkbox" name="melee"> {{localize "MFA.Spell.Melee"}}</label>
+<label class="checkbox mfa-cast-now"><input type="checkbox" name="melee"> {{localize "MFA.Spell.Melee"}}</label>
 {{/if}}
 {{#if arcane}}
 <label class="checkbox"><input type="checkbox" name="armored"> {{localize "MFA.Spell.Armored"}}</label>
 {{/if}}
+</div>

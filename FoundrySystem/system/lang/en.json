@@ -13,7 +13,8 @@
   "MFA": {
     "Sheet": {
       "Character": "MFA Character Sheet",
-      "Item": "MFA Item Sheet"
+      "Item": "MFA Item Sheet",
+      "Monster": "MFA Monster Sheet"
     },
     "Tab": {
       "core": "Core",
@@ -54,7 +55,8 @@
       "Class": "Class",
       "Level": "Lvl",
       "Experience": "Experience",
-      "Alignment": "Alignment"
+      "Alignment": "Alignment",
+      "Name": "Name"
     },
     "Roll": {
       "Audience": "Who sees rolls",
@@ -157,7 +159,8 @@
       "Expert": "Expert",
       "Skill": "Skill",
       "Modifiers": "Modifiers",
-      "AddRow": "Add a row"
+      "AddRow": "Add a row",
+      "Choose": "Choose a skill"
     },
     "Combat": {
       "Initiative": "Initiative",
@@ -279,7 +282,7 @@
       "PreparationTime": "Time to prepare",
       "OpenList": "Spell list",
       "NoCasting": "This character has no spellcasting class.",
-      "DropHint": "Drag spells here from the Spells compendium. Click a spell to cast it; Shift-click casts it at its own tier straight away.",
+      "DropHint": "Drag spells here from the Spells compendium. Click a spell to cast it; Shift-click casts it at its own tier without asking (in combat, begins casting it).",
       "Cantrips": "Cantrips",
       "CastLabel": "Cast {spell}",
       "PreparedLabel": "Times {spell} is prepared",
@@ -413,6 +416,120 @@
       "GrantedBy": "Granted by",
       "DeleteTitle": "Delete {title}",
       "NoTitles": "No titles yet."
+    },
+    "Size": {
+      "tiny": "Tiny",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "huge": "Huge",
+      "gargantuan": "Gargantuan"
+    },
+    "Monster": {
+      "Size": "Size",
+      "Kind": "Kind, e.g. humanoid (orc)",
+      "Alignment": "Alignment",
+      "ACNote": "armor, e.g. hide armor",
+      "WithModifiers": "With modifiers:",
+      "HitPoints": "Hit Points",
+      "HitDice": "Hit dice",
+      "RollHP": "Roll hit points ({formula})",
+      "HPRolled": "Hit points ({formula})",
+      "NoHitDice": "{name} has no hit dice to roll.",
+      "Speed": "Speed",
+      "Morale": "Morale",
+      "MoraleNever": "Never checks",
+      "Proficiency": "Proficiency",
+      "ProficiencyHint": "From the SRD challenge rating; proficient attacks and saves add it",
+      "AbilitiesTitle": "Abilities and Saving Throws",
+      "Skills": "Skills",
+      "AddSkill": "Add a skill",
+      "DeleteSkill": "Remove {skill}",
+      "SkillAbility": "Ability",
+      "SkillBonus": "Bonus",
+      "SkillBonusHint": "What the skill adds to the ability's modifier: proficiency, or more",
+      "senses": "Senses",
+      "languages": "Languages",
+      "vulnerabilities": "Damage Vulnerabilities",
+      "resistances": "Damage Resistances",
+      "immunities": "Damage Immunities",
+      "conditionImmunities": "Condition Immunities",
+      "traits": "Traits",
+      "actions": "Actions",
+      "reactions": "Reactions",
+      "legendary": "Legendary Actions",
+      "notes": "Notes"
+    },
+    "Initiative": {
+      "Heading": "Initiative",
+      "Round": "Round {round}: initiative",
+      "Speaker": "Initiative",
+      "SetGroup": "Initiative group",
+      "Group": "Group name",
+      "GroupHint": "One die is rolled for the whole group; the lowest Dexterity modifier is added only if every member's is above 0. Leave the name empty to take them out of the group.",
+      "GroupTitle": "Initiative group: {name}",
+      "AllOfKind": "Every {name} on this side ({count})"
+    },
+    "Casting": {
+      "Begin": "Begin casting a spell",
+      "BeginTitle": "Begin casting: {name}",
+      "BeginNow": "Begin casting now: it takes effect {when}",
+      "DamageNoted": "Damage taken before then is noted as it happens, and puts the casting check at disadvantage.",
+      "Stop": "Stop casting",
+      "Spell": "Spell",
+      "Time": "Casting time (initiative counts)",
+      "TimeHint": "It takes effect this many counts after it is begun, carrying into the next round from 20.",
+      "Begins": "{name} begins casting {spell}: it takes effect {when}.",
+      "AfterCount": "after count {count}",
+      "AfterCountNextRound": "after count {count} next round",
+      "AfterCountInRound": "after count {count} in round {round}",
+      "TakesEffect": "{name}'s {spell} takes effect.",
+      "Damaged": "{name} was hurt while casting: the casting check is at disadvantage.",
+      "RollCheck": "Roll the casting check",
+      "NotOwner": "Only the caster's player or the Judge can roll this casting check.",
+      "NoInitiative": "{name} must roll initiative before beginning a spell.",
+      "NotInCombat": "{spell} can be begun only in a combat that has started; {name} is not in one.",
+      "Note": "→ {count}",
+      "NoteRound": "→ {count}, round {round}",
+      "Hurt": "hurt",
+      "MarkHurt": "Hurt while casting",
+      "MarkUnhurt": "Not hurt while casting",
+      "Casting": "casting"
+    },
+    "Morale": {
+      "Check": "Morale",
+      "Roll": "Roll morale",
+      "Title": "Morale: {name}",
+      "Why": "Morale check for",
+      "Choice": {
+        "quarter": "A quarter of the side are casualties (DC {dc})",
+        "half": "Half of the side are casualties (DC {dc})",
+        "leader": "The leader has fallen (DC {dc})"
+      },
+      "Holds": "holds",
+      "Breaks": "breaks",
+      "Never": "{name} never checks morale.",
+      "Leader": "Leader",
+      "MakeLeader": "Leader of its side",
+      "NotLeader": "Not the leader",
+      "Called": "Morale check: the {side} side, DC {dc}",
+      "Rolled": "Morale DC {dc}: the {side} side",
+      "RollSide": "Roll morale for them",
+      "CombatOver": "That combat has ended.",
+      "Side": {
+        "friendly": "friendly",
+        "neutral": "neutral",
+        "hostile": "hostile"
+      },
+      "Reason": {
+        "quarter": "{casualties} of {total} are casualties: a quarter or more.",
+        "half": "{casualties} of {total} are casualties: half or more.",
+        "leader": "Its leader has fallen."
+      }
+    },
+    "Settings": {
+      "RollMonsterHitPoints": "Roll monster hit points",
+      "RollMonsterHitPointsHint": "Roll each monster token's hit points from its hit dice when it is placed, rather than using the average."
     }
   }
 }

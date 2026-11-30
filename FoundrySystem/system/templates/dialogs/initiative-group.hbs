@@ -1,0 +1,9 @@
+<div class="form-group">
+  <label for="mfa-initiative-group">{{localize "MFA.Initiative.Group"}}</label>
+  <input id="mfa-initiative-group" type="text" name="group" value="{{group}}" list="mfa-initiative-groups" autofocus>
+  <datalist id="mfa-initiative-groups">{{#each groups}}<option value="{{this}}"></option>{{/each}}</datalist>
+</div>
+<p class="hint">{{localize "MFA.Initiative.GroupHint"}}</p>
+{{#if all}}
+<label class="checkbox"><input type="checkbox" name="all" checked> {{all}}</label>
+{{/if}}

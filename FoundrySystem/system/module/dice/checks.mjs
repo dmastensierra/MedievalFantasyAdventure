@@ -27,7 +27,8 @@ export const checkLabel = {
   save: ability => format("MFA.Check.Save", {ability: abilityName(ability)}),
   skill: (skill, ability) => format("MFA.Check.Skill", {skill: MFA.skills[skill].name, ability: abilityAbbreviation(ability)}),
   initiative: () => localize("MFA.Check.Initiative"),
-  deathSave: () => localize("MFA.Check.DeathSave")
+  deathSave: () => localize("MFA.Check.DeathSave"),
+  morale: () => localize("MFA.Morale.Check")
 };
 
 /** The d20 a roll kept: the higher or lower of two with advantage or disadvantage. */
@@ -125,6 +126,7 @@ export function rollSave(actor, ability) {
 export function rollSkill(actor, skillKey, ability) {
   const skill = MFA.skills[skillKey];
   if ( !skill ) throw new Error(`Unknown skill "${skillKey}"`);
+  if ( actor.type === "monster" ) return rollMonsterSkill(actor, skillKey, ability);
   ability ??= skill.abilities[0];
   const {abilities, skills, exhaustion} = actor.system;
   const row = [...skills.core, ...skills.ancillary].find(r => r.key === skillKey);
@@ -136,6 +138,39 @@ export function rollSkill(actor, skillKey, ability) {
   }
   else notes.push(localize("MFA.Check.NotProficient"));
   return rollCheck(actor, {label: checkLabel.skill(skillKey, ability), bonus, advantage, notes});
+}
+
+/**
+ * A monster's skill: the total its stat block gives, or a plain ability check
+ * for a skill it does not list.
+ */
+function rollMonsterSkill(actor, skillKey, ability) {
+  const rows = actor.system.skills.filter(r => r.key === skillKey);
+  const row = rows.find(r => !ability || (r.ability === ability)) ?? null;
+  ability ??= row?.ability ?? MFA.skills[skillKey].abilities[0];
+  const notes = row ? [] : [localize("MFA.Check.NotProficient")];
+  return rollCheck(actor, {label: checkLabel.skill(skillKey, ability), bonus: row ? row.total : actor.system.abilities[ability].check, notes});
+}
+
+/**
+ * A morale check: a d20 plus the creature's morale against the DC for what
+ * has happened to its side (12-encounters-and-combat.md, Morale). Player
+ * characters never check morale; nor do creatures marked as never checking it.
+ * @param {Actor} actor  a monster
+ * @param {object} options
+ * @param {number} options.dc
+ * @param {string} [options.advantage]  the Judge's call, when one side has a clear advantage
+ * @returns {Promise<object|null>}  null if the creature does not check morale
+ */
+export async function rollMorale(actor, {dc, advantage}={}) {
+  const morale = actor.system.morale;
+  if ( !morale || morale.never ) {
+    ui.notifications.warn(format("MFA.Morale.Never", {name: actor.name}));
+    return null;
+  }
+  const check = await evaluateCheck(actor, {bonus: morale.value, dc, advantage});
+  await postCheck(actor, check, {label: checkLabel.morale(), notes: [localize(check.success ? "MFA.Morale.Holds" : "MFA.Morale.Breaks")]});
+  return check;
 }
 
 /**

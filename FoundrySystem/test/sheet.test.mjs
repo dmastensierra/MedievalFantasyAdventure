@@ -21,10 +21,12 @@ globalThis.foundry = {
     sheets: {ActorSheetV2: class {}, ItemSheetV2: class {}}
   }
 };
-const {CharacterSheet, ItemSheet} = await import("../system/module/sheets/_module.mjs");
+const {CharacterSheet, ItemSheet, MonsterSheet} = await import("../system/module/sheets/_module.mjs");
 const {default: AttackConfig} = await import("../system/module/apps/attack-config.mjs");
 const {default: SpellPreparation} = await import("../system/module/apps/spell-preparation.mjs");
 const {COIN_KEYS} = await import("../system/module/sheets/core-context.mjs");
+const {MONSTER_LINES, MONSTER_TEXTS} = await import("../system/module/sheets/monster-context.mjs");
+const {SIZES} = await import("../system/module/rules/monster.mjs");
 const {MFA} = await import("../system/module/config.mjs");
 const lang = JSON.parse(await readFile(path.join(SYSTEM_DIR, "lang", "en.json"), "utf8"));
 
@@ -38,7 +40,7 @@ async function filesUnder(folder) {
 }
 
 /** The windows the system renders with Handlebars. */
-const WINDOWS = {CharacterSheet, ItemSheet, AttackConfig, SpellPreparation};
+const WINDOWS = {CharacterSheet, ItemSheet, MonsterSheet, AttackConfig, SpellPreparation};
 
 /** A window's own templates (its parts, and the item sheet's per-type details) and the partials it loads. */
 function templatesOf(Window) {
@@ -181,7 +183,7 @@ test("an attack that casts a spell asks how to cast it first, unless Shift is he
   castDialog(calls, null);
   await rollAttack.call({actor}, new Event("click"), line);
   assert.deepEqual(calls, [
-    "dialog: 9 tiers", 'roll shieldAttack {"cast":{"tier":2,"ritual":false,"damaged":false,"melee":false,"armored":false}}',
+    "dialog: 9 tiers", 'roll shieldAttack {"cast":{"tier":2,"ritual":false,"damaged":false,"melee":false,"armored":false,"begin":false}}',
     'roll shieldAttack {"cast":{}}',
     "dialog: 9 tiers"
   ], "dismissing the dialog rolls nothing");
@@ -199,7 +201,7 @@ test("clicking a spell asks how to cast it, then casts it; Shift casts it at onc
   await castSpell.call({actor}, new Event("click"), row);
   await showSpell.call({actor}, new Event("click"), row);
   assert.deepEqual(calls, [
-    "dialog: 9 tiers", 'cast spell1 {"tier":3,"ritual":false,"damaged":true,"melee":false,"armored":false}',
+    "dialog: 9 tiers", 'cast spell1 {"tier":3,"ritual":false,"damaged":true,"melee":false,"armored":false,"begin":false}',
     "cast spell1 {}",
     "dialog: 9 tiers",
     "show true"
@@ -316,7 +318,13 @@ test("every label in the code is translated", async () => {
   keys.push(...["owned", "leased"].map(t => `MFA.Possessions.Tenure.${t}`));
   keys.push(...["age", "size", "height", "weight", "eyes", "skin", "hair", "description", "connections", "backstory"]
     .map(k => `MFA.Bio.${k}`));
+  keys.push(...SIZES.map(s => `MFA.Size.${s}`));
+  keys.push(...[...MONSTER_LINES, ...MONSTER_TEXTS].map(k => `MFA.Monster.${k}`));
+  keys.push(...["quarter", "half", "leader"].flatMap(r => [`MFA.Morale.Choice.${r}`, `MFA.Morale.Reason.${r}`]));
+  keys.push(...["friendly", "neutral", "hostile"].map(s => `MFA.Morale.Side.${s}`));
   for ( const file of [
+    "module/sheets/monster-context.mjs", "module/sheets/monster-sheet.mjs", "module/sheets/combat-tracker.mjs",
+    "module/dice/combat.mjs", "module/dice/monsters.mjs", "module/documents/combat.mjs",
     "mfa.mjs", "module/sheets/core-context.mjs", "module/sheets/character-sheet.mjs", "module/dice/checks.mjs",
     "module/dice/good-rest-prompt.mjs", "module/dice/attacks.mjs", "module/apps/attack-config.mjs",
     "module/apps/attack-config-context.mjs", "module/dice/spells.mjs", "module/sheets/spells-context.mjs",

@@ -1,0 +1,9 @@
+<div class="mfa-chat-card mfa-casting-card">
+  <p class="mfa-chat-line">{{text}}</p>
+  {{#if note}}<p class="mfa-chat-note">{{note}}</p>{{/if}}
+  {{#if button}}
+  <div class="mfa-chat-apply">
+    <button type="button" data-mfa-complete-cast><i class="fa-solid fa-wand-sparkles" inert></i> {{button}}</button>
+  </div>
+  {{/if}}
+</div>

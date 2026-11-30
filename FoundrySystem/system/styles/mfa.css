@@ -1590,6 +1590,246 @@
   cursor: pointer;
 }
 
+/* Initiative and morale cards: a count, then who. */
+.mfa-chat-card :is(.mfa-initiative-order, .mfa-morale-results) {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mfa-chat-card :is(.mfa-initiative-order, .mfa-morale-results) li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0;
+  color: inherit;
+  text-shadow: none;
+}
+
+.mfa-chat-card .mfa-initiative-total {
+  min-width: 2.5ch;
+  font-weight: bold;
+  text-align: right;
+}
+
+.mfa-chat-card .mfa-initiative-who {
+  flex: 1 1 auto;
+}
+
+/* Who breaks stands out without relying on color. */
+.mfa-chat-card .mfa-breaks {
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Combat tracker                                                   */
+/* ---------------------------------------------------------------- */
+
+/* Under a combatant's name: its initiative group, side leader, and the spell it is casting. */
+.combat-tracker .mfa-combatant-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.combat-tracker .mfa-combatant-note.mfa-casting {
+  font-style: italic;
+}
+
+/* The cast dialog. A spell begun in combat has its damage noted as it is
+   taken, so the dialog does not ask about it; a ritual is cast at once. */
+.mfa-cast-dialog:has([name="begin"]:checked):not(:has([name="ritual"]:checked)) .mfa-cast-now,
+.mfa-cast-dialog:not(:has([name="begin"]:checked)) .mfa-cast-later,
+.mfa-cast-dialog:has([name="ritual"]:checked) :is(.mfa-cast-begin, .mfa-cast-later) {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Monster sheet                                                    */
+/* ---------------------------------------------------------------- */
+
+.mfa.sheet .mfa-monster {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+.mfa.sheet .mfa-monster-head {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.mfa.sheet .mfa-monster-head .mfa-portrait {
+  flex-basis: 80px;
+  width: 80px;
+  height: 80px;
+}
+
+.mfa.sheet .mfa-monster-identity {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mfa.sheet .mfa-monster-name {
+  height: auto;
+  font-size: var(--mfa-big-value-size);
+}
+
+.mfa.sheet .mfa-monster-type {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+/* AC, hit points and speed; below them the small numbers. */
+.mfa.sheet .mfa-monster-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: start;
+}
+
+.mfa.sheet .mfa-monster-small {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 24px;
+}
+
+.mfa.sheet .mfa-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mfa.sheet .mfa-stat > .mfa-label {
+  text-align: left;
+}
+
+.mfa.sheet .mfa-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mfa.sheet .mfa-stat-row input[type="number"] {
+  flex: 0 0 44px;
+  width: 44px;
+}
+
+.mfa.sheet .mfa-stat-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mfa.sheet .mfa-stat-row input.mfa-monster-dice {
+  flex: 1 1 64px;
+  width: 64px;
+}
+
+.mfa.sheet .mfa-stat-small input[type="number"] {
+  width: 44px;
+}
+
+.mfa.sheet .mfa-stat .mfa-box {
+  width: 44px;
+  height: var(--mfa-field-height);
+}
+
+.mfa.sheet .mfa-check-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--mfa-label-size);
+  color: var(--mfa-muted);
+}
+
+/* Six abilities across: score, modifier (a check), and the save below. */
+.mfa.sheet .mfa-monster-abilities {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mfa.sheet .mfa-monster-abilities .mfa-block-title {
+  grid-column: 1 / -1;
+}
+
+.mfa.sheet .mfa-monster-ability {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mfa.sheet .mfa-monster-ability input[type="number"] {
+  width: 52px;
+  text-align: center;
+}
+
+.mfa.sheet .mfa-monster-ability .mfa-box {
+  width: 52px;
+  height: 28px;
+}
+
+.mfa.sheet .mfa-monster-save {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--mfa-value-size);
+}
+
+.mfa.sheet .mfa-monster-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 12px;
+}
+
+.mfa.sheet .mfa-monster-skills,
+.mfa.sheet .mfa-monster-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mfa.sheet .mfa-monster-skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62px 44px 40px 18px;
+  gap: 4px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-monster-skill .mfa-box {
+  height: var(--mfa-field-height);
+}
+
+.mfa.sheet .mfa-monster-line {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.mfa.sheet .mfa-monster-line .mfa-label {
+  text-align: left;
+}
+
+.mfa.sheet .mfa-monster-text prose-mirror,
+.mfa.sheet .mfa-monster-text .mfa-bio-html {
+  min-height: 48px;
+}
+
 /* ---------------------------------------------------------------- */
 /*  Item sheet                                                       */
 /* ---------------------------------------------------------------- */

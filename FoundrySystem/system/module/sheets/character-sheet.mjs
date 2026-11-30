@@ -4,7 +4,7 @@ import {blankModifier} from "../rules/attacks.mjs";
 import {promptAmmunition} from "../dice/attacks.mjs";
 import {rollInitiative} from "../dice/checks.mjs";
 import {promptGoodRest} from "../dice/good-rest-prompt.mjs";
-import {postSpell, promptCastSpell, spellbookForNewSpell} from "../dice/spells.mjs";
+import {postSpell, promptCastSpell, quickCast, spellbookForNewSpell} from "../dice/spells.mjs";
 import {toggleLight} from "../documents/inventory.mjs";
 import {itemFieldChanges} from "../rules/inventory.mjs";
 import {spellbookIds} from "../rules/spells.mjs";
@@ -199,7 +199,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
 
   /**
    * Roll an attack line. One that casts a spell asks how to cast it first,
-   * as the Spells tab does, unless Shift is held.
+   * as the Spells tab does, unless Shift is held: then, in combat, it is begun.
    * @this {CharacterSheet}
    */
   static async #onRollAttack(event, target) {
@@ -209,7 +209,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     if ( !ammo ) return;
     const spellId = this.actor.system.attacks.find(a => a.id === attackId)?.spellId;
     const spell = spellId ? this.actor.items.get(spellId) : null;
-    const cast = (spell && !event.shiftKey) ? await promptCastSpell(this.actor, spell) : {};
+    const cast = !spell ? {} : (event.shiftKey ? quickCast(this.actor, spell) : await promptCastSpell(this.actor, spell));
     if ( cast ) return this.actor.rollAttack(attackId, {cast, ...ammo});
   }
 
@@ -247,13 +247,14 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   }
 
   /**
-   * Cast a spell: ask how first, or cast it at its own tier with Shift held.
+   * Cast a spell: ask how first, or cast it at its own tier with Shift held
+   * (in combat, begin casting it).
    * @this {CharacterSheet}
    */
   static async #onCastSpell(event, target) {
     const spell = CharacterSheet.#spell(this, target);
     if ( !spell ) return;
-    const options = event.shiftKey ? {} : await promptCastSpell(this.actor, spell);
+    const options = event.shiftKey ? quickCast(this.actor, spell) : await promptCastSpell(this.actor, spell);
     if ( options ) return this.actor.castSpell(spell.id, options);
   }
 

@@ -43,34 +43,11 @@ Once everyone has taken a turn, the fight continues to the next round if neither
 
 The order of combat is as follows:
 
-1.  Declare intent for movement and actions
+1.  Roll initiative
 
-2.  Roll initiative
+2.  Conduct movement and actions in initiative order
 
-3.  Conduct movement and actions in initiative order
-
-4.  NPC/Monster Morale Check
-
-### Declare Intent
-
-- Engage in Melee
-
-- Missile fire
-
-- Spell Casting
-
-- Fighting withdrawal
-
-- Retreat
-
-- Charge or close distance
-
-- Hide
-
-- Ready an action
-
-Any spells to be cast or melee movement to be done must be announced prior to rolling initiative.
-Melee movement includes charging and any other movement while in melee such as fighting withdrawal, retreat, or just maneuvering around an enemy.
+3.  NPC/Monster Morale Check
 
 ### Initiative
 
@@ -83,7 +60,7 @@ If all of the group's members have superior dexterity, then the lowest dexterity
 
 Actions and movement are conducted in descending order of initiative rolls.
 A creature may take its action and/or movement at any time during the round as long as it is at or after its initiative.
-A creature may split up its movement, moving before and/or after its action, and it may also move in response to other creatures' movements or actions.
+A creature may split up its movement, moving before and/or after its action, and it may also move in response to other creatures' movements or actions, so long as it has movement remaining and is on or after its initiative.
 
 ### Your Turn
 

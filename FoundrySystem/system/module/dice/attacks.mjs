@@ -11,7 +11,8 @@ import {MESSAGE_MODES, checkFormula} from "../rules/checks.mjs";
 import {ammunitionFor} from "../rules/inventory.mjs";
 import {MFA} from "../config.mjs";
 import {abilityAdvantage, naturalD20} from "./checks.mjs";
-import {castSpell} from "./spells.mjs";
+import {noteDamageWhileCasting} from "./combat.mjs";
+import {beginSpell, castSpell} from "./spells.mjs";
 
 export const ATTACK_CARD = "systems/mfa/templates/chat/attack.hbs";
 
@@ -84,6 +85,11 @@ export async function rollAttack(actor, attackId, {cast={}, ammo}={}) {
       ui.notifications.warn(format("MFA.Attack.SpellMissing", {name: attack.name}));
       return null;
     }
+    // In combat the spell is begun, and the attack is rolled when it takes effect.
+    if ( cast.begin && !cast.ritual ) {
+      await beginSpell(actor, spell, {...cast, attackId});
+      return null;
+    }
     const result = await castSpell(actor, spell, cast);
     if ( !result?.outcome.success ) return null;
   }
@@ -148,6 +154,8 @@ export async function rollAttack(actor, attackId, {cast={}, ammo}={}) {
 export async function applyDamage(actor, amount, multiplier=1) {
   const taken = damageTaken(amount, multiplier);
   await actor.update({"system.hp.value": actor.system.hp.value - taken});
+  // A token's own monster may not pass through the actor's update hooks; see MFAActor#_onUpdate.
+  if ( taken > 0 ) await noteDamageWhileCasting(actor);
   return taken;
 }
 

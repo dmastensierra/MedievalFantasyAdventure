@@ -1,10 +1,11 @@
 import {MFA} from "../config.mjs";
 import {ABILITY_KEYS} from "../rules/abilities.mjs";
-import {ATTACK_PROFICIENCY, MODIFIER_TARGETS, blankModifier} from "../rules/attacks.mjs";
+import {blankModifier} from "../rules/attacks.mjs";
 import {deriveCharacter} from "../rules/character.mjs";
 import {TENURES} from "../rules/inventory.mjs";
+import {attacksField, html, integer, modifiersField, rollOptionsField, text} from "./fields.mjs";
 
-const {ArrayField, BooleanField, HTMLField, NumberField, SchemaField, StringField} = foundry.data.fields;
+const {ArrayField, BooleanField, SchemaField, StringField} = foundry.data.fields;
 
 /** Rows the sheet shows before the player adds more (Requirements: Saves and Skills Block 6 and 8). */
 export const CORE_SKILL_ROWS = 12;
@@ -15,24 +16,6 @@ export const CLASS_SLOTS = 3;
 
 /** Global modifier rows the sheet starts with. */
 export const MODIFIER_ROWS = 3;
-
-/** A whole number field that is always present. */
-const integer = (initial, options={}) => new NumberField({required: true, nullable: false, integer: true, initial, ...options});
-
-/** A text field that may be empty. */
-const text = (initial="") => new StringField({required: true, blank: true, initial});
-
-/** Rich text, edited with Foundry's editor. */
-const html = () => new HTMLField({required: true, blank: true});
-
-/** One set of damage on an attack (Requirements: Combat Block 6.6-6.10). */
-const damageField = (enabled, ability) => new SchemaField({
-  enabled: new BooleanField({initial: enabled}),
-  formula: text(),
-  ability: text(ability),
-  bonus: integer(0),
-  type: text()
-});
 
 /**
  * Data model for player characters.
@@ -78,10 +61,7 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       }), {initial: () => Array.from({length: CLASS_SLOTS}, () => ({key: "", level: 0}))}),
 
       // Selection block
-      rollOptions: new SchemaField({
-        audience: new StringField({required: true, choices: ["public", "judge"], initial: "public"}),
-        advantage: new StringField({required: true, choices: ["advantage", "normal", "disadvantage"], initial: "normal"})
-      }),
+      rollOptions: rollOptionsField(),
 
       // Attributes block, and the saving throw checkboxes
       abilities: new SchemaField(Object.fromEntries(ABILITY_KEYS.map(key => [key, new SchemaField({
@@ -105,40 +85,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       speed: new SchemaField({bonus: integer(0)}),
       exhaustion: integer(0, {min: 0, max: 6}),
 
-      // Attacks and spellcasting (Requirements: Combat Block 3-6). Ability fields
-      // hold an ability key, or "" for none.
-      attacks: new ArrayField(new SchemaField({
-        id: new StringField({required: true, blank: false, initial: () => foundry.utils.randomID()}),
-        name: text(),
-        range: text(),
-        spellId: text(),  // a spell item the attack casts: it must be prepared, and the casting check comes first
-        toHit: new SchemaField({
-          enabled: new BooleanField({initial: true}),
-          ability: text("str"),
-          proficiency: new StringField({required: true, choices: ATTACK_PROFICIENCY, initial: "proficient"}),
-          bonus: integer(0),
-          critical: integer(20, {min: 2, max: 20})
-        }),
-        damage: damageField(true, "str"),
-        damage2: damageField(false, ""),
-        save: new SchemaField({
-          enabled: new BooleanField(),
-          ability: text("dex"),
-          dcSource: text("fixed"),
-          dc: integer(10, {min: 0}),
-          effect: text()
-        }),
-        description: text()
-      })),
-
-      // Global attack, damage and AC modifiers (Requirements: Combat Block 7-8)
-      modifiers: new ArrayField(new SchemaField({
-        active: new BooleanField({initial: true}),
-        target: new StringField({required: true, choices: MODIFIER_TARGETS, initial: "attack"}),
-        value: text(),
-        name: text(),
-        type: text()
-      }), {initial: () => Array.from({length: MODIFIER_ROWS}, blankModifier)}),
+      // Attacks and spellcasting, and global modifiers (Requirements: Combat Block 3-8)
+      attacks: attacksField(),
+      modifiers: modifiersField(() => Array.from({length: MODIFIER_ROWS}, blankModifier)),
 
       // Inventory block: coins carried (Requirements: Inventory Block 2-3)
       coins: new SchemaField({

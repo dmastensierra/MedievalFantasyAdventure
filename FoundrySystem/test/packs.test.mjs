@@ -140,7 +140,7 @@ describe("pack documents", () => {
   test("system.json declares exactly these packs", async () => {
     const manifest = JSON.parse(await readFile(path.join(SYSTEM_DIR, "system.json"), "utf8"));
     assert.deepEqual(manifest.packs.map(p => [p.name, p.label, p.path, p.type]),
-      PACKS.map(p => [p.name, p.label, `packs/${p.name}`, "Item"]));
+      PACKS.map(p => [p.name, p.label, `packs/${p.name}`, p.type]));
     assert.deepEqual(manifest.packFolders[0].packs, PACKS.map(p => p.name));
   });
 });

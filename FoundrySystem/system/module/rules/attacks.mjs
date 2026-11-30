@@ -131,6 +131,8 @@ export function formulaFrom(terms) {
  * @param {object} context.modifiers        from sumModifiers()
  * @param {Record<string, number>} context.saveDcs  DC for each save DC source
  * @param {number} [context.penalty=0]      taken off the attack roll: exhaustion
+ * @param {number|null} [context.proficiencyBonus=null]  a monster's proficiency bonus, which proficient
+ *                                          and expert attacks add instead of the level tables'
  * @returns {{
  *   toHit: {bonus: number, label: string, extra: object[], critical: number}|null,
  *   damage: {formula: string, label: string, type: string, valid: boolean, extra: string[]}[],
@@ -141,14 +143,17 @@ export function formulaFrom(terms) {
  *   damage[].formula: what is rolled, global damage modifiers included.
  *   damage[].extra: names of the global damage modifiers in that roll.
  */
-export function deriveAttack(attack, {abilities, totalLevel, highestClassLevel, table, modifiers, saveDcs, penalty=0}) {
+export function deriveAttack(attack, {abilities, totalLevel, highestClassLevel, table, modifiers, saveDcs, penalty=0,
+  proficiencyBonus=null}) {
   const mod = ability => (ability ? (abilities[ability]?.mod ?? 0) : 0);
+  const proficiency = choice => {
+    if ( proficiencyBonus === null ) return attackProficiency(choice, {totalLevel, highestClassLevel}, table);
+    return ATTACK_PROFICIENCY.indexOf(choice) > 0 ? proficiencyBonus : 0;
+  };
 
   let toHit = null;
   if ( attack.toHit.enabled ) {
-    const bonus = mod(attack.toHit.ability)
-      + attackProficiency(attack.toHit.proficiency, {totalLevel, highestClassLevel}, table)
-      + attack.toHit.bonus - penalty;
+    const bonus = mod(attack.toHit.ability) + proficiency(attack.toHit.proficiency) + attack.toHit.bonus - penalty;
     toHit = {bonus, label: signed(bonus), extra: modifiers.attack, critical: attack.toHit.critical};
   }
 

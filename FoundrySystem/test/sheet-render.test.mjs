@@ -756,4 +756,92 @@ describe("character sheet templates", {skip}, () => {
       assert.ok(html.includes('name="system.lists.Arcane">'));
     });
   });
+
+  describe("the monster sheet, for monsters from the Monsters compendium", () => {
+    let MonsterSheet;
+    let MonsterData;
+    let prepareMonsterContext;
+    let monsterDocs;
+    before(async () => {
+      ({MonsterSheet} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/_module.mjs")).href));
+      ({MonsterData} = models);
+      ({prepareMonsterContext} = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/sheets/monster-context.mjs")).href));
+      const {buildPackDocuments} = await import("../tools/lib/packs.mjs");
+      const {loadRulesData} = await import("../tools/lib/rules-data.mjs");
+      const {loadMonsters} = await import("../tools/lib/monsters.mjs");
+      const documents = buildPackDocuments({
+        data: await loadRulesData(), spells: [], gearDescriptions: [], monsters: await loadMonsters(),
+        versions: {coreVersion: "14", systemVersion: "0"}
+      });
+      monsterDocs = documents.monsters.filter(d => d._key.startsWith("!actors!"));
+    });
+
+    /** A compendium monster as an actor, with its derived data. */
+    function monster(name, changes={}) {
+      const doc = monsterDocs.find(d => d.name === name);
+      const system = new MonsterData(foundry.utils.mergeObject(structuredClone(doc.system), changes));
+      system.prepareDerivedData();
+      return {name, img: doc.img, uuid: `Actor.${doc._id}`, system};
+    }
+
+    /** Render the monster sheet, as its one part. */
+    async function renderMonster(actor) {
+      const context = {actor, monster: prepareMonsterContext(actor, globalThis.CONFIG.MFA, globalThis.game.i18n)};
+      const template = MonsterSheet.PARTS.sheet.template;
+      const source = await readFile(path.join(SYSTEM_DIR, template.slice("systems/mfa/".length)), "utf8");
+      return assertOneElement(Handlebars.compile(source, {strict: true})(context), template).replace(/\s+/g, " ");
+    }
+
+    test("every monster's data is valid for the monster data model", () => {
+      const invalid = [];
+      for ( const doc of monsterDocs ) {
+        try { new MonsterData(structuredClone(doc.system), {strict: true}); }
+        catch(err) { invalid.push(`${doc.name}: ${err.message.split("\n")[0]}`); }
+      }
+      assert.deepEqual(invalid, []);
+      assert.equal(monsterDocs.length, 311);
+    });
+
+    test("an orc's stat block, with MFA's modifiers", async () => {
+      const html = await renderMonster(monster("Orc"));
+      assert.ok(html.includes('<option value="medium" selected>Medium</option>'));
+      assert.ok(html.includes('name="system.kind" value="humanoid (orc)"'));
+      assert.ok(html.includes('name="system.ac.value" value="13"') && html.includes('name="system.ac.note" value="hide armor"'));
+      assert.ok(html.includes('name="system.hp.formula" value="1d8"'));
+      assert.ok(html.includes('data-check="ability" data-ability="str" data-tooltip="Strength check" aria-label="Strength check">+2</button>'));
+      assert.ok(/data-attack-id="[^"]+"> <button[^>]*>Greataxe<\/button> <span class="mfa-attack-bonus">\+4<\/span> <span[^>]*>1d12\+2 Slashing<\/span>/.test(html));
+      assert.ok(html.includes('name="system.morale.value" value="3"'));
+      assert.ok(html.includes('<option value="intimidation" selected>Intimidation</option>'));
+    });
+
+    test("every field saves to a real place in the monster's data", async () => {
+      for ( const name of ["Orc", "Adult Red Dragon", "Archmage"] ) {
+        const actor = monster(name);
+        const html = await renderMonster(actor);
+        const names = [...new Set([...html.matchAll(/ name="([^"]+)"/g)].map(m => m[1]))];
+        const stored = {name, system: actor.system.toObject()};
+        assert.deepEqual(names.filter(field => foundry.utils.getProperty(stored, field) === undefined), [], name);
+        for ( const key of ["traits", "actions", "notes", "senses", "conditionImmunities", "skills.0.bonus", "abilities.cha.saveProficient"] ) {
+          assert.ok(names.includes(`system.${key}`) || (key === "skills.0.bonus" && !actor.system.skills.length), `${name}: ${key}`);
+        }
+      }
+    });
+
+    test("a creature that never checks morale cannot roll it; one at 0 hit points rolls death saves", async () => {
+      const skeleton = await renderMonster(monster("Skeleton"));
+      assert.ok(/name="system.morale.value" value="0"[^>]* disabled/.test(skeleton));
+      assert.ok(/data-action="rollMorale"[^>]* disabled/.test(skeleton));
+      assert.ok(/data-check="death"[^>]* disabled/.test(skeleton));
+      const down = await renderMonster(monster("Orc", {hp: {value: 0}}));
+      assert.ok(!/data-check="death"[^>]* disabled/.test(down));
+    });
+
+    test("every roll button names a check a monster can make", async () => {
+      const html = await renderMonster(monster("Adult Red Dragon"));
+      const checks = [...html.matchAll(/data-check="(\w+)"/g)].map(m => m[1]);
+      assert.deepEqual([...new Set(checks)].sort(), ["ability", "death", "initiative", "save", "skill"]);
+      const skills = [...html.matchAll(/data-check="skill" data-skill="([^"]*)"/g)].map(m => m[1]);
+      assert.deepEqual(skills, ["perception", "stealth"]);
+    });
+  });
 });

@@ -1,5 +1,7 @@
 import * as attacks from "../dice/attacks.mjs";
 import * as checks from "../dice/checks.mjs";
+import {noteDamageWhileCasting} from "../dice/combat.mjs";
+import * as monsters from "../dice/monsters.mjs";
 import * as spells from "../dice/spells.mjs";
 import SpellPreparation from "../apps/spell-preparation.mjs";
 import {preparationsLost} from "../rules/spells.mjs";
@@ -34,6 +36,19 @@ export default class MFAActor extends foundry.documents.Actor {
   /** @param {{arrangement: string, disadvantage?: string[]}} options */
   rollGoodRest(options) {
     return checks.rollGoodRest(this, options);
+  }
+
+  /**
+   * A monster's morale check: `actor.rollMorale({dc: 12})`.
+   * @param {{dc: number, advantage?: string}} options
+   */
+  rollMorale(options) {
+    return checks.rollMorale(this, options);
+  }
+
+  /** Roll a monster's hit points from its hit dice. */
+  rollHitPoints(options) {
+    return monsters.rollHitPoints(this, options);
   }
 
   /**
@@ -84,7 +99,7 @@ export default class MFAActor extends foundry.documents.Actor {
   async _preUpdate(changes, options, user) {
     const allowed = await super._preUpdate(changes, options, user);
     if ( allowed === false ) return false;
-    if ( this.type === "character" ) {
+    if ( ["character", "monster"].includes(this.type) ) {
       options.mfaBefore = {hp: this.system.hp.value, int: this.system.abilities.int.value};
     }
   }
@@ -98,6 +113,9 @@ export default class MFAActor extends foundry.documents.Actor {
     super._onUpdate(changed, options, userId);
     if ( (userId !== game.user.id) || !options.mfaBefore ) return;
     const after = {hp: this.system.hp.value, int: this.system.abilities.int.value};
+    // Damage while casting a spell in combat: the casting check is at disadvantage (14-magic.md).
+    if ( after.hp < options.mfaBefore.hp ) noteDamageWhileCasting(this);
+    if ( this.type !== "character" ) return;
     const lost = preparationsLost(options.mfaBefore, after, this.items.filter(i => i.type === "spell"), this.system.spellcasting);
     if ( !lost.length ) return;
     this.updateEmbeddedDocuments("Item", lost.map(_id => ({_id, "system.prepared": 0})));

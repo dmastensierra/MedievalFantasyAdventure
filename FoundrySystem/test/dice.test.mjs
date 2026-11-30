@@ -712,4 +712,86 @@ describe("rolling checks", {skip}, () => {
       assert.deepEqual(itemOf(withOil, "Oil (flask)").updates, [{"system.quantity": 1}]);
     });
   });
+
+  describe("monsters", () => {
+    let monsterDice;
+    let monsterSystem;
+    let entries;
+    let rulesData;
+    before(async () => {
+      monsterDice = await import(pathToFileURL(path.join(SYSTEM_DIR, "module/dice/monsters.mjs")).href);
+      const lib = await import("../tools/lib/monsters.mjs");
+      monsterSystem = lib.monsterSystem;
+      entries = await lib.loadMonsters();
+      rulesData = await (await import("../tools/lib/rules-data.mjs")).loadRulesData();
+    });
+
+    /** A monster from the compendium data, as an actor. */
+    function monster(name) {
+      const system = new models.MonsterData(structuredClone(monsterSystem(entries.find(m => m.name === name), rulesData).system));
+      system.prepareDerivedData();
+      return {
+        name, type: "monster", system, items: new foundry.utils.Collection(), inCombat: false, updates: [],
+        async update(data) { this.updates.push(data); }
+      };
+    }
+
+    test("a goblin's Stealth is its stat block's, with MFA's Dex; a skill it lacks is a plain check", async () => {
+      dice = [10, 10];
+      const goblin = monster("Goblin");
+      await checks.rollSkill(goblin, "stealth");
+      await checks.rollSkill(goblin, "athletics");
+      assert.deepEqual(posted.map(p => p.formula), ["1d20 + 5", "1d20 - 1"], "Dex 14 is +1, plus the +4 the SRD adds; Str 8 is -1");
+      assert.equal(posted[0].messageMode, "gm", "a monster's rolls go to the Judge");
+      assert.match(posted[1].flavor, /not proficient$/);
+    });
+
+    test("morale: a d20 plus morale against the DC; it holds or breaks", async () => {
+      dice = [12, 13];
+      const goblin = monster("Goblin");
+      const broke = await checks.rollMorale(goblin, {dc: 10});
+      const held = await checks.rollMorale(goblin, {dc: 10});
+      assert.deepEqual([broke.total, broke.success, held.total, held.success], [9, false, 10, true], "goblins' morale is -3");
+      assert.deepEqual(posted.map(p => p.flavor), ["Morale · DC 10 · Failure · breaks", "Morale · DC 10 · Success · holds"]);
+    });
+
+    test("a creature that never checks morale does not roll", async () => {
+      assert.equal(await checks.rollMorale(monster("Skeleton"), {dc: 10}), null);
+      assert.deepEqual(warnings, ["Skeleton never checks morale."]);
+      assert.deepEqual(posted, []);
+    });
+
+    test("the morale dialog offers the three checks the rules call for", () => {
+      assert.deepEqual(monsterDice.moraleChoices(game.i18n).map(c => [c.dc, c.label, c.selected]), [
+        [10, "A quarter of the side are casualties (DC 10)", true],
+        [12, "Half of the side are casualties (DC 12)", false],
+        [15, "The leader has fallen (DC 15)", false]
+      ]);
+    });
+
+    test("hit points rolled from the hit dice set both current and maximum", async () => {
+      dice = [7];
+      const spider = monster("Giant Spider");
+      assert.equal(await monsterDice.rollHitPoints(spider), 7);
+      assert.deepEqual(spider.updates, [{"system.hp.value": 7, "system.hp.max": 7}]);
+      assert.deepEqual([posted[0].formula, posted[0].flavor, posted[0].messageMode], ["2d8", "Hit points (2d8)", "gm"]);
+    });
+
+    test("an orc's greataxe is rolled with MFA's numbers", async () => {
+      dice = [10, 6];
+      const orc = monster("Orc");
+      await attacks.rollAttack(orc, orc.system.attacks[0].id);
+      const {data, options} = created[0];
+      assert.deepEqual(data.rolls.map(r => r.formula), ["1d20 + 4", "1d12 + 2"]);
+      assert.equal(options.messageMode, "gm");
+    });
+
+    test("a spell can be begun only in a combat that has started", async () => {
+      const izinNow = makeCharacter(models, izin);
+      const missile = izinNow.items.find(i => i.name === "Magic Missile");
+      assert.equal(await spells.castSpell(izinNow, missile, {begin: true}), null);
+      assert.deepEqual(warnings, ["Magic Missile can be begun only in a combat that has started; Izin is not in one."]);
+      assert.deepEqual(created, [], "nothing rolled");
+    });
+  });
 });

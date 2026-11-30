@@ -7,15 +7,18 @@
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
+import {TOKEN_SIZES} from "../../system/module/rules/monster.mjs";
 import {markdownToHtml} from "./markup.mjs";
+import {monsterSystem} from "./monsters.mjs";
 import {RULES_DIR} from "./rules-data.mjs";
 
 /** The packs, as system.json declares them. */
 export const PACKS = Object.freeze([
-  {name: "spells", label: "Spells"},
-  {name: "weapons", label: "Weapons"},
-  {name: "armor", label: "Armor"},
-  {name: "gear", label: "Gear and Tools"}
+  {name: "spells", label: "Spells", type: "Item"},
+  {name: "weapons", label: "Weapons", type: "Item"},
+  {name: "armor", label: "Armor", type: "Item"},
+  {name: "gear", label: "Gear and Tools", type: "Item"},
+  {name: "monsters", label: "Monsters", type: "Actor"}
 ]);
 
 const ICONS = Object.freeze({
@@ -24,7 +27,8 @@ const ICONS = Object.freeze({
   armor: "icons/svg/shield.svg",
   gear: "icons/svg/item-bag.svg",
   light: "icons/svg/light.svg",
-  container: "icons/svg/chest.svg"
+  container: "icons/svg/chest.svg",
+  monster: "icons/svg/mystery-man.svg"
 });
 
 const ID_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -91,16 +95,18 @@ export function descriptionsFor(item, descriptions) {
  * @param {object} options
  * @param {object} options.data          from loadRulesData()
  * @param {object[]} options.spells      from loadSpells()
+ * @param {object[]} [options.monsters]  from loadMonsters()
  * @param {{heading: string, html: string}[]} options.gearDescriptions  from loadGearDescriptions()
  * @param {{coreVersion: string, systemVersion: string}} options.versions
  * @returns {Record<string, object[]>}  documents by pack name, folders first
  */
-export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
+export function buildPackDocuments({data, spells, gearDescriptions, versions, monsters=[]}) {
   const stats = {coreVersion: versions.coreVersion, systemId: "mfa", systemVersion: versions.systemVersion};
 
   const folder = (pack, name, sort) => {
     const _id = stableId(`${pack}/folder/${name}`);
-    return {_id, _key: `!folders!${_id}`, name, type: "Item", folder: null, sorting: "a", sort, color: null,
+    const type = PACKS.find(p => p.name === pack)?.type ?? "Item";
+    return {_id, _key: `!folders!${_id}`, name, type, folder: null, sorting: "a", sort, color: null,
       description: "", flags: {}, _stats: stats};
   };
   const item = (pack, key, {name, type, img, folder, system}) => {
@@ -185,7 +191,25 @@ export function buildPackDocuments({data, spells, gearDescriptions, versions}) {
     });
   });
 
+  // Monsters, in a folder per creature type. Tokens are not linked to the
+  // monster, so each placed token has hit points of its own, and are hostile.
+  const monsterFolders = foldersBy("monsters", monsters, "group");
+  const monsterDocs = monsters.map(m => {
+    const _id = stableId(`monsters/${m.key}`);
+    const {system} = monsterSystem(m, data, i => stableId(`monsters/${m.key}/attack/${i}`));
+    const size = TOKEN_SIZES[system.size] ?? 1;
+    return {
+      _id, _key: `!actors!${_id}`, name: m.name, type: "monster", img: ICONS.monster, folder: monsterFolders[m.group]._id,
+      system, items: [], effects: [], flags: {}, sort: 0, ownership: {default: 0}, _stats: stats,
+      prototypeToken: {
+        name: m.name, width: size, height: size, actorLink: false, appendNumber: true,
+        disposition: -1, displayName: 20, displayBars: 20, bar1: {attribute: "hp"}, texture: {src: ICONS.monster}
+      }
+    };
+  });
+
   return {
+    monsters: [...Object.values(monsterFolders), ...monsterDocs],
     spells: [...Object.values(spellFolders), ...spellDocs],
     weapons: [...Object.values(weaponFolders), ...weaponDocs],
     armor: [...Object.values(armorFolders), ...armorDocs],

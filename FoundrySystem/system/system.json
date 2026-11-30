@@ -17,7 +17,8 @@
   ],
   "documentTypes": {
     "Actor": {
-      "character": {}
+      "character": {},
+      "monster": {"htmlFields": ["traits", "actions", "reactions", "legendary", "notes"]}
     },
     "Item": {
       "weapon": {"htmlFields": ["description"]},
@@ -34,10 +35,12 @@
     {"name": "armor", "label": "Armor", "path": "packs/armor", "type": "Item", "system": "mfa",
      "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}},
     {"name": "gear", "label": "Gear and Tools", "path": "packs/gear", "type": "Item", "system": "mfa",
-     "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}}
+     "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}},
+    {"name": "monsters", "label": "Monsters", "path": "packs/monsters", "type": "Actor", "system": "mfa",
+     "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}}
   ],
   "packFolders": [
-    {"name": "Medieval Fantasy Adventure", "sorting": "m", "packs": ["spells", "weapons", "armor", "gear"]}
+    {"name": "Medieval Fantasy Adventure", "sorting": "m", "packs": ["spells", "weapons", "armor", "gear", "monsters"]}
   ],
   "primaryTokenAttribute": "hp",
   "grid": {

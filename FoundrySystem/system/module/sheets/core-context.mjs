@@ -34,6 +34,53 @@ function radios(name, value, choices) {
   return choices.map(([choice, label]) => ({name, value: choice, label, checked: choice === value}));
 }
 
+/** The Selection block's toggles: who sees rolls, and advantage. Characters and monsters have them. */
+export function selectionToggles(system, localize) {
+  return {
+    audience: radios("system.rollOptions.audience", system.rollOptions.audience, [
+      ["public", localize("MFA.Roll.Public")],
+      ["judge", localize("MFA.Roll.Judge")]
+    ]),
+    advantage: radios("system.rollOptions.advantage", system.rollOptions.advantage, [
+      ["advantage", localize("MFA.Roll.Advantage")],
+      ["normal", localize("MFA.Roll.Normal")],
+      ["disadvantage", localize("MFA.Roll.Disadvantage")]
+    ])
+  };
+}
+
+/** Attack lines as the combat block lists them: name, bonus, damage. */
+export function attackRows(system, i18n) {
+  return system.attacks.map(attack => {
+    const name = attack.name || i18n.localize("MFA.Attack.Unnamed");
+    const {toHit, damage, save} = attack.derived;
+    return {
+      id: attack.id,
+      name,
+      // An attack with only a saving throw shows its DC where the attack bonus would be.
+      bonus: toHit?.label ?? (Number.isFinite(save?.dc) ? `DC ${save.dc}` : ""),
+      damage: damage.map(d => [d.label, d.type].filter(Boolean).join(" ")).join(", "),
+      invalid: damage.some(d => !d.valid),
+      rollLabel: i18n.format("MFA.Attack.RollLabel", {name}),
+      setupLabel: i18n.format("MFA.Attack.SetupLabel", {name})
+    };
+  });
+}
+
+/** Global modifier rows as the combat block lists them. */
+export function modifierRows(system, localize) {
+  return system.modifiers.map((modifier, i) => ({
+    prefix: `system.modifiers.${i}`,
+    active: modifier.active,
+    value: modifier.value,
+    name: modifier.name,
+    type: modifier.type,
+    invalid: modifier.invalid,
+    target: dropdown(`system.modifiers.${i}.target`, modifier.target,
+      MODIFIER_TARGETS.map(t => ({value: t, label: localize(`MFA.Modifier.${t}`)})), {blank: null})
+  }));
+}
+
 /**
  * @param {{name: string, img: string, system: object}} actor  with derived data prepared
  * @param {object} rules                                       CONFIG.MFA
@@ -85,17 +132,7 @@ export function prepareCoreContext(actor, rules, i18n) {
         Object.values(rules.alignments).map(a => ({value: a.key, label: a.name})))
     },
 
-    selection: {
-      audience: radios("system.rollOptions.audience", system.rollOptions.audience, [
-        ["public", localize("MFA.Roll.Public")],
-        ["judge", localize("MFA.Roll.Judge")]
-      ]),
-      advantage: radios("system.rollOptions.advantage", system.rollOptions.advantage, [
-        ["advantage", localize("MFA.Roll.Advantage")],
-        ["normal", localize("MFA.Roll.Normal")],
-        ["disadvantage", localize("MFA.Roll.Disadvantage")]
-      ])
-    },
+    selection: selectionToggles(system, localize),
 
     abilities: ABILITY_KEYS.map(key => ({
       key,
@@ -126,29 +163,8 @@ export function prepareCoreContext(actor, rules, i18n) {
       acTotal: system.ac.total,
       acBase: system.ac.value,
       hp: {value: system.hp.value, max: system.hp.max},
-      attacks: system.attacks.map(attack => {
-        const name = attack.name || localize("MFA.Attack.Unnamed");
-        const {toHit, damage} = attack.derived;
-        return {
-          id: attack.id,
-          name,
-          bonus: toHit?.label ?? "",
-          damage: damage.map(d => [d.label, d.type].filter(Boolean).join(" ")).join(", "),
-          invalid: damage.some(d => !d.valid),
-          rollLabel: format("MFA.Attack.RollLabel", {name}),
-          setupLabel: format("MFA.Attack.SetupLabel", {name})
-        };
-      }),
-      modifiers: system.modifiers.map((modifier, i) => ({
-        prefix: `system.modifiers.${i}`,
-        active: modifier.active,
-        value: modifier.value,
-        name: modifier.name,
-        type: modifier.type,
-        invalid: modifier.invalid,
-        target: dropdown(`system.modifiers.${i}.target`, modifier.target,
-          MODIFIER_TARGETS.map(t => ({value: t, label: localize(`MFA.Modifier.${t}`)})), {blank: null})
-      })),
+      attacks: attackRows(system, i18n),
+      modifiers: modifierRows(system, localize),
       damageTypes: rules.damageTypes,
       initiativeBonus: system.initiative.bonus,
       speedBonus: system.speed.bonus,

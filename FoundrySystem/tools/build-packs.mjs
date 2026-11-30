@@ -13,6 +13,7 @@ import {mkdir, readFile, rename, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {compilePack} from "@foundryvtt/foundryvtt-cli";
+import {loadMonsters, monsterSystem} from "./lib/monsters.mjs";
 import {buildPackDocuments, loadGearDescriptions, PACKS} from "./lib/packs.mjs";
 import {loadRulesData} from "./lib/rules-data.mjs";
 import {loadSpells} from "./lib/spells.mjs";
@@ -23,12 +24,20 @@ const PACKS_DIR = path.join(ROOT, "system", "packs");
 
 try {
   const manifest = JSON.parse(await readFile(path.join(ROOT, "system", "system.json"), "utf8"));
+  const data = await loadRulesData();
+  const monsters = await loadMonsters();
   const documents = buildPackDocuments({
-    data: await loadRulesData(),
+    data,
     spells: await loadSpells(),
     gearDescriptions: await loadGearDescriptions(),
+    monsters,
     versions: {coreVersion: manifest.compatibility.verified, systemVersion: manifest.version}
   });
+
+  // What the monster stat blocks say that could not be read into the sheet.
+  for ( const m of monsters ) {
+    for ( const problem of monsterSystem(m, data).problems ) console.log(`  ${m.name}: ${problem}`);
+  }
 
   for ( const {name, label} of PACKS ) {
     const source = path.join(SOURCE_DIR, name);
@@ -54,8 +63,8 @@ try {
       throw err;
     }
     await rename(fresh, dest);
-    const items = documents[name].filter(d => d._key.startsWith("!items!")).length;
-    console.log(`  ${label.padEnd(15)} ${items} items`);
+    const entries = documents[name].filter(d => !d._key.startsWith("!folders!")).length;
+    console.log(`  ${label.padEnd(15)} ${entries} ${name === "monsters" ? "monsters" : "items"}`);
   }
   console.log(`Built ${PACKS.length} packs in ${path.relative(process.cwd(), PACKS_DIR)}`);
 }
